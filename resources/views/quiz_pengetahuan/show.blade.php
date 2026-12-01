@@ -133,8 +133,8 @@
                 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200/70 shadow-xl space-y-6 relative overflow-hidden">
 
                     <!-- Question Header & Diagram Symbol Box -->
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="space-y-2 flex-1">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-2 flex-1 min-w-0">
                             <span class="inline-block bg-amber-100 text-amber-900 font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-lg">
                                 PERTANYAAN <span id="q-number-padded">{{ sprintf('%02d', $activeQuestion->attempt_number ?? $targetNumber) }}</span>
                             </span>
@@ -144,7 +144,7 @@
                         </div>
 
                         <!-- Top-Right Symbol Preview Box (for questions with flowchart symbol) -->
-                        <div id="q-symbol-container" class="shrink-0 w-28 sm:w-32 rounded-2xl bg-amber-50/70 border-2 border-amber-200 p-2 shadow-2xs {{ $activeQuestion->symbol_type ? 'block' : 'hidden' }}">
+                        <div id="q-symbol-container" class="shrink-0 w-28 sm:w-32 self-center sm:self-start rounded-2xl bg-amber-50/70 border-2 border-amber-200 p-2 shadow-2xs {{ $activeQuestion->symbol_type ? 'block' : 'hidden' }}">
                             <div id="q-symbol-slot">
                                 @if ($activeQuestion->symbol_type)
                                     <x-flowchart-symbol :type="$activeQuestion->symbol_type" caption="ISO 5807" />

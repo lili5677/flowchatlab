@@ -43,6 +43,8 @@ class KeterampilanTaskSeeder extends Seeder
                         'judul' => $tugas['judul'],
                         'soal' => $tugas['soal'],
                         'langkah' => $tugas['langkah'] ?? [],
+                        'feedback_benar' => $tugas['feedback_benar'] ?? null,
+                        'feedback_salah' => $tugas['feedback_salah'] ?? null,
                     ]
                 );
                 $count++;

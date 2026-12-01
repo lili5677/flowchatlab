@@ -88,17 +88,17 @@
                     $steps = old('steps', $task->langkah ?? []);
                 @endphp
                 @foreach($steps as $idx => $st)
-                    <div class="step-row flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/50">
+                    <div class="step-row flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/50">
                         <div class="step-number w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">{{ $loop->iteration }}</div>
                         <input type="text" name="steps[{{ $idx }}][teks]" value="{{ $st['teks'] ?? '' }}" placeholder="Teks instruksi langkah..." required
-                               class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <select name="steps[{{ $idx }}][simbol]" required class="w-36 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                               class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <select name="steps[{{ $idx }}][simbol]" required class="w-full sm:w-40 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
                             <option value="T" {{ ($st['simbol'] ?? '') === 'T' ? 'selected' : '' }}>Terminator (T)</option>
                             <option value="IO" {{ ($st['simbol'] ?? '') === 'IO' ? 'selected' : '' }}>Input/Output (IO)</option>
                             <option value="P" {{ ($st['simbol'] ?? '') === 'P' ? 'selected' : '' }}>Proses (P)</option>
                             <option value="D" {{ ($st['simbol'] ?? '') === 'D' ? 'selected' : '' }}>Keputusan (D)</option>
                         </select>
-                        <button type="button" onclick="removeStepRow(this)" class="p-2 text-slate-400 hover:text-rose-600 transition" title="Hapus Langkah">
+                        <button type="button" onclick="removeStepRow(this)" class="p-2 text-slate-400 hover:text-rose-600 transition shrink-0" title="Hapus Langkah">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                             </svg>
@@ -110,6 +110,46 @@
             @error('steps')
                 <p class="text-rose-500 text-[11px] font-semibold">{{ $message }}</p>
             @enderror
+        </div>
+
+        <!-- Custom Feedback / Pembahasan Evaluasi (2 Kolom) -->
+        <div class="space-y-4 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-800">Feedback & Pembahasan Evaluasi (Kustom)</h3>
+                    <p class="text-[11px] text-slate-400">Sesuaikan kata-kata feedback evaluasi ketika siswa menjawab benar maupun saat masih perlu koreksi.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Kolom 1: Jika Benar -->
+                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
+                    <label for="feedback_benar" class="block text-xs font-extrabold text-emerald-900">
+                        ✓ Feedback Jika Jawaban Benar
+                    </label>
+                    <textarea name="feedback_benar" id="feedback_benar" rows="4"
+                              placeholder="Contoh: Hebat! Susunan urutan langkah dan pemilihan simbol flowchart sudah tepat sesuai standar ANSI/ISO 5807."
+                              class="w-full px-3.5 py-2.5 rounded-xl border @error('feedback_benar') border-rose-400 bg-rose-50/50 @else border-emerald-200 bg-white @enderror text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400 leading-relaxed">{{ old('feedback_benar', $task->feedback_benar) }}</textarea>
+                    <p class="text-[11px] text-emerald-700/80">Ditampilkan saat semua simbol dan urutan langkah siswa benar.</p>
+                    @error('feedback_benar')
+                        <p class="text-rose-500 text-[11px] font-semibold">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Kolom 2: Jika Salah -->
+                <div class="p-4 rounded-2xl bg-rose-50/50 border border-rose-200/80 space-y-2">
+                    <label for="feedback_salah" class="block text-xs font-extrabold text-rose-900">
+                        ✕ Feedback Jika Jawaban Salah / Perlu Koreksi
+                    </label>
+                    <textarea name="feedback_salah" id="feedback_salah" rows="4"
+                              placeholder="Contoh: Periksa kembali pemilihan simbol Input/Output (Jajar Genjang) dan Proses (Persegi Panjang), serta pastikan urutan langkah logis dari Mulai sampai Selesai."
+                              class="w-full px-3.5 py-2.5 rounded-xl border @error('feedback_salah') border-rose-400 bg-rose-50/50 @else border-rose-200 bg-white @enderror text-xs focus:outline-none focus:ring-2 focus:ring-rose-400 leading-relaxed">{{ old('feedback_salah', $task->feedback_salah) }}</textarea>
+                    <p class="text-[11px] text-rose-700/80">Ditampilkan saat ada simbol atau urutan langkah siswa yang masih keliru.</p>
+                    @error('feedback_salah')
+                        <p class="text-rose-500 text-[11px] font-semibold">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
         </div>
 
         <!-- Form Submit -->
@@ -134,18 +174,18 @@
         stepCount++;
 
         const row = document.createElement('div');
-        row.className = 'step-row flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/50';
+        row.className = 'step-row flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/50';
         row.innerHTML = `
             <div class="step-number w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0"></div>
             <input type="text" name="steps[${index}][teks]" placeholder="Teks instruksi langkah..." required
-                   class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <select name="steps[${index}][simbol]" required class="w-36 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                   class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <select name="steps[${index}][simbol]" required class="w-full sm:w-40 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
                 <option value="T">Terminator (T)</option>
                 <option value="IO">Input/Output (IO)</option>
                 <option value="P" selected>Proses (P)</option>
                 <option value="D">Keputusan (D)</option>
             </select>
-            <button type="button" onclick="removeStepRow(this)" class="p-2 text-slate-400 hover:text-rose-600 transition" title="Hapus Langkah">
+            <button type="button" onclick="removeStepRow(this)" class="p-2 text-slate-400 hover:text-rose-600 transition shrink-0" title="Hapus Langkah">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>

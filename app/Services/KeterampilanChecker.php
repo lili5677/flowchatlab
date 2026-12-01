@@ -21,8 +21,12 @@ class KeterampilanChecker
      * @param  array<int, array<string, mixed>>  $jawabanSiswa  Array of submitted steps: [{teks, simbol}, ...]
      * @return array<string, mixed>
      */
-    public function check(array $kunciLangkah, array $jawabanSiswa): array
-    {
+    public function check(
+        array $kunciLangkah,
+        array $jawabanSiswa,
+        ?string $feedbackBenar = null,
+        ?string $feedbackSalah = null
+    ): array {
         $n = count($kunciLangkah);
         $langkahTerpasang = count($jawabanSiswa);
         $pesanKoreksi = [];
@@ -132,10 +136,20 @@ class KeterampilanChecker
         $rasioUrutan = ($urutanBenar && $n > 0) ? ($langkahTerpasang / $n) : 0;
         $skor = (int) round((50 * $rasioSimbol) + (50 * $rasioUrutan));
 
-        // 5. Final Success Message
+        // 5. Final Success / Custom Admin Feedback Message
         $isSemuaBenar = ($isLengkap && $simbolBenar === $n && $urutanBenar);
+        $isCustomFeedback = false;
+
         if ($isSemuaBenar) {
-            $pesanKoreksi = ['Semua langkah sudah tepat.'];
+            if ($feedbackBenar !== null && trim($feedbackBenar) !== '') {
+                $pesanKoreksi = [trim($feedbackBenar)];
+                $isCustomFeedback = true;
+            } else {
+                $pesanKoreksi = ['Semua langkah sudah tepat.'];
+            }
+        } elseif ($feedbackSalah !== null && trim($feedbackSalah) !== '') {
+            $pesanKoreksi = [trim($feedbackSalah)];
+            $isCustomFeedback = true;
         }
 
         return [
@@ -146,6 +160,7 @@ class KeterampilanChecker
             'total_langkah' => $n,
             'is_lengkap' => $isLengkap,
             'is_semua_benar' => $isSemuaBenar,
+            'is_custom_feedback' => $isCustomFeedback,
             'pesan' => $pesanKoreksi,
             'evaluasi_langkah' => $evaluasiLangkah,
         ];

@@ -90,10 +90,10 @@
 
             <div class="grid grid-cols-1 gap-3.5">
                 <!-- Option A -->
-                <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
                     <div class="w-8 h-8 rounded-xl bg-slate-800 text-white font-black text-xs flex items-center justify-center shrink-0">A</div>
                     <input type="text" name="option_a" value="{{ old('option_a') }}" placeholder="Teks jawaban pilihan A..." required
-                           class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                           class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
                     <label class="flex items-center gap-1.5 cursor-pointer shrink-0 px-2">
                         <input type="radio" name="correct_key" value="A" {{ old('correct_key', 'A') === 'A' ? 'checked' : '' }} class="text-amber-500 focus:ring-amber-400">
                         <span class="text-[11px] font-bold text-slate-600">Kunci</span>
@@ -101,10 +101,10 @@
                 </div>
 
                 <!-- Option B -->
-                <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
                     <div class="w-8 h-8 rounded-xl bg-slate-800 text-white font-black text-xs flex items-center justify-center shrink-0">B</div>
                     <input type="text" name="option_b" value="{{ old('option_b') }}" placeholder="Teks jawaban pilihan B..." required
-                           class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                           class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
                     <label class="flex items-center gap-1.5 cursor-pointer shrink-0 px-2">
                         <input type="radio" name="correct_key" value="B" {{ old('correct_key') === 'B' ? 'checked' : '' }} class="text-amber-500 focus:ring-amber-400">
                         <span class="text-[11px] font-bold text-slate-600">Kunci</span>
@@ -112,10 +112,10 @@
                 </div>
 
                 <!-- Option C -->
-                <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
                     <div class="w-8 h-8 rounded-xl bg-slate-800 text-white font-black text-xs flex items-center justify-center shrink-0">C</div>
                     <input type="text" name="option_c" value="{{ old('option_c') }}" placeholder="Teks jawaban pilihan C..." required
-                           class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                           class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
                     <label class="flex items-center gap-1.5 cursor-pointer shrink-0 px-2">
                         <input type="radio" name="correct_key" value="C" {{ old('correct_key') === 'C' ? 'checked' : '' }} class="text-amber-500 focus:ring-amber-400">
                         <span class="text-[11px] font-bold text-slate-600">Kunci</span>
@@ -123,10 +123,10 @@
                 </div>
 
                 <!-- Option D -->
-                <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/40">
                     <div class="w-8 h-8 rounded-xl bg-slate-800 text-white font-black text-xs flex items-center justify-center shrink-0">D</div>
                     <input type="text" name="option_d" value="{{ old('option_d') }}" placeholder="Teks jawaban pilihan D..." required
-                           class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                           class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
                     <label class="flex items-center gap-1.5 cursor-pointer shrink-0 px-2">
                         <input type="radio" name="correct_key" value="D" {{ old('correct_key') === 'D' ? 'checked' : '' }} class="text-amber-500 focus:ring-amber-400">
                         <span class="text-[11px] font-bold text-slate-600">Kunci</span>

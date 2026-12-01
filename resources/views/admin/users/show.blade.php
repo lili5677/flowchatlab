@@ -42,7 +42,7 @@
             </div>
 
             <!-- Learning Quick Stats -->
-            <div class="flex items-center gap-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+            <div class="flex flex-wrap items-center justify-around sm:justify-start gap-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
                 <div class="text-center px-2">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Poin</span>
                     <span class="text-base font-black text-amber-600">{{ number_format($user->points) }}</span>

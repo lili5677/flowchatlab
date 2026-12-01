@@ -298,4 +298,16 @@ class AdminFeatureTest extends TestCase
             'description' => 'Siswa memulai kuis.',
         ]);
     }
+
+    public function test_admin_layout_includes_collapsible_sidebar_controls(): void
+    {
+        $admin = $this->createAdmin();
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertStatus(200);
+        $response->assertSee('id="admin-sidebar"', false);
+        $response->assertSee('id="admin-sidebar-toggle"', false);
+        $response->assertSee('id="admin-sidebar-backdrop"', false);
+    }
 }

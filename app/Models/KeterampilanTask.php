@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
     'judul',
     'soal',
     'langkah',
+    'feedback_benar',
+    'feedback_salah',
 ])]
 class KeterampilanTask extends Model
 {

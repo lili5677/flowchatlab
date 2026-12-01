@@ -70,12 +70,15 @@ class QuizFlowTest extends TestCase
         $service = new QuizService;
         $attempt = $service->createNewAttempt($user);
 
+        $firstQId = $service->getAttemptQuestionIds($attempt)[0];
+        $firstQ = Question::findOrFail($firstQId);
+
         $response = $this->actingAs($user)->get(route('quiz.show', $attempt->id));
 
         $response->assertStatus(200);
-        // Correct key and explanation for question 1 should NOT be in the data
-        $response->assertDontSee('"correct_key":"A"');
-        $response->assertDontSee('"explanation":"Terminator (oval) menandai mulai dan selesai."');
+        // Correct key and explanation should NOT be leaked before answering
+        $response->assertDontSee('"correct_key":'.json_encode($firstQ->correct_key), false);
+        $response->assertDontSee('"explanation":'.json_encode($firstQ->explanation), false);
     }
 
     /**

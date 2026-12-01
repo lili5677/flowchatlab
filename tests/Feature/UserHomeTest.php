@@ -65,4 +65,19 @@ class UserHomeTest extends TestCase
         $response->assertSee('OUTPUT / I/O');
         $response->assertSee('TERMINATOR');
     }
+
+    /**
+     * Test all student public pages render the responsive hamburger menu and navigation links.
+     */
+    public function test_student_pages_render_responsive_hamburger_navbar(): void
+    {
+        foreach (['/', '/materi', '/simulasi', '/quiz', '/quiz/keterampilan'] as $url) {
+            $response = $this->get($url);
+            $response->assertStatus(200);
+            $response->assertSee('id="mobile-menu-btn"', false);
+            $response->assertSee('id="mobile-menu"', false);
+            $response->assertSee('Quiz Pengetahuan');
+            $response->assertSee('Quiz Keterampilan');
+        }
+    }
 }

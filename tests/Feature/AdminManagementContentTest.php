@@ -150,6 +150,8 @@ class AdminManagementContentTest extends TestCase
                 ['teks' => 'Cetak Nama', 'simbol' => 'IO'],
                 ['teks' => 'Selesai', 'simbol' => 'T'],
             ],
+            'feedback_benar' => 'Feedback kustom saat benar.',
+            'feedback_salah' => 'Feedback kustom saat salah.',
         ]);
 
         $storeResponse->assertRedirect(route('admin.quiz-keterampilan.index'));
@@ -157,6 +159,8 @@ class AdminManagementContentTest extends TestCase
             'kode' => 'KS-TEST-01',
             'judul' => 'Tugas Uji Coba Keterampilan',
             'level' => 1,
+            'feedback_benar' => 'Feedback kustom saat benar.',
+            'feedback_salah' => 'Feedback kustom saat salah.',
         ]);
 
         $task = KeterampilanTask::where('kode', 'KS-TEST-01')->firstOrFail();
@@ -164,12 +168,16 @@ class AdminManagementContentTest extends TestCase
         // 4. Show
         $this->actingAs($admin)->get(route('admin.quiz-keterampilan.show', $task->id))
             ->assertStatus(200)
-            ->assertSee('Tugas Uji Coba Keterampilan');
+            ->assertSee('Tugas Uji Coba Keterampilan')
+            ->assertSee('Feedback kustom saat benar.')
+            ->assertSee('Feedback kustom saat salah.');
 
         // 5. Edit form
         $this->actingAs($admin)->get(route('admin.quiz-keterampilan.edit', $task->id))
             ->assertStatus(200)
-            ->assertSee('Edit Tugas Keterampilan');
+            ->assertSee('Edit Tugas Keterampilan')
+            ->assertSee('Feedback Jika Jawaban Benar')
+            ->assertSee('Feedback Jika Jawaban Salah / Perlu Koreksi');
 
         // 6. Update
         $updateResponse = $this->actingAs($admin)->put(route('admin.quiz-keterampilan.update', $task->id), [
@@ -182,6 +190,8 @@ class AdminManagementContentTest extends TestCase
                 ['teks' => 'Proses Data', 'simbol' => 'P'],
                 ['teks' => 'Selesai Baru', 'simbol' => 'T'],
             ],
+            'feedback_benar' => 'Feedback benar diperbarui admin.',
+            'feedback_salah' => 'Feedback salah diperbarui admin.',
         ]);
 
         $updateResponse->assertRedirect(route('admin.quiz-keterampilan.index'));
@@ -189,6 +199,8 @@ class AdminManagementContentTest extends TestCase
             'id' => $task->id,
             'judul' => 'Tugas Keterampilan Diperbarui',
             'level' => 2,
+            'feedback_benar' => 'Feedback benar diperbarui admin.',
+            'feedback_salah' => 'Feedback salah diperbarui admin.',
         ]);
 
         // 7. Destroy

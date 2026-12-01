@@ -87,6 +87,8 @@ class AdminQuizKeterampilanController extends Controller
             'steps' => ['required', 'array', 'min:2'],
             'steps.*.teks' => ['required', 'string'],
             'steps.*.simbol' => ['required', 'string', Rule::in(['T', 'P', 'IO', 'D'])],
+            'feedback_benar' => ['nullable', 'string'],
+            'feedback_salah' => ['nullable', 'string'],
         ], [
             'kode.required' => 'Kode tugas wajib diisi (contoh: KS-1-5).',
             'kode.unique' => 'Kode tugas ini sudah digunakan.',
@@ -122,6 +124,8 @@ class AdminQuizKeterampilanController extends Controller
             'judul' => trim($validated['judul']),
             'soal' => trim($validated['soal']),
             'langkah' => $langkah,
+            'feedback_benar' => isset($validated['feedback_benar']) && trim($validated['feedback_benar']) !== '' ? trim($validated['feedback_benar']) : null,
+            'feedback_salah' => isset($validated['feedback_salah']) && trim($validated['feedback_salah']) !== '' ? trim($validated['feedback_salah']) : null,
         ]);
 
         $this->bankService->clearCache();
@@ -179,6 +183,8 @@ class AdminQuizKeterampilanController extends Controller
             'steps' => ['required', 'array', 'min:2'],
             'steps.*.teks' => ['required', 'string'],
             'steps.*.simbol' => ['required', 'string', Rule::in(['T', 'P', 'IO', 'D'])],
+            'feedback_benar' => ['nullable', 'string'],
+            'feedback_salah' => ['nullable', 'string'],
         ], [
             'kode.required' => 'Kode tugas wajib diisi.',
             'kode.unique' => 'Kode tugas ini sudah digunakan.',
@@ -213,6 +219,8 @@ class AdminQuizKeterampilanController extends Controller
             'judul' => trim($validated['judul']),
             'soal' => trim($validated['soal']),
             'langkah' => $langkah,
+            'feedback_benar' => isset($validated['feedback_benar']) && trim($validated['feedback_benar']) !== '' ? trim($validated['feedback_benar']) : null,
+            'feedback_salah' => isset($validated['feedback_salah']) && trim($validated['feedback_salah']) !== '' ? trim($validated['feedback_salah']) : null,
         ]);
 
         $this->bankService->clearCache();

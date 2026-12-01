@@ -156,7 +156,12 @@ class QuizKeterampilanController extends Controller
 
         // Check and evaluate server-side
         $kunciLangkah = $currentTask['langkah'] ?? [];
-        $evaluasi = $this->checker->check($kunciLangkah, $jawabanSiswa);
+        $evaluasi = $this->checker->check(
+            $kunciLangkah,
+            $jawabanSiswa,
+            $currentTask['feedback_benar'] ?? null,
+            $currentTask['feedback_salah'] ?? null
+        );
 
         // Save to session
         $quiz['results'][$currentIndex] = $evaluasi;
@@ -276,13 +281,17 @@ class QuizKeterampilanController extends Controller
                             ];
                         }
 
+                        $fallbackPesan = $score >= 100
+                            ? (! empty($t['feedback_benar']) ? [$t['feedback_benar']] : ['Semua langkah sudah tepat.'])
+                            : (! empty($t['feedback_salah']) ? [$t['feedback_salah']] : ['Perhatikan kembali simbol dan urutan logika alur.']);
+
                         $results[$idx] = [
                             'skor' => $score,
                             'is_semua_benar' => $score >= 100,
                             'simbol_benar' => $simbolBenar,
                             'total_langkah' => $totalLangkah,
                             'evaluasi_langkah' => $evaluasiLangkah,
-                            'pesan' => $score >= 100 ? [] : ['Perhatikan kembali simbol dan urutan logika alur.'],
+                            'pesan' => $fallbackPesan,
                         ];
                     }
 

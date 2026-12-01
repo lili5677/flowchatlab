@@ -64,6 +64,8 @@ class KeterampilanBankService
                         'judul' => $task->judul,
                         'soal' => $task->soal,
                         'langkah' => $task->langkah ?? [],
+                        'feedback_benar' => $task->feedback_benar,
+                        'feedback_salah' => $task->feedback_salah,
                     ];
                 }
 
@@ -124,6 +126,8 @@ class KeterampilanBankService
                         'judul' => $task->judul,
                         'soal' => $task->soal,
                         'langkah' => $task->langkah ?? [],
+                        'feedback_benar' => $task->feedback_benar,
+                        'feedback_salah' => $task->feedback_salah,
                     ];
                 }
             }

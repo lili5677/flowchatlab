@@ -90,6 +90,27 @@
             </div>
         </div>
 
+        <!-- Custom Feedback Preview (2 Kolom) -->
+        <div class="space-y-3 pt-4 border-t border-slate-100">
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                Feedback &amp; Pembahasan Evaluasi (Kustom)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
+                    <div class="text-[10px] font-black uppercase tracking-wider text-emerald-800">✓ Jika Jawaban Benar</div>
+                    <p class="text-xs text-emerald-950 font-medium leading-relaxed">
+                        {{ $task->feedback_benar ?: 'Belum diisi (akan menggunakan pesan standar sistem).' }}
+                    </p>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1.5">
+                    <div class="text-[10px] font-black uppercase tracking-wider text-rose-800">✕ Jika Jawaban Salah</div>
+                    <p class="text-xs text-rose-950 font-medium leading-relaxed">
+                        {{ $task->feedback_salah ?: 'Belum diisi (akan menggunakan pesan koreksi standar sistem).' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
     </div>
 
 </div>

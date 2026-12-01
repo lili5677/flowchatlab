@@ -275,4 +275,74 @@ class QuizKeterampilanTest extends TestCase
         $response->assertSee('85');
         $response->assertSee('Siswa Pintar');
     }
+
+    /**
+     * 9. Feedback kustom admin tampil saat submit tugas (benar/salah) dan tombol "Cek Evaluasi & Pembahasan" sudah dihapus.
+     */
+    public function test_feedback_kustom_admin_tampil_dan_tombol_cek_evaluasi_dihapus(): void
+    {
+        $task = $this->bankService->findTaskByCode('KS-1-1');
+        $this->assertNotNull($task);
+
+        $task['feedback_benar'] = 'Kustom Benar: Mantap sekali alurnya!';
+        $task['feedback_salah'] = 'Kustom Salah: Perhatikan lagi simbol proses ya!';
+
+        session([
+            'quiz_keterampilan' => [
+                'tasks' => [$task],
+                'current_index' => 0,
+                'results' => [0 => null],
+                'user_answers' => [0 => null],
+                'skor_akhir' => null,
+                'status' => 'in_progress',
+            ],
+        ]);
+
+        // Submit jawaban dengan 1 simbol salah
+        $submitWrong = $this->post(route('quiz.keterampilan.submit'), [
+            'jawaban' => [
+                ['teks' => 'Mulai', 'simbol' => 'T'],
+                ['teks' => 'Masukkan panjang sisi (s)', 'simbol' => 'IO'],
+                ['teks' => 'Hitung Keliling = 4 * s', 'simbol' => 'D'], // Salah
+                ['teks' => 'Tampilkan Keliling', 'simbol' => 'IO'],
+                ['teks' => 'Selesai', 'simbol' => 'T'],
+            ],
+        ]);
+        $submitWrong->assertRedirect(route('quiz.keterampilan.tugas'));
+
+        $pageWrong = $this->get(route('quiz.keterampilan.tugas'));
+        $pageWrong->assertStatus(200);
+        $pageWrong->assertSee('Kustom Salah: Perhatikan lagi simbol proses ya!');
+        $pageWrong->assertDontSee('seharusnya Proses.');
+        $pageWrong->assertDontSee('Cek Evaluasi');
+
+        // Reset session untuk uji jawaban benar
+        session([
+            'quiz_keterampilan' => [
+                'tasks' => [$task],
+                'current_index' => 0,
+                'results' => [0 => null],
+                'user_answers' => [0 => null],
+                'skor_akhir' => null,
+                'status' => 'in_progress',
+            ],
+        ]);
+
+        $submitRight = $this->post(route('quiz.keterampilan.submit'), [
+            'jawaban' => [
+                ['teks' => 'Mulai', 'simbol' => 'T'],
+                ['teks' => 'Masukkan panjang sisi (s)', 'simbol' => 'IO'],
+                ['teks' => 'Hitung Keliling = 4 * s', 'simbol' => 'P'],
+                ['teks' => 'Tampilkan Keliling', 'simbol' => 'IO'],
+                ['teks' => 'Selesai', 'simbol' => 'T'],
+            ],
+        ]);
+        $submitRight->assertRedirect(route('quiz.keterampilan.tugas'));
+
+        $pageRight = $this->get(route('quiz.keterampilan.tugas'));
+        $pageRight->assertStatus(200);
+        $pageRight->assertSee('Kustom Benar: Mantap sekali alurnya!');
+        $pageRight->assertDontSee('Semua langkah sudah tepat.');
+        $pageRight->assertDontSee('Cek Evaluasi');
+    }
 }

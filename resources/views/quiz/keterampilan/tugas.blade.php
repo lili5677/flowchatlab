@@ -320,6 +320,24 @@
                 grid-template-columns: 1fr 1fr;
             }
         }
+
+        @media (max-width: 639px) {
+            .flow-node-T,
+            .flow-node-IO,
+            .flow-node-P,
+            .flow-node-empty {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0.85rem 1.25rem !important;
+            }
+            .flow-node-D {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 1.25rem 1.5rem !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-[#10B981] text-slate-900 flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
@@ -394,27 +412,27 @@
                     </div>
 
                     <!-- Right: 3 Summary Status Boxes -->
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto">
                         <!-- Box 1: Tugas Ke- -->
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-3.5 text-center min-w-[90px]">
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3.5 text-center min-w-0">
                             <span class="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Tugas</span>
-                            <span class="text-base sm:text-lg font-black text-slate-900 mt-0.5 block">
-                                {{ sprintf('%02d', $taskNumber) }} <span class="text-xs text-slate-400 font-bold">/ {{ sprintf('%02d', $totalTasks) }}</span>
+                            <span class="text-sm sm:text-lg font-black text-slate-900 mt-0.5 block">
+                                {{ sprintf('%02d', $taskNumber) }} <span class="text-[11px] sm:text-xs text-slate-400 font-bold">/ {{ sprintf('%02d', $totalTasks) }}</span>
                             </span>
                         </div>
 
                         <!-- Box 2: Skor Sementara -->
-                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 sm:p-3.5 text-center min-w-[90px]">
+                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-2.5 sm:p-3.5 text-center min-w-0">
                             <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wider block">Skor Smt.</span>
-                            <span class="text-base sm:text-lg font-black text-emerald-600 mt-0.5 block">
-                                {{ $skorSementara }} <span class="text-xs text-emerald-700/60 font-bold">Poin</span>
+                            <span class="text-sm sm:text-lg font-black text-emerald-600 mt-0.5 block">
+                                {{ $skorSementara }} <span class="text-[11px] sm:text-xs text-emerald-700/60 font-bold">Poin</span>
                             </span>
                         </div>
 
                         <!-- Box 3: Waktu Berjalan (UI Timer Display) -->
-                        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3 sm:p-3.5 text-center min-w-[90px]">
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-2.5 sm:p-3.5 text-center min-w-0">
                             <span class="text-[10px] font-black text-amber-800 uppercase tracking-wider block">Waktu</span>
-                            <span id="quiz-timer-display" class="text-base sm:text-lg font-black text-amber-900 mt-0.5 block font-mono">
+                            <span id="quiz-timer-display" class="text-sm sm:text-lg font-black text-amber-900 mt-0.5 block font-mono">
                                 00:00
                             </span>
                         </div>
@@ -617,7 +635,7 @@
                                         $kunciName = e($eval['nama_simbol_kunci'] ?? '');
 
                                         $statusPill = $isWrong
-                                            ? '<span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs flex items-center gap-1.5"><span>✕</span><span>Keliru: Seharusnya <strong>'.$kunciName.'</strong></span></span>'
+                                            ? '<span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs flex items-center gap-1.5"><span>✕</span><span>Keliru · Kunci: <strong>'.$kunciName.'</strong></span></span>'
                                             : '<span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs flex items-center gap-1.5"><span>✓</span><span>Simbol Tepat: <strong>'.$kunciName.'</strong></span></span>';
 
                                         $nodeHtml = '';
@@ -851,16 +869,16 @@
                         </div>
                     </div>
 
-                    <!-- Koreksi Evaluasi -->
+                    <!-- Koreksi Evaluasi / Feedback Pembahasan -->
                     <div class="p-4 rounded-2xl {{ $result['is_semua_benar'] ? 'bg-emerald-50/80 border border-emerald-200' : 'bg-rose-50/80 border border-rose-200' }} space-y-2">
                         <div class="text-xs font-black {{ $result['is_semua_benar'] ? 'text-emerald-800' : 'text-rose-800' }}">
                             {{ $result['is_semua_benar'] ? '🎉 Catatan Penilaian: Sempurna' : '⚠️ Catatan Evaluasi Jawaban:' }}
                         </div>
-                        <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold {{ $result['is_semua_benar'] ? 'text-emerald-700' : 'text-rose-700' }}">
+                        <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-relaxed {{ $result['is_semua_benar'] ? 'text-emerald-700' : 'text-rose-700' }}">
                             @foreach($result['pesan'] as $pesan)
                                 <li class="flex items-start gap-2">
-                                    <span>{{ $result['is_semua_benar'] ? '✓' : '•' }}</span>
-                                    <span>{{ $pesan }}</span>
+                                    <span class="shrink-0">{{ $result['is_semua_benar'] ? '✓' : '•' }}</span>
+                                    <span>{!! nl2br(e($pesan)) !!}</span>
                                 </li>
                             @endforeach
                         </ul>
@@ -910,7 +928,7 @@
             @endif
 
             <!-- ================= 7. BILAH AKSI BAWAH ================= -->
-            <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-xl shadow-amber-950/10 border border-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-xl shadow-amber-950/10 border border-white flex flex-col sm:flex-row items-center {{ $isSubmitted ? 'justify-end' : 'justify-between' }} gap-4">
                 
                 @if(! $isSubmitted)
                     <!-- Pre-submission Actions -->
@@ -923,10 +941,6 @@
                     </button>
                 @else
                     <!-- Post-submission Actions -->
-                    <a href="#solusi-section" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm py-3 px-6 rounded-full text-center transition">
-                        🔍 Cek Evaluasi &amp; Pembahasan
-                    </a>
-
                     <form action="{{ route('quiz.keterampilan.next') }}" method="POST" class="w-full sm:w-auto">
                         @csrf
                         <button type="submit" class="w-full sm:w-auto bg-[#10B981] hover:bg-[#059669] text-white font-black text-sm py-3.5 px-8 rounded-full shadow-lg shadow-emerald-600/20 text-center transition cursor-pointer hover:scale-[1.02]">
