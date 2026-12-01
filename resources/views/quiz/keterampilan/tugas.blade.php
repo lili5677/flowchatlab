@@ -883,47 +883,6 @@
                             @endforeach
                         </ul>
                     </div>
-
-                    <!-- Kunci Urutan Alur Sebagai Rangkaian Chip Berpanah -->
-                    <div class="space-y-3 pt-2">
-                        <div class="text-xs font-extrabold text-slate-900">
-                            Urutan Alur Standar Kunci Jawaban:
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5 p-4 rounded-2xl bg-[#FFFDF7] border border-[#FDE6B7]">
-                            @foreach($currentTask['langkah'] as $kIdx => $kLangkah)
-                                @php
-                                    $kSym = $kLangkah['simbol'];
-                                    $kBadgeClass = 'bg-slate-800 text-white';
-                                    if ($kSym === 'D') {
-                                        $kBadgeClass = 'bg-amber-500 text-slate-950 font-black'; // Keputusan oranye mencolok
-                                    } elseif ($kSym === 'IO') {
-                                        $kBadgeClass = 'bg-sky-100 text-sky-800 font-bold border border-sky-300';
-                                    } elseif ($kSym === 'T') {
-                                        $kBadgeClass = 'bg-slate-900 text-white font-bold';
-                                    } else {
-                                        $kBadgeClass = 'bg-slate-200 text-slate-800 font-bold';
-                                    }
-                                @endphp
-
-                                <div class="inline-flex items-center gap-2 p-2 px-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                                    <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black flex items-center justify-center">
-                                        {{ $kIdx + 1 }}
-                                    </span>
-                                    <span class="text-xs font-bold text-slate-800">
-                                        {{ $kLangkah['teks'] }}
-                                    </span>
-                                    <span class="text-[10px] px-2 py-0.5 rounded-md {{ $kBadgeClass }}">
-                                        {{ \App\Services\KeterampilanChecker::SIMBOL_NAMES[$kSym] ?? $kSym }}
-                                    </span>
-                                </div>
-
-                                @if(! $loop->last)
-                                    <span class="text-slate-400 font-black text-sm select-none">→</span>
-                                @endif
-                            @endforeach
-                        </div>
-                    </div>
                 </div>
             @endif
 

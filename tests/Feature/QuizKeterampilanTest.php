@@ -315,6 +315,7 @@ class QuizKeterampilanTest extends TestCase
         $pageWrong->assertSee('Kustom Salah: Perhatikan lagi simbol proses ya!');
         $pageWrong->assertDontSee('seharusnya Proses.');
         $pageWrong->assertDontSee('Cek Evaluasi');
+        $pageWrong->assertDontSee('Urutan Alur Standar Kunci Jawaban');
 
         // Reset session untuk uji jawaban benar
         session([
