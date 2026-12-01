@@ -33,10 +33,13 @@ class KeterampilanChecker
 
         // Build lookup map for key steps by normalized text
         $kunciMap = [];
+        $expectedUrutans = [];
         foreach ($kunciLangkah as $item) {
             $norm = $this->normalizeText($item['teks'] ?? '');
             $kunciMap[$norm] = $item;
+            $expectedUrutans[] = (int) ($item['urutan'] ?? 999);
         }
+        sort($expectedUrutans);
 
         // 1. Completeness Check
         $isLengkap = ($langkahTerpasang === $n);
@@ -45,12 +48,12 @@ class KeterampilanChecker
             $pesanKoreksi[] = "Masih ada {$sisa} langkah yang belum dipasang.";
         }
 
-        // 2. Symbol Check & Per-step Evaluation
+        // 2. Symbol & Position Checks (Per-step Evaluation)
         $simbolBenar = 0;
         $evaluasiLangkah = [];
         $urutanNumbers = [];
 
-        foreach ($jawabanSiswa as $step) {
+        foreach ($jawabanSiswa as $idx => $step) {
             $teks = $step['teks'] ?? '';
             $cleanTeks = html_entity_decode(html_entity_decode($teks, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $norm = $this->normalizeText($cleanTeks);
@@ -80,7 +83,7 @@ class KeterampilanChecker
             }
 
             $simbolKunci = $kunci['simbol'] ?? null;
-            $urutanKunci = $kunci['urutan'] ?? 999;
+            $urutanKunci = (int) ($kunci['urutan'] ?? 999);
             $urutanNumbers[] = $urutanKunci;
 
             $namaSimbolKunci = self::SIMBOL_NAMES[$simbolKunci] ?? $simbolKunci;
@@ -92,8 +95,11 @@ class KeterampilanChecker
                 $simbolBenar++;
                 $isSimbolTepat = true;
             } else {
-                $pesanKoreksi[] = "“{$cleanTeks}”: seharusnya {$namaSimbolKunci}.";
+                $pesanKoreksi[] = "“{$cleanTeks}”: simbol tidak tepat.";
             }
+
+            $expectedUrutan = $expectedUrutans[$idx] ?? null;
+            $isUrutanTepat = ($kunci !== null && $expectedUrutan !== null && $urutanKunci === $expectedUrutan);
 
             $evaluasiLangkah[] = [
                 'teks' => $kunci !== null ? $kunci['teks'] : $cleanTeks,
@@ -101,15 +107,13 @@ class KeterampilanChecker
                 'simbol_kunci' => $simbolKunci,
                 'nama_simbol_kunci' => $namaSimbolKunci,
                 'is_simbol_benar' => $isSimbolTepat,
+                'is_urutan_benar' => $isUrutanTepat,
                 'urutan_kunci' => $urutanKunci,
-                'is_salah' => ! $isSimbolTepat, // may also be marked if sequence is wrong
+                'is_salah' => (! $isSimbolTepat || ! $isUrutanTepat),
             ];
         }
 
         // 3. Sequence Check
-        // "Urutan tepat: dari atas ke bawah, nomor urutan tidak pernah menurun; laporkan hanya pelanggaran urutan PERTAMA."
-        // A sequence is valid if for every i < j, urutan[i] <= urutan[j].
-        // The first violation occurs at index i if urutan[i] > min(urutan[j] for all j > i).
         $urutanBenar = true;
         $firstWrongIndex = null;
         $totalInstalled = count($urutanNumbers);
@@ -126,7 +130,8 @@ class KeterampilanChecker
 
         if (! $urutanBenar && $firstWrongIndex !== null) {
             $langkahSalah = $evaluasiLangkah[$firstWrongIndex]['teks'] ?? '';
-            $pesanKoreksi[] = "Urutan “{$langkahSalah}” terlalu awal.";
+            $pesanKoreksi[] = "Peletakan langkah “{$langkahSalah}” belum tepat.";
+            $evaluasiLangkah[$firstWrongIndex]['is_urutan_benar'] = false;
             $evaluasiLangkah[$firstWrongIndex]['is_salah'] = true;
         }
 

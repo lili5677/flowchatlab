@@ -447,11 +447,13 @@
 
                                 @forelse($evaluasiLangkah as $step)
                                 @php
-                                    $stepOk      = $step['is_simbol_benar'] ?? false;
+                                    $simbolOk    = (bool) ($step['is_simbol_benar'] ?? false);
+                                    $urutanOk    = array_key_exists('is_urutan_benar', $step)
+                                        ? (bool) $step['is_urutan_benar']
+                                        : ! ($step['is_salah'] ?? false);
+                                    $stepOk      = $simbolOk && $urutanOk;
                                     $teks        = $step['teks'] ?? '-';
                                     $simSiswa    = strtoupper($step['simbol_siswa'] ?? '');
-                                    $simKunci    = strtoupper($step['simbol_kunci'] ?? '');
-                                    $namaKunci   = $step['nama_simbol_kunci'] ?? $simKunci;
 
                                     $namaSiswa = match($simSiswa) {
                                         'T'  => 'Terminator (Oval)',
@@ -460,17 +462,10 @@
                                         'D'  => 'Belah Ketupat (Decision)',
                                         default => $simSiswa ?: '—',
                                     };
-                                    $namaKunciDisplay = match($simKunci) {
-                                        'T'  => 'Terminator (Oval)',
-                                        'P'  => 'Persegi Panjang (Proses)',
-                                        'IO' => 'Jajar Genjang (I/O)',
-                                        'D'  => 'Belah Ketupat (Decision)',
-                                        default => $namaKunci,
-                                    };
                                 @endphp
                                 <div class="p-4 {{ $stepOk ? 'step-card-correct' : 'step-card-wrong' }}">
                                     <!-- Top row -->
-                                    <div class="flex items-start justify-between gap-3 mb-3">
+                                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-3">
                                         <div class="flex items-start gap-2.5">
                                             <div class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] font-black mt-0.5
                                                 {{ $stepOk ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white' }}">
@@ -478,48 +473,31 @@
                                             </div>
                                             <div class="font-bold text-slate-800 text-sm leading-snug">{{ $teks }}</div>
                                         </div>
-                                        <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide flex-shrink-0
-                                            {{ $stepOk ? 'badge-correct' : 'badge-wrong' }}">
-                                            {{ $stepOk ? '✓ Tepat' : '✗ Koreksi' }}
-                                        </span>
+                                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide {{ $simbolOk ? 'badge-correct' : 'badge-wrong' }}">
+                                                {{ $simbolOk ? '✓ Simbol Tepat' : '✕ Simbol Tidak Tepat' }}
+                                            </span>
+                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide {{ $urutanOk ? 'badge-correct' : 'badge-wrong' }}">
+                                                {{ $urutanOk ? '✓ Letak Tepat' : '✕ Peletakan Salah' }}
+                                            </span>
+                                        </div>
                                     </div>
 
-                                    <!-- Jawaban vs Kunci -->
-                                    <div class="grid {{ $stepOk ? 'grid-cols-1' : 'grid-cols-2' }} gap-3">
-                                        <!-- Jawaban Kamu -->
-                                        <div>
-                                            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
-                                                {{ $stepOk ? 'Jawaban Kamu' : 'Jawaban Kamu (Kurang Tepat):' }}
-                                            </div>
-                                            @if($simSiswa === 'T')
-                                                <div class="shape-T">{{ $namaSiswa }}</div>
-                                            @elseif($simSiswa === 'IO')
-                                                <div class="shape-IO-wrap"><span>{{ $namaSiswa }}</span></div>
-                                            @elseif($simSiswa === 'P')
-                                                <div class="shape-P">{{ $namaSiswa }}</div>
-                                            @elseif($simSiswa === 'D')
-                                                <div class="shape-D">{{ $namaSiswa }}</div>
-                                            @else
-                                                <span class="text-xs font-bold text-slate-400 italic">Tidak dipilih</span>
-                                            @endif
+                                    <!-- Jawaban Kamu -->
+                                    <div>
+                                        <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">
+                                            {{ $simbolOk ? 'Simbol Jawaban Kamu:' : 'Simbol Jawaban Kamu (Tidak Tepat):' }}
                                         </div>
-
-                                        <!-- Kunci Jawaban (hanya tampil jika salah) -->
-                                        @if(!$stepOk)
-                                        <div>
-                                            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">Kunci Jawaban Seharusnya:</div>
-                                            @if($simKunci === 'T')
-                                                <div class="shape-T">{{ $namaKunciDisplay }}</div>
-                                            @elseif($simKunci === 'IO')
-                                                <div class="shape-IO-wrap"><span>{{ $namaKunciDisplay }}</span></div>
-                                            @elseif($simKunci === 'P')
-                                                <div class="shape-P">{{ $namaKunciDisplay }}</div>
-                                            @elseif($simKunci === 'D')
-                                                <div class="shape-D">{{ $namaKunciDisplay }}</div>
-                                            @else
-                                                <span class="text-xs font-bold text-slate-700">{{ $namaKunciDisplay }}</span>
-                                            @endif
-                                        </div>
+                                        @if($simSiswa === 'T')
+                                            <div class="shape-T">{{ $namaSiswa }}</div>
+                                        @elseif($simSiswa === 'IO')
+                                            <div class="shape-IO-wrap"><span>{{ $namaSiswa }}</span></div>
+                                        @elseif($simSiswa === 'P')
+                                            <div class="shape-P">{{ $namaSiswa }}</div>
+                                        @elseif($simSiswa === 'D')
+                                            <div class="shape-D">{{ $namaSiswa }}</div>
+                                        @else
+                                            <span class="text-xs font-bold text-slate-400 italic">Tidak dipilih</span>
                                         @endif
                                     </div>
                                 </div>

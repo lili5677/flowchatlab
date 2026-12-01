@@ -278,6 +278,8 @@ class QuizKeterampilanController extends Controller
                                 'simbol_kunci' => $l['simbol'] ?? 'P',
                                 'simbol_siswa' => $isBenar ? ($l['simbol'] ?? 'P') : ($l['simbol'] === 'P' ? 'IO' : 'P'),
                                 'is_simbol_benar' => $isBenar,
+                                'is_urutan_benar' => $isBenar,
+                                'is_salah' => ! $isBenar,
                             ];
                         }
 

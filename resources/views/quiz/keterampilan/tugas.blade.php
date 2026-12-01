@@ -627,16 +627,25 @@
                                 @php
                                     $renderEvalNode = function($eval, $idx) {
                                         $sym = $eval['simbol_siswa'];
-                                        $isWrong = $eval['is_salah'] ?? false;
+                                        $isSymbolOk = (bool) ($eval['is_simbol_benar'] ?? false);
+                                        $isOrderOk = array_key_exists('is_urutan_benar', $eval)
+                                            ? (bool) $eval['is_urutan_benar']
+                                            : ! ($eval['is_salah'] ?? false);
+                                        $isWrong = ! $isSymbolOk || ! $isOrderOk;
                                         $stepNumStr = sprintf('%02d', $idx + 1);
                                         $cleanText = html_entity_decode(html_entity_decode($eval['teks'], ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
                                         $displayClean = ucfirst(preg_replace('/^(ya|tidak)\s*:\s*/i', '', $cleanText));
                                         $escapedText = e($displayClean);
-                                        $kunciName = e($eval['nama_simbol_kunci'] ?? '');
 
-                                        $statusPill = $isWrong
-                                            ? '<span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs flex items-center gap-1.5"><span>✕</span><span>Keliru · Kunci: <strong>'.$kunciName.'</strong></span></span>'
-                                            : '<span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs flex items-center gap-1.5"><span>✓</span><span>Simbol Tepat: <strong>'.$kunciName.'</strong></span></span>';
+                                        $simbolPill = $isSymbolOk
+                                            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✓</span><span>Simbol Tepat</span></span>'
+                                            : '<span class="px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✕</span><span>Simbol Tidak Tepat</span></span>';
+
+                                        $letakPill = $isOrderOk
+                                            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✓</span><span>Letak Tepat</span></span>'
+                                            : '<span class="px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✕</span><span>Peletakan Salah</span></span>';
+
+                                        $statusPill = $simbolPill.' '.$letakPill;
 
                                         $nodeHtml = '';
                                         if ($sym === 'T') {
@@ -669,7 +678,7 @@
 
                                         return '
                                             <div class="flow-item-wrapper w-full flex flex-col items-center">
-                                                <div class="flex items-center gap-2 mb-2 z-10">
+                                                <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2 z-10">
                                                     <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center shadow-xs">'.$stepNumStr.'</span>
                                                     '.$statusPill.'
                                                 </div>

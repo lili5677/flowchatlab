@@ -103,7 +103,7 @@ class QuizKeterampilanTest extends TestCase
         $this->assertSame(90, $result['skor']);
         $this->assertTrue($result['urutan_benar']);
         $this->assertSame(4, $result['simbol_benar']);
-        $this->assertContains('“Hitung Keliling = 4 * s”: seharusnya Proses.', $result['pesan']);
+        $this->assertContains('“Hitung Keliling = 4 * s”: simbol tidak tepat.', $result['pesan']);
     }
 
     /**
@@ -345,5 +345,72 @@ class QuizKeterampilanTest extends TestCase
         $pageRight->assertSee('Kustom Benar: Mantap sekali alurnya!');
         $pageRight->assertDontSee('Semua langkah sudah tepat.');
         $pageRight->assertDontSee('Cek Evaluasi');
+    }
+
+    /**
+     * 10. Koreksi mengecek simbol dan peletakan secara terpisah tanpa membocorkan simbol atau urutan kunci.
+     */
+    public function test_koreksi_mengecek_simbol_dan_letak_tanpa_membocorkan_kunci(): void
+    {
+        $task = $this->bankService->findTaskByCode('KS-1-1');
+        $this->assertNotNull($task);
+
+        $task['feedback_salah'] = 'Cek ulang posisi awal/akhir serta bentuk simbol masing-masing blok.';
+
+        // Skenario campuran ke-4 kasus:
+        // 0: Selesai (T) di posisi 1 -> Simbol benar (T), Letak salah (seharusnya akhir)
+        // 1: Masukkan panjang sisi (s) (P) di posisi 2 -> Simbol salah (pakai P bukan IO), Letak tepat (urutan 2)
+        // 2: Hitung Keliling = 4 * s (P) di posisi 3 -> Simbol benar (P), Letak tepat (urutan 3)
+        // 3: Tampilkan Keliling (D) di posisi 4 -> Simbol salah (pakai D bukan IO), Letak tepat (urutan 4)
+        // 4: Mulai (IO) di posisi 5 -> Simbol salah (pakai IO bukan T), Letak salah (seharusnya awal)
+        $jawabanSiswa = [
+            ['teks' => 'Selesai', 'simbol' => 'T'],
+            ['teks' => 'Masukkan panjang sisi (s)', 'simbol' => 'P'],
+            ['teks' => 'Hitung Keliling = 4 * s', 'simbol' => 'P'],
+            ['teks' => 'Tampilkan Keliling', 'simbol' => 'D'],
+            ['teks' => 'Mulai', 'simbol' => 'IO'],
+        ];
+
+        $eval = $this->checker->check($task['langkah'], $jawabanSiswa, null, $task['feedback_salah']);
+
+        // Index 0: Simbol benar, Letak salah
+        $this->assertTrue($eval['evaluasi_langkah'][0]['is_simbol_benar']);
+        $this->assertFalse($eval['evaluasi_langkah'][0]['is_urutan_benar']);
+        $this->assertTrue($eval['evaluasi_langkah'][0]['is_salah']);
+
+        // Index 1: Simbol salah, Letak tepat
+        $this->assertFalse($eval['evaluasi_langkah'][1]['is_simbol_benar']);
+        $this->assertTrue($eval['evaluasi_langkah'][1]['is_urutan_benar']);
+        $this->assertTrue($eval['evaluasi_langkah'][1]['is_salah']);
+
+        // Index 2: Simbol benar, Letak tepat
+        $this->assertTrue($eval['evaluasi_langkah'][2]['is_simbol_benar']);
+        $this->assertTrue($eval['evaluasi_langkah'][2]['is_urutan_benar']);
+        $this->assertFalse($eval['evaluasi_langkah'][2]['is_salah']);
+
+        // Index 4: Simbol salah, Letak salah
+        $this->assertFalse($eval['evaluasi_langkah'][4]['is_simbol_benar']);
+        $this->assertFalse($eval['evaluasi_langkah'][4]['is_urutan_benar']);
+        $this->assertTrue($eval['evaluasi_langkah'][4]['is_salah']);
+
+        session([
+            'quiz_keterampilan' => [
+                'tasks' => [$task],
+                'current_index' => 0,
+                'results' => [0 => $eval],
+                'user_answers' => [0 => $jawabanSiswa],
+                'skor_akhir' => null,
+                'status' => 'in_progress',
+            ],
+        ]);
+
+        $page = $this->get(route('quiz.keterampilan.tugas'));
+        $page->assertStatus(200);
+        $page->assertSee('Simbol Tepat');
+        $page->assertSee('Peletakan Salah');
+        $page->assertSee('Simbol Tidak Tepat');
+        $page->assertSee('Letak Tepat');
+        $page->assertDontSee('Keliru · Kunci:');
+        $page->assertDontSee('Kunci:');
     }
 }
