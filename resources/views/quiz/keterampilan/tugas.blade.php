@@ -560,7 +560,14 @@
                                      data-palette-symbol="D"
                                      onclick="studentAddSymbol('D')"
                                      class="student-palette-item p-3 rounded-2xl border-2 border-orange-300 bg-orange-50 hover:bg-orange-100 cursor-grab active:cursor-grabbing flex flex-col items-center text-center gap-1 transition select-none shadow-2xs">
-                                    <span class="px-3 py-1 bg-amber-100 border border-amber-500 text-[10px] font-black text-amber-900 rounded-md">◇ Keputusan</span>
+                                    <span class="relative inline-flex items-center justify-center w-24 h-11">
+                                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
+                                            <polygon points="50,2 98,25 50,48 2,25"
+                                                    fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"
+                                                    stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                                        </svg>
+                                        <span class="relative text-[10px] font-black text-amber-900">Keputusan</span>
+                                    </span>
                                     <span class="text-[10px] font-bold text-slate-600">Cabang Ya / Tidak</span>
                                 </div>
                             </div>
@@ -937,7 +944,7 @@
                     return;
                 }
 
-                alert('Seret atau klik simbol dari "1. Palet Simbol Flowchart" terlebih dahulu, lalu tempelkan teks langkah ini ke simbol tersebut.');
+                openInfoModal();
             }
 
             function clearCanvas() {
@@ -1091,6 +1098,29 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Info: Pilih Simbol Dulu -->
+    <div id="infoModal"
+        class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+        onclick="if(event.target === this) closeInfoModal()">
+        <div class="w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+                <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h3 class="mb-2 text-lg font-extrabold text-slate-800">Pilih Simbol Dulu</h3>
+            <p class="mb-6 text-sm leading-relaxed text-slate-500">
+                Seret atau klik simbol dari <strong>"1. Palet Simbol Flowchart"</strong> terlebih dahulu,
+                lalu tempelkan teks langkah ini ke simbol tersebut.
+            </p>
+            <button type="button" onclick="closeInfoModal()"
+                class="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-slate-800 active:scale-95 cursor-pointer">
+                Mengerti
+            </button>
+        </div>
+    </div>
     <script>
         function openExitModal() {
             const modal = document.getElementById('exitModal');
@@ -1099,6 +1129,16 @@
         }
         function closeExitModal() {
             const modal = document.getElementById('exitModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function openInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
