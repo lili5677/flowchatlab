@@ -64,7 +64,7 @@ class SimulationSeeder extends Seeder
                 'slot_condition_text' => '< i = i + 1 (Increment) >',
                 'slot_text_inside' => 'i = i + 1',
                 'hint_text' => '<div class="p-3 bg-purple-50 rounded-2xl border border-purple-200 mb-2"><strong class="text-purple-900 block mb-1">Kaidah Standar ANSI/ISO 5807:</strong>Dalam struktur perulangan (looping), penambahan counter <code>i = i + 1</code> merupakan operasi aritmatika yang memerlukan <strong>Simbol Persegi Panjang (Process)</strong>.</div><p>Tanpa penambahan nilai <code>i</code>, kondisi <code>i &le; 5</code> akan selalu bernilai Benar sehingga terjadi <em>infinite loop</em>. Pasang simbol Proses pada slot perulangan.</p>',
-                'success_title' => '🏆 Selamat! Seluruh 3 Tantangan Tuntas!',
+                'success_title' => 'Selamat! Seluruh 3 Tantangan Tuntas!',
                 'success_desc' => 'Kamu telah berhasil menuntaskan ketiga pondasi utama algoritma: Percabangan (Branching), Kalkulasi Sekuensial, dan Perulangan (Looping)!',
                 'config_data' => [
                     'init_label' => 'Inisialisasi: i = 1',

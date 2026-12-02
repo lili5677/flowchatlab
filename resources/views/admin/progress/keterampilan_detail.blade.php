@@ -128,7 +128,13 @@
 
                 @if(! empty($pesanList))
                     <div class="p-3.5 rounded-2xl {{ $isOk ? 'bg-emerald-50/70 border border-emerald-200 text-emerald-800' : 'bg-rose-50/70 border border-rose-200 text-rose-800' }} text-xs space-y-1">
-                        <div class="font-black">{{ $isOk ? '✓ Evaluasi Tepat:' : '⚠️ Catatan Koreksi:' }}</div>
+                        <div class="font-black">
+                            @if($isOk)
+                                <i class="bi bi-check-circle-fill"></i> Evaluasi Tepat:
+                            @else
+                                <i class="bi bi-exclamation-triangle-fill"></i> Catatan Koreksi:
+                            @endif
+                        </div>
                         <ul class="space-y-1 font-medium">
                             @foreach($pesanList as $msg)
                                 <li>• {{ $msg }}</li>

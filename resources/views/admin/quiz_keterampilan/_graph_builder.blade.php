@@ -25,8 +25,8 @@
             <button type="button" onclick="adminCanvas?.zoomOut()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" title="Perkecil">−</button>
             <button type="button" onclick="adminCanvas?.resetZoom()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 cursor-pointer">100%</button>
             <button type="button" onclick="adminCanvas?.zoomIn()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" title="Perbesar">+</button>
-            <button type="button" onclick="loadBranchingPreset()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold transition cursor-pointer">
-                ✨ Template Percabangan
+            <button type="button" onclick="loadBranchingPreset()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold transition cursor-pointer inline-flex items-center gap-1">
+                <i class="bi bi-stars"></i> Template Percabangan
             </button>
             <button type="button" onclick="if(confirm('Kosongkan seluruh simbol di kanvas?')) adminCanvas?.clear()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition cursor-pointer">
                 Bersihkan
@@ -112,16 +112,16 @@
                         <select id="admin-node-symbol"
                                 onchange="if(selectedAdminNodeId) adminCanvas?.updateNodeSymbol(selectedAdminNodeId, this.value)"
                                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-                            <option value="T">⬭ Terminator (T)</option>
-                            <option value="IO">▱ Input / Output (IO)</option>
-                            <option value="P">▭ Proses (P)</option>
-                            <option value="D">◇ Keputusan (D — Ya &amp; Tidak)</option>
+                            <option value="T">Terminator (T)</option>
+                            <option value="IO">Input / Output (IO)</option>
+                            <option value="P">Proses (P)</option>
+                            <option value="D">Keputusan (D — Ya &amp; Tidak)</option>
                         </select>
                     </div>
 
                     <button type="button" onclick="adminCanvas?.removeSelectedNode()"
-                            class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer">
-                        🗑️ Hapus Simbol Ini
+                            class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                        <i class="bi bi-trash-fill"></i> Hapus Simbol Ini
                     </button>
                 </div>
             </div>

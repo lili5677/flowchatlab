@@ -123,7 +123,7 @@
                 <!-- Section: Informasi Dasar -->
                 <div>
                     <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs">✏️</span>
+                        <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="bi bi-pencil-fill"></i></span>
                         Informasi Dasar
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -175,7 +175,7 @@
                 <!-- Section: Ganti Password -->
                 <div class="pt-4 border-t border-slate-100">
                     <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xs">🔑</span>
+                        <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xs"><i class="bi bi-key-fill"></i></span>
                         Ganti Password
                     </h3>
                     <p class="text-[11px] text-slate-400 font-medium mb-4">Biarkan kosong jika tidak ingin mengubah password.</p>

@@ -44,8 +44,8 @@
             <a href="{{ route('admin.progress.export') }}" class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition">
                 Unduh CSV (Excel)
             </a>
-            <button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
-                🖨️ Cetak / Simpan PDF
+            <button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer inline-flex items-center gap-1.5">
+                <i class="bi bi-printer-fill"></i> Cetak / Simpan PDF
             </button>
         </div>
     </div>

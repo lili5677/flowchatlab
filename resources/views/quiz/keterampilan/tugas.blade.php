@@ -459,7 +459,7 @@
 
                             @if($isCompleted)
                                 <span class="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
-                                    ✓ {{ $tScore }} Poin
+                                    <i class="bi bi-check-lg"></i> {{ $tScore }} Poin
                                 </span>
                             @elseif($isActive)
                                 <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
@@ -467,7 +467,7 @@
                                 </span>
                             @else
                                 <span class="text-slate-400 text-xs font-bold flex items-center gap-1">
-                                    🔒 Terkunci
+                                    <i class="bi bi-lock-fill"></i> Terkunci
                                 </span>
                             @endif
                         </div>
@@ -510,7 +510,7 @@
 
                 <!-- Yellow notice box -->
                 <div class="p-3.5 rounded-2xl bg-[#FFF9EC] border border-[#FDE68A] text-[#92400E] text-xs font-bold flex items-center gap-2.5">
-                    <span class="text-base shrink-0">⚠️</span>
+                    <i class="bi bi-exclamation-triangle-fill text-base shrink-0 text-amber-600"></i>
                     <span>Tantangan Praktik: tidak tersedia petunjuk otomatis atau hint pada kuis ini. Analisis logika algoritma dan pilih simbol yang tepat secara mandiri.</span>
                 </div>
             </div>
@@ -625,7 +625,7 @@
                                     </span>
                                 @elseif($isInstalled)
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 shrink-0">
-                                        ✓
+                                        <i class="bi bi-check-lg"></i>
                                     </span>
                                 @endif
                             </div>
@@ -635,7 +635,7 @@
                     <!-- Kriteria Penilaian Card -->
                     <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                         <div class="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                            <span>📋</span>
+                            <i class="bi bi-card-checklist text-emerald-600"></i>
                             <span>Kriteria Penilaian:</span>
                         </div>
                         <ul class="text-[11px] text-slate-600 space-y-1.5 leading-relaxed font-medium">
@@ -671,7 +671,7 @@
                                 <button type="button" onclick="studentCanvas?.resetZoom()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 cursor-pointer">100%</button>
                                 <button type="button" onclick="studentCanvas?.zoomIn()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" title="Perbesar">+</button>
                                 <button type="button" onclick="clearCanvas()" aria-label="Reset Susunan Kanvas" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-full border border-slate-200 transition cursor-pointer flex items-center gap-1">
-                                    <span>🔄</span>
+                                    <i class="bi bi-arrow-repeat"></i>
                                     <span>Reset Kanvas</span>
                                 </button>
                             </div>
@@ -690,10 +690,10 @@
                                 <select id="student-node-symbol"
                                         onchange="if(selectedStudentNodeId) studentCanvas?.updateNodeSymbol(selectedStudentNodeId, this.value)"
                                         class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
-                                    <option value="T">⬭ Terminator</option>
-                                    <option value="IO">▱ Input/Output</option>
-                                    <option value="P">▭ Proses</option>
-                                    <option value="D">◇ Keputusan (Ya / Tidak)</option>
+                                    <option value="T">Terminator</option>
+                                    <option value="IO">Input/Output</option>
+                                    <option value="P">Proses</option>
+                                    <option value="D">Keputusan (Ya / Tidak)</option>
                                 </select>
                                 <select id="student-node-label-select"
                                         onchange="if(selectedStudentNodeId) studentCanvas?.updateNodeText(selectedStudentNodeId, this.value)"
@@ -701,8 +701,8 @@
                                     <option value="">-- Pilih Teks Langkah Soal --</option>
                                 </select>
                                 <button type="button" onclick="studentCanvas?.removeSelectedNode()"
-                                        class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold transition cursor-pointer">
-                                    ✕ Hapus
+                                        class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1">
+                                    <i class="bi bi-trash-fill"></i> Hapus
                                 </button>
                             </div>
                         </div>
@@ -733,11 +733,11 @@
                                                 <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white border border-slate-200">{{ $eval['simbol_siswa'] ?: '?' }}</span>
                                             </div>
                                             <div class="flex flex-wrap gap-1.5">
-                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black {{ $isSymbolOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
-                                                    {{ $isSymbolOk ? '✓ Simbol Tepat' : '✕ Simbol Tidak Tepat' }}
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black inline-flex items-center gap-1 {{ $isSymbolOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
+                                                    <i class="bi {{ $isSymbolOk ? 'bi-check-lg' : 'bi-x-lg' }}"></i> {{ $isSymbolOk ? 'Simbol Tepat' : 'Simbol Tidak Tepat' }}
                                                 </span>
-                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black {{ $isOrderOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
-                                                    {{ $isOrderOk ? '✓ Letak Tepat' : '✕ Peletakan Salah' }}
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black inline-flex items-center gap-1 {{ $isOrderOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
+                                                    <i class="bi {{ $isOrderOk ? 'bi-check-lg' : 'bi-x-lg' }}"></i> {{ $isOrderOk ? 'Letak Tepat' : 'Peletakan Salah' }}
                                                 </span>
                                             </div>
                                         </div>
@@ -782,13 +782,19 @@
 
                     <!-- Koreksi Evaluasi / Feedback Pembahasan -->
                     <div class="p-4 rounded-2xl {{ $result['is_semua_benar'] ? 'bg-emerald-50/80 border border-emerald-200' : 'bg-rose-50/80 border border-rose-200' }} space-y-2">
-                        <div class="text-xs font-black {{ $result['is_semua_benar'] ? 'text-emerald-800' : 'text-rose-800' }}">
-                            {{ $result['is_semua_benar'] ? '🎉 Catatan Penilaian: Sempurna' : '⚠️ Catatan Koreksi & Feedback Perbaikan:' }}
+                        <div class="text-xs font-black {{ $result['is_semua_benar'] ? 'text-emerald-800' : 'text-rose-800' }} flex items-center gap-1.5">
+                            @if($result['is_semua_benar'])
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Catatan Penilaian: Sempurna</span>
+                            @else
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                <span>Catatan Koreksi &amp; Feedback Perbaikan:</span>
+                            @endif
                         </div>
                         <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-relaxed {{ $result['is_semua_benar'] ? 'text-emerald-700' : 'text-rose-700' }}">
                             @foreach($result['pesan'] as $pesan)
                                 <li class="flex items-start gap-2">
-                                    <span class="shrink-0">{{ $result['is_semua_benar'] ? '✓' : '•' }}</span>
+                                    <span class="shrink-0">@if($result['is_semua_benar'])<i class="bi bi-check-lg"></i>@else &bull; @endif</span>
                                     <span>{!! nl2br(e($pesan)) !!}</span>
                                 </li>
                             @endforeach
@@ -797,7 +803,7 @@
 
                     @if(! $result['is_semua_benar'] && ! empty($result['feedback_kustom']))
                         <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
-                            <div class="text-xs font-black text-amber-900">💡 Catatan Pembahasan Soal:</div>
+                            <div class="text-xs font-black text-amber-900"><i class="bi bi-lightbulb-fill text-amber-600"></i> Catatan Pembahasan Soal:</div>
                             <p class="text-xs sm:text-[13px] font-medium text-amber-900 leading-relaxed">
                                 {!! nl2br(e($result['feedback_kustom'])) !!}
                             </p>
@@ -895,8 +901,8 @@
                     }
                     if (badge) {
                         if (isUsed) {
-                            badge.innerText = '✓ Terpasang';
-                            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 shrink-0 transition';
+                            badge.innerHTML = '<i class="bi bi-check-lg"></i> Terpasang';
+                            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 shrink-0 transition inline-flex items-center gap-1';
                         } else {
                             badge.innerText = 'Pasang';
                             badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 shrink-0 transition';

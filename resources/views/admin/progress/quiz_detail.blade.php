@@ -143,7 +143,7 @@
                 <!-- Pembahasan / Explanation -->
                 @if($q && $q->explanation)
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs">
-                        <span class="font-bold text-slate-700 block mb-0.5">💡 Penjelasan / Pembahasan:</span>
+                        <span class="font-bold text-slate-700 block mb-0.5"><i class="bi bi-lightbulb-fill text-amber-500"></i> Penjelasan / Pembahasan:</span>
                         <span class="text-slate-600 leading-relaxed">{{ $q->explanation }}</span>
                     </div>
                 @endif

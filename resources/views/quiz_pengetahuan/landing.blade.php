@@ -112,9 +112,9 @@
                         <div class="flex items-center gap-2.5">
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 w-20 shrink-0">Status KKM</span>
                             @if ($lastAttempt->is_passed)
-                                <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-0.5 rounded-full">✓ Lulus (KKM {{ $passingScore }})</span>
+                                <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><i class="bi bi-check-lg"></i> Lulus (KKM {{ $passingScore }})</span>
                             @else
-                                <span class="bg-rose-100 text-rose-800 font-black text-[10px] px-2.5 py-0.5 rounded-full">✕ Belum Lulus (KKM {{ $passingScore }})</span>
+                                <span class="bg-rose-100 text-rose-800 font-black text-[10px] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><i class="bi bi-x-lg"></i> Belum Lulus (KKM {{ $passingScore }})</span>
                             @endif
                         </div>
                         <div class="flex items-center gap-2.5">
@@ -155,7 +155,7 @@
 
                 <!-- Info note -->
                 <p class="text-center text-[11px] text-slate-400 font-medium">
-                    ⚠️ Mengerjakan ulang akan memulai sesi baru. Riwayat pengerjaan sebelumnya tetap tersimpan.
+                    <i class="bi bi-exclamation-triangle-fill text-amber-500"></i> Mengerjakan ulang akan memulai sesi baru. Riwayat pengerjaan sebelumnya tetap tersimpan.
                 </p>
             </div>
 
@@ -220,7 +220,7 @@
                 </button>
                 @endauth
                 <p class="text-center text-[11px] text-slate-400 font-medium">
-                    ⏱ Tidak ada batas waktu. Jawab dengan cermat dan teliti.
+                    <i class="bi bi-stopwatch"></i> Tidak ada batas waktu. Jawab dengan cermat dan teliti.
                 </p>
             </div>
             @endif
@@ -228,14 +228,14 @@
             <!-- Sub info cards -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white/80 rounded-2xl p-4 border border-amber-200/80 shadow-xs flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0">💻</div>
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0"><i class="bi bi-laptop"></i></div>
                     <div>
                         <div class="font-extrabold text-xs text-slate-900">20 Soal Adaptif</div>
                         <p class="text-[10px] text-slate-600 mt-0.5">3 tingkat kesulitan: Mudah, Sedang, Sulit.</p>
                     </div>
                 </div>
                 <a href="{{ route('materi') }}" class="bg-white/80 hover:bg-amber-50/80 rounded-2xl p-4 border border-amber-200/80 shadow-xs flex items-center gap-3 transition group">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">📖</div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0"><i class="bi bi-book-half"></i></div>
                     <div>
                         <div class="font-extrabold text-xs text-slate-900 group-hover:text-amber-800 flex items-center gap-1">
                             <span>Pelajari Materi</span>

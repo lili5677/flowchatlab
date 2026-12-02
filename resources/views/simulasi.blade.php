@@ -166,7 +166,8 @@
                             <button type="button" 
                                     onclick="openHintModal()" 
                                     class="w-full bg-[#F8BA15] hover:bg-[#eab308] text-amber-950 font-extrabold text-xs py-3.5 rounded-full flex items-center justify-center gap-2 shadow-2xs transition active:scale-95 cursor-pointer">
-                                <span>💡 Petunjuk Pengerjaan</span>
+                                <i class="bi bi-lightbulb-fill"></i>
+                                <span>Petunjuk Pengerjaan</span>
                             </button>
                         </div>
                     </div>
@@ -284,7 +285,7 @@
                                     <button type="button" onclick="adjustZoom(10)" class="hover:text-slate-900 cursor-pointer font-black px-0.5" title="Zoom In">+</button>
                                 </div>
                                 <button type="button" onclick="resetZoom()" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-600 flex items-center justify-center font-bold text-xs cursor-pointer" title="Reset Zoom">
-                                    ⛶
+                                    <i class="bi bi-arrows-fullscreen"></i>
                                 </button>
                             </div>
 
@@ -345,7 +346,7 @@
     <div id="modal-success" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 text-center animate-in fade-in zoom-in-95 duration-200">
             <div id="modal-success-icon" class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl mb-4 shadow-sm">
-                🎉
+                <i class="bi bi-trophy-fill"></i>
             </div>
             
             <span id="modal-success-badge" class="bg-emerald-100 text-emerald-800 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-2">
@@ -386,7 +387,7 @@
     <div id="modal-error" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 text-center animate-in fade-in zoom-in-95 duration-200">
             <div class="w-16 h-16 rounded-3xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-3xl mb-4 shadow-sm">
-                ⚠️
+                <i class="bi bi-exclamation-triangle-fill"></i>
             </div>
             
             <span class="bg-rose-100 text-rose-800 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-2">
@@ -404,8 +405,8 @@
             <div class="flex gap-3">
                 <button type="button" 
                         onclick="openHintModal(); closeModal('modal-error');" 
-                        class="flex-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs py-3 rounded-full transition cursor-pointer shadow-sm">
-                    💡 Baca Petunjuk
+                        class="flex-1 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs py-3 rounded-full transition cursor-pointer shadow-sm inline-flex items-center justify-center gap-1.5">
+                    <i class="bi bi-lightbulb-fill"></i> Baca Petunjuk
                 </button>
                 <button type="button" 
                         onclick="closeModal('modal-error')" 
@@ -421,13 +422,13 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-base">💡</span>
+                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-base"><i class="bi bi-lightbulb-fill"></i></span>
                     <div>
                         <h3 class="font-extrabold text-slate-900 text-base">Petunjuk Penyelesaian Kasus</h3>
                         <p class="text-xs text-slate-500" id="hint-level-sub">Tantangan 1 dari 3</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeModal('modal-hint')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-hint')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div id="hint-content" class="text-xs sm:text-[13px] text-slate-600 space-y-3 leading-relaxed mb-6">
@@ -509,13 +510,13 @@
                     <h3 class="font-extrabold text-slate-900 text-base">Pilih Mode Quiz Interaktif</h3>
                     <p class="text-xs text-slate-500">Uji kemampuan pemahaman flowchart logika SMK</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="py-4 space-y-3">
                 <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📖
+                        <i class="bi bi-book-half"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
@@ -526,7 +527,7 @@
 
                 <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📋
+                        <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
@@ -623,10 +624,10 @@
                     </div>
                     <p>Tanpa penambahan nilai <code>i</code>, kondisi <code>i &le; 5</code> akan selalu bernilai Benar sehingga terjadi <em>infinite loop</em>. Pasang simbol Proses pada slot perulangan.</p>
                 `,
-                successTitle: '🏆 Selamat! Seluruh 3 Tantangan Tuntas!',
+                successTitle: 'Selamat! Seluruh 3 Tantangan Tuntas!',
                 successDesc: 'Kamu telah berhasil menuntaskan ketiga pondasi utama algoritma: Percabangan (Branching), Kalkulasi Sekuensial, dan Perulangan (Looping)!',
                 nextLevel: 1,
-                nextBtnText: '🔄 Ulangi Dari Awal (Simulasi 1)'
+                nextBtnText: 'Ulangi Dari Awal (Simulasi 1)'
             }
         };
 
@@ -636,7 +637,7 @@
                 const nextLvl = idx + 1 < totalSim ? DB_SIMULATIONS[idx + 1].level_number : DB_SIMULATIONS[0].level_number;
                 const nextText = idx + 1 < totalSim 
                     ? `Lanjut ke Tantangan ${idx + 2}: ${DB_SIMULATIONS[idx + 1].title.split('(')[0]} →`
-                    : '🔄 Ulangi Dari Awal (Simulasi 1)';
+                    : 'Ulangi Dari Awal (Simulasi 1)';
                 SIMULATION_CONFIG[sim.level_number] = {
                     stepBadge: `${idx + 1}/${totalSim}`,
                     title: sim.title,
@@ -1096,7 +1097,7 @@
                     }
                     if (plusBtn) {
                         plusBtn.className = 'w-7 h-7 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-black text-sm transition';
-                        plusBtn.innerText = '✓';
+                        plusBtn.innerHTML = '<i class="bi bi-check-lg"></i>';
                     }
                 } else {
                     // Item yang belum diklik: Line box ABU-ABU
@@ -1146,7 +1147,7 @@
                     setTimeout(() => slot.classList.remove('shake-node'), 500);
                 }
                 updateStatusBar(
-                    '⚠️ Slot belum terpasang! Pilih salah satu simbol dari palet di sebelah kiri.',
+                    'Slot belum terpasang! Pilih salah satu simbol dari palet di sebelah kiri.',
                     'rose'
                 );
                 return;
@@ -1181,7 +1182,7 @@
                 }
 
                 updateStatusBar(
-                    `❌ Jawaban Belum Tepat! Simbol yang kamu pasang (${symbolNameMap[placedSymbol]}) tidak sesuai kaidah alur.`,
+                    `Jawaban Belum Tepat! Simbol yang kamu pasang (${symbolNameMap[placedSymbol]}) tidak sesuai kaidah alur.`,
                     'rose'
                 );
                 logToConsole(`[ERROR] Jawaban salah: Simbol '${symbolNameMap[placedSymbol]}' tidak valid untuk blok ini.`);
@@ -1251,7 +1252,7 @@
             await sleep(700);
             highlightNode('node-true', false);
 
-            updateStatusBar('✔ Alur berhasil mencapai Terminator Selesai. Pengujian sukses!', 'emerald');
+            updateStatusBar('Alur berhasil mencapai Terminator Selesai. Pengujian sukses!', 'emerald');
             logToConsole('[2.0s] SELESAI: Eksekusi selesai tanpa error.');
             highlightNode('node-end', true);
             await sleep(500);
@@ -1301,7 +1302,7 @@
             await sleep(700);
             highlightNode('node-output', false);
 
-            updateStatusBar('✔ Perhitungan selesai dengan tepat!', 'emerald');
+            updateStatusBar('Perhitungan selesai dengan tepat!', 'emerald');
             logToConsole('[2.0s] SELESAI: Program berhenti dengan sukses.');
             highlightNode('node-end', true);
             await sleep(500);
@@ -1313,7 +1314,7 @@
             triggerConfetti();
 
             showSuccessModal({
-                title: '⚡ Keren! Tantangan 2/3 Selesai!',
+                title: 'Keren! Tantangan 2/3 Selesai!',
                 desc: 'Simbol Proses (Persegi Panjang) berhasil mengeksekusi perhitungan aritmatika Luas = Panjang × Lebar dengan tepat.',
                 summaryHTML: `
                     <div class="flex justify-between"><span>Panjang (p):</span><strong>10</strong></div>
@@ -1371,7 +1372,7 @@
             await sleep(500);
             highlightNode('node-decision-loop', false);
 
-            updateStatusBar('✔ Seluruh deret angka berhasil dicetak dan perulangan berakhir sesuai kaidah!', 'emerald');
+            updateStatusBar('Seluruh deret angka berhasil dicetak dan perulangan berakhir sesuai kaidah!', 'emerald');
             logToConsole(`[${(1.6 + maxN * 0.4).toFixed(1)}s] SELESAI: Output deret: ${printedNums.join(', ')}.`);
             highlightNode('node-end', true);
             await sleep(500);
@@ -1383,7 +1384,7 @@
             triggerConfetti();
 
             showSuccessModal({
-                title: '🏆 Selamat! Seluruh 3 Tantangan Selesai!',
+                title: 'Selamat! Seluruh 3 Tantangan Selesai!',
                 desc: 'Kamu telah menguasai tiga pondasi utama algoritma: Percabangan (Branching), Kalkulasi Sekuensial, dan Perulangan (Looping) sesuai standar ANSI/ISO 5807!',
                 summaryHTML: `
                     <div class="flex justify-between"><span>Angka Dicetak:</span><strong>${printedNums.join(', ')}</strong></div>
@@ -1392,7 +1393,7 @@
                     <div class="flex justify-between"><span>Simbol Terpasang:</span><strong class="text-purple-600">Process Increment (Persegi Panjang)</strong></div>
                 `,
                 nextLevel: 1,
-                nextBtnText: '🔄 Ulangi Dari Awal (Simulasi 1)'
+                nextBtnText: 'Ulangi Dari Awal (Simulasi 1)'
             });
         }
 
@@ -1459,15 +1460,19 @@
 
             if (type === 'emerald') {
                 statusIcon.className = 'inline-block text-emerald-500 font-bold';
+                statusIcon.innerHTML = '<i class="bi bi-check-circle-fill"></i>';
                 statusCard.className = 'bg-white rounded-2xl shadow-sm px-6 py-4 border-2 border-emerald-400 mb-6 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
             } else if (type === 'rose') {
                 statusIcon.className = 'inline-block text-rose-500 font-bold';
+                statusIcon.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i>';
                 statusCard.className = 'bg-white rounded-2xl shadow-sm px-6 py-4 border-2 border-rose-400 mb-6 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
             } else if (type === 'sky') {
                 statusIcon.className = 'inline-block text-sky-500 font-bold animate-spin';
+                statusIcon.innerHTML = '<i class="bi bi-arrow-repeat"></i>';
                 statusCard.className = 'bg-white rounded-2xl shadow-sm px-6 py-4 border-2 border-sky-400 mb-6 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
             } else {
                 statusIcon.className = 'inline-block text-amber-500 font-bold';
+                statusIcon.innerHTML = '<i class="bi bi-info-circle-fill"></i>';
                 statusCard.className = 'bg-white rounded-2xl shadow-sm px-6 py-4 border border-amber-200/60 mb-6 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
             }
         }

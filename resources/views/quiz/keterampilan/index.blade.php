@@ -38,7 +38,8 @@
             <div class="bg-white rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div class="bg-[#059669] text-white font-black text-[11px] sm:text-xs uppercase tracking-wider px-4 py-1.5 rounded-full inline-flex items-center gap-2 shadow-sm">
-                        <span>🧩 QUIZ KETERAMPILAN BELAJAR ALGORITMA VISUAL</span>
+                        <i class="bi bi-puzzle-fill"></i>
+                        <span>QUIZ KETERAMPILAN BELAJAR ALGORITMA VISUAL</span>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -65,16 +66,17 @@
                             $spCirc = 339.29;
                             $spOffset = $spCirc - (($sp / 100) * $spCirc);
                             $spGauge = $spLulus ? 'stroke-emerald-500' : 'stroke-rose-500';
-                            if ($sp >= 85)     { $spBadge = '🌟 SANGAT TERAMPIL'; $spBadgeClass = 'bg-emerald-600'; }
-                            elseif ($sp >= 75) { $spBadge = '✅ KOMPETEN'; $spBadgeClass = 'bg-emerald-600'; }
-                            elseif ($sp >= 60) { $spBadge = '📈 CUKUP KOMPETEN'; $spBadgeClass = 'bg-amber-500'; }
-                            else               { $spBadge = '📚 PERLU LATIHAN'; $spBadgeClass = 'bg-rose-600'; }
+                            if ($sp >= 85)     { $spBadge = 'SANGAT TERAMPIL'; $spIcon = 'bi-stars'; $spBadgeClass = 'bg-emerald-600'; }
+                            elseif ($sp >= 75) { $spBadge = 'KOMPETEN'; $spIcon = 'bi-check-circle-fill'; $spBadgeClass = 'bg-emerald-600'; }
+                            elseif ($sp >= 60) { $spBadge = 'CUKUP KOMPETEN'; $spIcon = 'bi-graph-up-arrow'; $spBadgeClass = 'bg-amber-500'; }
+                            else               { $spBadge = 'PERLU LATIHAN'; $spIcon = 'bi-book-half'; $spBadgeClass = 'bg-rose-600'; }
                         @endphp
                         <div class="mt-6 bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
                             <!-- Predikat Badge -->
                             <div class="text-center">
                                 <span class="inline-flex items-center gap-2 {{ $spBadgeClass }} text-white font-extrabold text-xs px-5 py-2 rounded-full uppercase tracking-wider shadow-md">
-                                    {{ $spBadge }}
+                                    <i class="bi {{ $spIcon }}"></i>
+                                    <span>{{ $spBadge }}</span>
                                 </span>
                             </div>
 
@@ -104,9 +106,9 @@
                                     <div class="flex items-center gap-2.5">
                                         <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 w-20 shrink-0">Status KKM</span>
                                         @if($spLulus)
-                                            <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-0.5 rounded-full">✓ Lulus (KKM 75)</span>
+                                            <span class="bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><i class="bi bi-check-lg"></i> Lulus (KKM 75)</span>
                                         @else
-                                            <span class="bg-rose-100 text-rose-800 font-black text-[10px] px-2.5 py-0.5 rounded-full">✕ Belum Lulus (KKM 75)</span>
+                                            <span class="bg-rose-100 text-rose-800 font-black text-[10px] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><i class="bi bi-x-lg"></i> Belum Lulus (KKM 75)</span>
                                         @endif
                                     </div>
                                     <div class="flex items-center gap-2.5">
@@ -137,7 +139,7 @@
                                 </form>
                             </div>
                             <p class="text-center text-[11px] text-slate-400 font-medium">
-                                ⚠️ Mengerjakan ulang akan memulai sesi baru. Skor praktik sebelumnya akan tertimpa.
+                                <i class="bi bi-exclamation-triangle-fill text-amber-500"></i> Mengerjakan ulang akan memulai sesi baru. Skor praktik sebelumnya akan tertimpa.
                             </p>
                         </div>
                     @endif

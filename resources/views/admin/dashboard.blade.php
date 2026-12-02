@@ -225,7 +225,9 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-xl">🏆</span>
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                        <i class="bi bi-trophy-fill"></i>
+                    </span>
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900">Siswa Berprestasi Teratas</h3>
                         <p class="text-[11px] text-slate-500">Peringkat poin akumulasi belajar & skor praktik</p>
@@ -271,7 +273,9 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-xl">📋</span>
+                    <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg">
+                        <i class="bi bi-clipboard-check-fill"></i>
+                    </span>
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900">Aktivitas Terkini Sistem</h3>
                         <p class="text-[11px] text-slate-500">Audit log interaksi user secara real-time</p>
@@ -292,10 +296,10 @@
                                 {{ str_contains($log->action, 'completed') ? 'bg-emerald-100 text-emerald-700' :
                                    (str_contains($log->action, 'login') ? 'bg-sky-100 text-sky-700' :
                                    (str_contains($log->action, 'deleted') ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800')) }}">
-                                @if(str_contains($log->action, 'login')) 🔑
-                                @elseif(str_contains($log->action, 'quiz') || str_contains($log->action, 'keterampilan')) 📝
-                                @elseif(str_contains($log->action, 'user')) 👤
-                                @else 📌
+                                @if(str_contains($log->action, 'login')) <i class="bi bi-key-fill"></i>
+                                @elseif(str_contains($log->action, 'quiz') || str_contains($log->action, 'keterampilan')) <i class="bi bi-pencil-square"></i>
+                                @elseif(str_contains($log->action, 'user')) <i class="bi bi-person-fill"></i>
+                                @else <i class="bi bi-pin-angle-fill"></i>
                                 @endif
                             </span>
                             <div class="flex-1 min-w-0">

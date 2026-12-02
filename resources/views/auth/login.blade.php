@@ -63,7 +63,7 @@
             <div class="mb-6">
                 <h1 class="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-tight flex items-center gap-2">
                     <span>Masuk ke Akun</span>
-                    <span class="text-2xl">👋</span>
+                    <i class="bi bi-person-raised-hand text-amber-500 text-2xl"></i>
                 </h1>
                 <p class="text-xs sm:text-[13px] text-slate-500 mt-2 leading-relaxed">
                     Silakan masukkan email dan kata sandi Anda untuk melanjutkan sesi pembelajaran.
@@ -73,7 +73,7 @@
             <!-- Status Alert (e.g. registration success or logout) -->
             @if (session('success'))
                 <div class="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-                    <span class="text-emerald-600 font-bold">✓</span>
+                    <i class="bi bi-check-circle-fill text-emerald-600"></i>
                     <span>{{ session('success') }}</span>
                 </div>
             @endif

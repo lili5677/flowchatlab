@@ -359,18 +359,18 @@ function resolveErrorNoteLines(nodeEval, simbol) {
             .split(/\s*\n\s*/)
             .map((line) => line.trim())
             .filter(Boolean)
-            .map((line) => (/^[✕⚠✓]/.test(line) ? line : `✕ ${line}`));
+            .map((line) => (/^[!•]/.test(line) ? line : `! ${line}`));
     }
 
     const lines = [];
     if (nodeEval && nodeEval.is_simbol_benar === false) {
-        lines.push('✕ Simbol tidak tepat');
+        lines.push('! Simbol tidak tepat');
     }
     if (nodeEval && (nodeEval.is_urutan_benar === false || nodeEval.is_koneksi_benar === false)) {
-        lines.push(simbol === 'D' ? '✕ Cabang Ya / Tidak keliru' : '✕ Panah / alur keliru');
+        lines.push(simbol === 'D' ? '! Cabang Ya / Tidak keliru' : '! Panah / alur keliru');
     }
     if (lines.length === 0) {
-        lines.push('✕ Perlu diperiksa kembali');
+        lines.push('! Perlu diperiksa kembali');
     }
     return lines;
 }

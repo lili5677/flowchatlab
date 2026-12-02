@@ -88,7 +88,7 @@
                         </div>
                     </div>
                     <div class="w-12 h-12 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shadow-xs shrink-0">
-                        🏆
+                        <i class="bi bi-trophy-fill"></i>
                     </div>
                 </div>
             </div>
@@ -208,11 +208,11 @@
                                 <div id="opt-status-{{ $optId }}" class="shrink-0 flex items-center">
                                     @if ($isRight)
                                         <span class="inline-flex items-center gap-1 bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">
-                                            ✓ Kunci Benar
+                                            <i class="bi bi-check-lg"></i> Kunci Benar
                                         </span>
                                     @elseif ($isWrong)
                                         <span class="inline-flex items-center gap-1 bg-rose-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">
-                                            ✕ Jawaban Kamu
+                                            <i class="bi bi-x-lg"></i> Jawaban Kamu
                                         </span>
                                     @elseif ($isSelected && ! $isAnswered)
                                         <span class="w-4 h-4 rounded-full bg-amber-500 ring-2 ring-amber-300"></span>
@@ -228,7 +228,7 @@
                     <div id="feedback-panel" class="{{ $isAnswered ? 'block' : 'hidden' }} rounded-2xl p-4 sm:p-5 border transition-all">
                         <div class="flex items-start gap-3.5">
                             <div id="feedback-icon-box" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 shadow-2xs">
-                                <span id="feedback-icon">✓</span>
+                                <span id="feedback-icon"><i class="bi bi-check-lg"></i></span>
                             </div>
                             <div class="space-y-1 flex-1">
                                 <div id="feedback-title" class="font-extrabold text-sm sm:text-base"></div>
@@ -277,7 +277,7 @@
                 <!-- TIPS ANALISIS SOAL Box (Mockup 1) -->
                 <div class="bg-amber-100/90 rounded-2xl p-4 sm:p-5 border border-amber-300 shadow-xs flex items-start gap-3.5">
                     <div class="w-8 h-8 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-sm font-black shrink-0">
-                        💡
+                        <i class="bi bi-lightbulb-fill"></i>
                     </div>
                     <div>
                         <div class="font-black text-xs uppercase tracking-wider text-amber-950">Tips Analisis Soal</div>
@@ -298,7 +298,7 @@
                     <!-- Roadmap Header -->
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                         <div class="flex items-center gap-2">
-                            <span class="text-amber-500 font-bold text-base">🗺</span>
+                            <span class="text-amber-500 font-bold text-base"><i class="bi bi-map-fill"></i></span>
                             <h3 class="font-black text-slate-900 text-sm sm:text-base">Peta Jalur Tingkat</h3>
                         </div>
                         <span class="bg-amber-100 text-amber-900 font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -313,18 +313,18 @@
                                 $status = $lvl['status']; // completed, active, locked
                                 $containerStyle = 'bg-slate-50 border-slate-200 text-slate-400';
                                 $badgeStyle = 'bg-slate-200 text-slate-600';
-                                $icon = '🔒';
+                                $iconClass = 'bi-lock-fill';
                                 $statusLabel = 'Terkunci';
 
                                 if ($status === 'completed') {
                                     $containerStyle = 'bg-emerald-50/80 border-emerald-400 text-emerald-950 shadow-2xs';
                                     $badgeStyle = 'bg-emerald-600 text-white';
-                                    $icon = '✓';
+                                    $iconClass = 'bi-check-lg';
                                     $statusLabel = 'Tuntas';
                                 } elseif ($status === 'active') {
                                     $containerStyle = 'bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-sm';
                                     $badgeStyle = 'bg-amber-500 text-white';
-                                    $icon = '▶';
+                                    $iconClass = 'bi-play-fill';
                                     $statusLabel = 'AKTIF';
                                 }
                             @endphp
@@ -333,7 +333,7 @@
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5">
                                         <div id="level-icon-box-{{ $idx + 1 }}" class="w-7 h-7 rounded-xl {{ $badgeStyle }} flex items-center justify-center text-xs font-black shrink-0">
-                                            {{ $icon }}
+                                            <i class="bi {{ $iconClass }}"></i>
                                         </div>
                                         <div>
                                             <div class="font-black text-xs">{{ $lvl['name'] }}</div>
@@ -391,7 +391,7 @@
                                         class="h-8 rounded-xl text-xs flex items-center justify-center gap-0.5 transition-all {{ $btnClass }}">
                                     <span>{{ $num }}</span>
                                     @if ($isLocked)
-                                        <span class="text-[9px]">🔒</span>
+                                        <i class="bi bi-lock-fill text-[9px]"></i>
                                     @endif
                                 </button>
                             @endforeach
@@ -433,10 +433,10 @@
         <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-100">
             <div class="flex items-center justify-between p-5 border-b border-slate-100">
                 <div class="flex items-center gap-2">
-                    <span class="text-amber-500 text-lg">📋</span>
+                    <span class="text-amber-500 text-lg"><i class="bi bi-card-checklist"></i></span>
                     <h3 class="font-black text-slate-900 text-base">Daftar Review Soal</h3>
                 </div>
-                <button type="button" onclick="closeModal('modal-review')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+                <button type="button" onclick="closeModal('modal-review')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="p-5 overflow-y-auto space-y-3 flex-1" id="review-list-container">
@@ -611,7 +611,7 @@
                                 navBtn.setAttribute('data-locked', 'true');
                                 navBtn.title = 'Tingkat ini masih terkunci! Selesaikan semua soal tingkat sebelumnya terlebih dahulu.';
                                 navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center gap-0.5 transition-all bg-slate-100/70 text-slate-400 border border-slate-200/80 cursor-not-allowed opacity-60';
-                                navBtn.innerHTML = `<span>${qItem.number}</span><span class="text-[9px]">🔒</span>`;
+                                navBtn.innerHTML = `<span>${qItem.number}</span><i class="bi bi-lock-fill text-[9px]"></i>`;
                                 navBtn.onclick = null;
                             } else {
                                 navBtn.disabled = false;
@@ -717,11 +717,11 @@
                 } else if (isRight) {
                     cardClass = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/30 text-emerald-950 font-bold';
                     badgeClass = 'bg-emerald-500 text-white border-emerald-600';
-                    statusHtml = '<span class="inline-flex items-center gap-1 bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">✓ Kunci Benar</span>';
+                    statusHtml = '<span class="inline-flex items-center gap-1 bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs"><i class="bi bi-check-lg"></i> Kunci Benar</span>';
                 } else if (isWrong) {
                     cardClass = 'bg-rose-50 border-rose-400 ring-2 ring-rose-400/30 text-rose-950';
                     badgeClass = 'bg-rose-500 text-white border-rose-600';
-                    statusHtml = '<span class="inline-flex items-center gap-1 bg-rose-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">✕ Jawaban Kamu</span>';
+                    statusHtml = '<span class="inline-flex items-center gap-1 bg-rose-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs"><i class="bi bi-x-lg"></i> Jawaban Kamu</span>';
                 }
 
                 const cardEl = document.createElement('div');
@@ -786,13 +786,13 @@
                 if (q.is_correct) {
                     feedbackPanel.className = 'rounded-2xl p-4 sm:p-5 border bg-emerald-50 border-emerald-300 text-emerald-950 transition-all';
                     fbIconBox.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 shadow-2xs';
-                    fbIcon.innerText = '✓';
+                    fbIcon.innerHTML = '<i class="bi bi-check-lg"></i>';
                     fbTitle.innerText = 'Jawaban Kamu Benar!';
                     fbDesc.innerText = q.explanation || 'Pemahaman notasi flowchart Anda sangat tepat.';
                 } else {
                     feedbackPanel.className = 'rounded-2xl p-4 sm:p-5 border bg-rose-50 border-rose-300 text-rose-950 transition-all';
                     fbIconBox.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 shadow-2xs';
-                    fbIcon.innerText = '✕';
+                    fbIcon.innerHTML = '<i class="bi bi-x-lg"></i>';
                     fbTitle.innerText = `Jawaban Kurang Tepat`;
                     fbDesc.innerHTML = `<span class="font-bold text-rose-900 block mb-0.5">Kunci Jawaban Seharusnya: ${correctText || q.correct_key}</span><span>Pembahasan: ${q.explanation}</span>`;
                 }
@@ -911,19 +911,19 @@
                 if (lvl.status === 'completed') {
                     card.className = 'p-3.5 rounded-2xl border-2 bg-emerald-50/80 border-emerald-400 text-emerald-950 shadow-2xs transition-all';
                     iconBox.className = 'w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0';
-                    iconBox.innerText = '✓';
+                    iconBox.innerHTML = '<i class="bi bi-check-lg"></i>';
                     badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-200 text-emerald-900';
                     badgeLabel.innerText = 'Tuntas';
                 } else if (lvl.status === 'active') {
                     card.className = 'p-3.5 rounded-2xl border-2 bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-sm transition-all';
                     iconBox.className = 'w-7 h-7 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xs font-black shrink-0';
-                    iconBox.innerText = '▶';
+                    iconBox.innerHTML = '<i class="bi bi-play-fill"></i>';
                     badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-900';
                     badgeLabel.innerText = 'AKTIF';
                 } else {
                     card.className = 'p-3.5 rounded-2xl border-2 bg-slate-50 border-slate-200 text-slate-400 transition-all';
                     iconBox.className = 'w-7 h-7 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-black shrink-0';
-                    iconBox.innerText = '🔒';
+                    iconBox.innerHTML = '<i class="bi bi-lock-fill"></i>';
                     badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-600';
                     badgeLabel.innerText = 'Terkunci';
                 }
@@ -1019,8 +1019,8 @@
                         </div>
                     </div>
                     <div class="shrink-0 flex items-center gap-2">
-                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${q.is_answered ? (q.is_correct ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900') : 'bg-slate-200 text-slate-600'}">
-                            ${q.is_answered ? (q.is_correct ? '✓ Tepat' : '✕ Koreksi') : 'Belum Dijawab'}
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded inline-flex items-center gap-1 ${q.is_answered ? (q.is_correct ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900') : 'bg-slate-200 text-slate-600'}">
+                            ${q.is_answered ? (q.is_correct ? '<i class="bi bi-check-lg"></i> Tepat' : '<i class="bi bi-x-lg"></i> Koreksi') : 'Belum Dijawab'}
                         </span>
                         <button type="button" onclick="loadQuestion(${q.number}); closeModal('modal-review');" class="text-xs font-bold text-amber-700 hover:text-amber-900 px-2.5 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">
                             Buka →

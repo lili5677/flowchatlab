@@ -78,7 +78,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
                     <label for="feedback_benar" class="block text-xs font-extrabold text-emerald-900">
-                        ✓ Feedback Jika Jawaban Benar
+                        <i class="bi bi-check-circle-fill text-emerald-600"></i> Feedback Jika Jawaban Benar
                     </label>
                     <textarea name="feedback_benar" id="feedback_benar" rows="4"
                               placeholder="Contoh: Hebat! Susunan simbol dan panah flowchart sudah tepat sesuai standar ANSI/ISO 5807."
@@ -91,7 +91,7 @@
 
                 <div class="p-4 rounded-2xl bg-rose-50/50 border border-rose-200/80 space-y-2">
                     <label for="feedback_salah" class="block text-xs font-extrabold text-rose-900">
-                        ✕ Feedback Jika Jawaban Salah / Perlu Koreksi
+                        <i class="bi bi-x-circle-fill text-rose-600"></i> Feedback Jika Jawaban Salah / Perlu Koreksi
                     </label>
                     <textarea name="feedback_salah" id="feedback_salah" rows="4"
                               placeholder="Contoh: Periksa kembali pemilihan simbol dan arah panah cabang Ya/Tidak."

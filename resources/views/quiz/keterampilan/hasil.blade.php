@@ -178,10 +178,10 @@
         $namaUser    = $user ? $user->name : 'Peserta';
         $skorInt     = (int) $skorAkhir;
 
-        if ($skorInt >= 85)      { $predikat = 'Sangat Terampil';        $predikatClass = 'badge-lulus';  $predikatEmoji = '🌟'; $lulus = true; }
-        elseif ($skorInt >= 75)  { $predikat = 'Kompeten';               $predikatClass = 'badge-lulus';  $predikatEmoji = '✅'; $lulus = true; }
-        elseif ($skorInt >= 60)  { $predikat = 'Cukup Kompeten';         $predikatClass = 'badge-cukup';  $predikatEmoji = '📈'; $lulus = false; }
-        else                     { $predikat = 'Perlu Latihan Lanjutan'; $predikatClass = 'badge-kurang'; $predikatEmoji = '📚'; $lulus = false; }
+        if ($skorInt >= 85)      { $predikat = 'Sangat Terampil';        $predikatClass = 'badge-lulus';  $predikatIcon = 'bi-stars';            $lulus = true; }
+        elseif ($skorInt >= 75)  { $predikat = 'Kompeten';               $predikatClass = 'badge-lulus';  $predikatIcon = 'bi-check-circle-fill'; $lulus = true; }
+        elseif ($skorInt >= 60)  { $predikat = 'Cukup Kompeten';         $predikatClass = 'badge-cukup';  $predikatIcon = 'bi-graph-up-arrow';    $lulus = false; }
+        else                     { $predikat = 'Perlu Latihan Lanjutan'; $predikatClass = 'badge-kurang'; $predikatIcon = 'bi-book-half';         $lulus = false; }
 
         $totalBenar   = 0;
         $totalLangkah = 0;
@@ -230,14 +230,14 @@
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                         </svg>
-                        <span>{{ $predikatEmoji }} LULUS DENGAN PREDIKAT {{ strtoupper($predikat) }}</span>
+                        <span><i class="bi {{ $predikatIcon }}"></i> LULUS DENGAN PREDIKAT {{ strtoupper($predikat) }}</span>
                     </span>
                 @else
                     <span class="inline-flex items-center gap-2 bg-rose-600 text-white font-extrabold text-xs sm:text-sm px-5 py-2 rounded-full uppercase tracking-wider shadow-md shadow-rose-600/20">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
-                        <span>{{ $predikatEmoji }} {{ strtoupper($predikat) }}</span>
+                        <span><i class="bi {{ $predikatIcon }}"></i> {{ strtoupper($predikat) }}</span>
                     </span>
                 @endif
             </div>
@@ -291,8 +291,8 @@
                     @auth
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-left">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-800 font-black text-sm shrink-0">
-                                🧩
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-800 font-black text-base shrink-0">
+                                <i class="bi bi-puzzle-fill"></i>
                             </div>
                             <div class="min-w-0">
                                 <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">
@@ -319,7 +319,7 @@
                 <!-- Stat 1: Bonus Poin -->
                 <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/90 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        ★
+                        <i class="bi bi-star-fill"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Bonus Poin</div>
@@ -333,7 +333,7 @@
                 <!-- Stat 2: Akurasi Simbol -->
                 <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        ✓
+                        <i class="bi bi-check-lg"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Akurasi Simbol</div>
@@ -347,7 +347,7 @@
                 <!-- Stat 3: Status -->
                 <div class="p-4 rounded-2xl {{ $lulus ? 'bg-sky-50/70 border-sky-200/90' : 'bg-rose-50/70 border-rose-200/90' }} border flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl {{ $lulus ? 'bg-sky-500 text-white' : 'bg-rose-500 text-white' }} flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        {{ $lulus ? '🎓' : '⚠️' }}
+                        <i class="bi {{ $lulus ? 'bi-mortarboard-fill' : 'bi-exclamation-triangle-fill' }}"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Status Kelulusan</div>
@@ -425,7 +425,11 @@
                                         {{ $skor }}<span class="text-xs font-bold text-slate-400">/100</span>
                                     </div>
                                     <div class="text-[10px] font-bold {{ $isOk ? 'text-emerald-600' : 'text-rose-500' }}">
-                                        {{ $isOk ? '✓ Jawaban Tepat (+10 Pts)' : '⚠ Perlu Koreksi (0 Pts)' }}
+                                        @if($isOk)
+                                            <i class="bi bi-check-lg"></i> Jawaban Tepat (+10 Pts)
+                                        @else
+                                            <i class="bi bi-exclamation-triangle-fill"></i> Perlu Koreksi (0 Pts)
+                                        @endif
                                     </div>
                                 </div>
                                 <button
@@ -480,11 +484,11 @@
                                             <div class="font-bold text-slate-800 text-sm leading-snug">{{ $teks }}</div>
                                         </div>
                                         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide {{ $simbolOk ? 'badge-correct' : 'badge-wrong' }}">
-                                                {{ $simbolOk ? '✓ Simbol Tepat' : '✕ Simbol Tidak Tepat' }}
+                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide inline-flex items-center gap-1 {{ $simbolOk ? 'badge-correct' : 'badge-wrong' }}">
+                                                <i class="bi {{ $simbolOk ? 'bi-check-lg' : 'bi-x-lg' }}"></i> {{ $simbolOk ? 'Simbol Tepat' : 'Simbol Tidak Tepat' }}
                                             </span>
-                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide {{ $urutanOk ? 'badge-correct' : 'badge-wrong' }}">
-                                                {{ $urutanOk ? '✓ Letak Tepat' : '✕ Peletakan Salah' }}
+                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wide inline-flex items-center gap-1 {{ $urutanOk ? 'badge-correct' : 'badge-wrong' }}">
+                                                <i class="bi {{ $urutanOk ? 'bi-check-lg' : 'bi-x-lg' }}"></i> {{ $urutanOk ? 'Letak Tepat' : 'Peletakan Salah' }}
                                             </span>
                                         </div>
                                     </div>
@@ -558,7 +562,7 @@
                         @csrf
                         <button type="submit"
                             class="w-full sm:w-auto bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-extrabold text-xs sm:text-[13px] px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
-                            <span>🔄</span>
+                            <i class="bi bi-arrow-repeat"></i>
                             <span>Ulangi Quiz</span>
                         </button>
                     </form>

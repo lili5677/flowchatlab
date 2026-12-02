@@ -92,14 +92,14 @@
                     <span class="text-slate-300 hidden sm:inline">▪</span>
 
                     <div class="inline-flex items-center gap-2">
-                        <span class="text-amber-500 text-sm">🏆</span>
+                        <span class="text-amber-500 text-sm"><i class="bi bi-trophy-fill"></i></span>
                         <span>Gamifikasi</span>
                     </div>
 
-                    <span class="text-slate-300 hidden sm:inline">▪</span>
+                    <span class="text-slate-300 hidden sm:inline">&bull;</span>
 
                     <div class="inline-flex items-center gap-2">
-                        <span class="text-rose-500 text-sm">✔</span>
+                        <span class="text-rose-500 text-sm"><i class="bi bi-check-circle-fill"></i></span>
                         <span>Berstandar Kompetensi</span>
                     </div>
                 </div>
@@ -274,7 +274,7 @@
                                     </svg>
                                 </div>
                                 <span class="bg-[#FFF8EA] text-[#B87A04] border border-[#FCE2A7] font-bold text-[11px] px-3 py-1 rounded-full flex items-center gap-1">
-                                    <span>★</span>
+                                    <i class="bi bi-star-fill"></i>
                                     <span>+100 Poin</span>
                                 </span>
                             </div>
@@ -290,13 +290,13 @@
                                 <!-- Mode 1: Pengetahuan -->
                                 <button type="button" onclick="openQuizModal('pengetahuan')" class="bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
                                     <span>Pengetahuan</span>
-                                    <span class="text-amber-500 text-xs">📖</span>
+                                    <i class="bi bi-book-half text-amber-500 text-xs"></i>
                                 </button>
 
                                 <!-- Mode 2: Keterampilan -->
                                 <button type="button" onclick="openQuizModal('keterampilan')" class="bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
                                     <span>Keterampilan</span>
-                                    <span class="text-emerald-500 text-xs">📋</span>
+                                    <i class="bi bi-clipboard2-check-fill text-emerald-500 text-xs"></i>
                                 </button>
                             </div>
                         </div>
@@ -328,7 +328,7 @@
                     <h3 class="font-extrabold text-slate-900 text-lg">6 Simbol Standar Flowchart ANSI/ISO</h3>
                     <p class="text-xs text-slate-500">Materi dasar logika alur algoritma untuk pelajar SMA/SMK/MA</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-materi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-materi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="py-4 space-y-3">
@@ -415,14 +415,14 @@
                     <h3 class="font-extrabold text-slate-900 text-base">Pilih Mode Quiz Interaktif</h3>
                     <p class="text-xs text-slate-500">Dapatkan +100 poin untuk setiap quiz yang diselesaikan</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="py-4 space-y-3">
                 <!-- Option 1: Quiz Pengetahuan -->
                 <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group block">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📖
+                        <i class="bi bi-book-half"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
@@ -434,7 +434,7 @@
                 <!-- Option 2: Quiz Keterampilan -->
                 <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📋
+                        <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
@@ -573,12 +573,12 @@
                 label.innerText = val + ' (LULUS)';
                 label.className = 'text-emerald-600 font-extrabold';
                 statusBox.className = 'p-3 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold text-center';
-                statusBox.innerText = '🎉 Nilai ' + val + ' >= 75. Alur percabangan mengambil jalur TRUE (Lulus).';
+                statusBox.innerHTML = '<i class="bi bi-check-circle-fill"></i> Nilai ' + val + ' >= 75. Alur percabangan mengambil jalur TRUE (Lulus).';
             } else {
                 label.innerText = val + ' (REMEDIAL)';
                 label.className = 'text-rose-600 font-extrabold';
                 statusBox.className = 'p-3 rounded-xl bg-rose-100 text-rose-800 text-xs font-semibold text-center';
-                statusBox.innerText = '⚠️ Nilai ' + val + ' < 75. Alur percabangan mengambil jalur FALSE (Remedial).';
+                statusBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Nilai ' + val + ' < 75. Alur percabangan mengambil jalur FALSE (Remedial).';
             }
         }
 

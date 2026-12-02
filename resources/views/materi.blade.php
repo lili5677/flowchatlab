@@ -518,7 +518,7 @@
                         <p class="text-xs text-slate-500">Uji logika IF-ELSE algoritma nilai siswa</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeModal('modal-simulasi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-simulasi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <!-- Mini Interactive Flowchart Preview -->
@@ -550,7 +550,7 @@
                 </div>
 
                 <div id="sim-status-box" class="p-3 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold text-center">
-                    🎉 Nilai memenuhi KKM SMK. Alur branching mengambil cabang TRUE.
+                    <i class="bi bi-check-circle-fill"></i> Nilai memenuhi KKM SMK. Alur branching mengambil cabang TRUE.
                 </div>
             </div>
 
@@ -573,14 +573,14 @@
                     <h3 class="font-extrabold text-slate-900 text-base">Pilih Mode Quiz Interaktif</h3>
                     <p class="text-xs text-slate-500">Uji kemampuan pemahaman flowchart logika SMK</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
+                <button type="button" onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="py-4 space-y-3">
                 <!-- Option 1: Quiz Pengetahuan -->
                 <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group block">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📖
+                        <i class="bi bi-book-half"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
@@ -592,7 +592,7 @@
                 <!-- Option 2: Quiz Keterampilan -->
                 <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
-                        📋
+                        <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
@@ -721,12 +721,12 @@
                 label.innerText = val + ' (LULUS)';
                 label.className = 'text-emerald-600 font-extrabold';
                 statusBox.className = 'p-3 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold text-center';
-                statusBox.innerText = '🎉 Nilai ' + val + ' >= 75. Alur percabangan mengambil jalur TRUE (Lulus).';
+                statusBox.innerHTML = '<i class="bi bi-check-circle-fill"></i> Nilai ' + val + ' >= 75. Alur percabangan mengambil jalur TRUE (Lulus).';
             } else {
                 label.innerText = val + ' (REMEDIAL)';
                 label.className = 'text-rose-600 font-extrabold';
                 statusBox.className = 'p-3 rounded-xl bg-rose-100 text-rose-800 text-xs font-semibold text-center';
-                statusBox.innerText = '⚠️ Nilai ' + val + ' < 75. Alur percabangan mengambil jalur FALSE (Remedial).';
+                statusBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Nilai ' + val + ' < 75. Alur percabangan mengambil jalur FALSE (Remedial).';
             }
         }
 

@@ -70,12 +70,12 @@
                 <div id="quiz-dropdown-menu" class="absolute left-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 hidden transition-all z-50">
                     <a href="{{ route('quiz.index') }}"
                        class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold transition {{ $active === 'quiz-pengetahuan' ? 'text-amber-900 bg-amber-50/80' : 'text-slate-700 hover:bg-amber-50 hover:text-amber-800' }}">
-                        <span class="w-6 h-6 rounded-lg {{ $active === 'quiz-pengetahuan' ? 'bg-amber-200 text-amber-800' : 'bg-amber-100 text-amber-700' }} flex items-center justify-center text-[11px]">📖</span>
+                        <span class="w-6 h-6 rounded-lg {{ $active === 'quiz-pengetahuan' ? 'bg-amber-200 text-amber-800' : 'bg-amber-100 text-amber-700' }} flex items-center justify-center text-xs"><i class="bi bi-book-half"></i></span>
                         <span>Quiz Pengetahuan</span>
                     </a>
                     <a href="{{ route('quiz.keterampilan') }}"
                        class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold transition {{ $active === 'quiz-keterampilan' ? 'text-emerald-800 bg-emerald-50/70' : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-800' }}">
-                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">🧩</span>
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="bi bi-puzzle-fill"></i></span>
                         <span>Quiz Keterampilan</span>
                     </a>
                 </div>
@@ -164,7 +164,7 @@
                                     <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between gap-3 w-full px-4 py-3 bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 hover:from-slate-800 hover:to-slate-750 {{ $adminBtnAccent }} font-black text-xs rounded-xl shadow-md border border-slate-800 transition transform hover:-translate-y-0.5">
                                         <div class="flex items-center gap-2.5">
                                             <div class="w-7 h-7 rounded-lg {{ $adminBtnIconBg }} flex items-center justify-center text-sm font-bold">
-                                                ⚙️
+                                                <i class="bi bi-gear-fill"></i>
                                             </div>
                                             <div class="text-left">
                                                 <span class="block text-white font-extrabold text-xs leading-tight">Panel Administrator</span>
@@ -178,13 +178,13 @@
 
                             <div class="space-y-1 pt-1 border-t border-slate-100">
                                 <a href="{{ route('profile.show') }}" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-2.5 transition">
-                                    <span>👤</span>
+                                    <i class="bi bi-person-circle text-slate-500"></i>
                                     <span>Buka Detail Profil</span>
                                 </a>
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
                                     <button type="submit" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition cursor-pointer">
-                                        <span>🚪</span>
+                                        <i class="bi bi-box-arrow-right"></i>
                                         <span>Keluar (Logout)</span>
                                     </button>
                                 </form>
@@ -241,24 +241,24 @@
         @endauth
 
         <a href="{{ route('home') }}"
-           class="block px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'home' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
-            🏠 Beranda
+           class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'home' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
+            <i class="bi bi-house-door-fill"></i> Beranda
         </a>
         <a href="{{ route('materi') }}"
-           class="block px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'materi' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
-            📚 Materi Standar Flowchart
+           class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'materi' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
+            <i class="bi bi-journal-bookmark-fill"></i> Materi Standar Flowchart
         </a>
         <a href="{{ route('simulasi') }}"
-           class="block px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'simulasi' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
-            ⚡ Simulasi Interaktif
+           class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'simulasi' ? 'font-bold ' . $activePillClass : 'font-semibold text-slate-700 hover:bg-slate-50' }} transition">
+            <i class="bi bi-lightning-charge-fill"></i> Simulasi Interaktif
         </a>
         <a href="{{ route('quiz.index') }}"
-           class="block px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'quiz-pengetahuan' ? 'font-bold bg-amber-100 text-amber-900' : 'font-semibold text-slate-700 hover:bg-amber-50' }} transition">
-            📖 Quiz Pengetahuan
+           class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'quiz-pengetahuan' ? 'font-bold bg-amber-100 text-amber-900' : 'font-semibold text-slate-700 hover:bg-amber-50' }} transition">
+            <i class="bi bi-book-half"></i> Quiz Pengetahuan
         </a>
         <a href="{{ route('quiz.keterampilan') }}"
-           class="block px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'quiz-keterampilan' ? 'font-bold bg-emerald-100 text-emerald-900' : 'font-semibold text-slate-700 hover:bg-emerald-50' }} transition">
-            🧩 Quiz Keterampilan
+           class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm {{ $active === 'quiz-keterampilan' ? 'font-bold bg-emerald-100 text-emerald-900' : 'font-semibold text-slate-700 hover:bg-emerald-50' }} transition">
+            <i class="bi bi-puzzle-fill"></i> Quiz Keterampilan
         </a>
 
         @guest

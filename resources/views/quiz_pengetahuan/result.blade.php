@@ -34,7 +34,7 @@
             </div>
 
             <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-                Selamat, {{ $user->name }}! Kamu Menyelesaikan Quiz Logika!
+                Selamat, {{ $user->name }}! Kamu Menyelesaikan Quiz Pengetahuan!
             </h1>
 
             <p class="text-xs sm:text-sm text-slate-800 max-w-xl mx-auto font-medium leading-relaxed">
@@ -114,8 +114,8 @@
 
                     <!-- Student Identity Card (Nama, NIS, Kelas) -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3 text-left">
-                        <div class="w-10 h-10 rounded-full bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-800 font-black text-sm shrink-0">
-                            👨‍💻
+                        <div class="w-10 h-10 rounded-full bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-800 font-black text-base shrink-0">
+                            <i class="bi bi-person-badge-fill"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">
@@ -135,7 +135,7 @@
                 <!-- Stat 1: Total Poin -->
                 <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/90 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        ★
+                        <i class="bi bi-star-fill"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Total Poin</div>
@@ -151,7 +151,7 @@
                 <!-- Stat 2: Akurasi Jawaban -->
                 <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        ✓
+                        <i class="bi bi-check-lg"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Akurasi Jawaban</div>
@@ -167,7 +167,7 @@
                 <!-- Stat 3: Status Kelulusan -->
                 <div class="p-4 rounded-2xl {{ $attempt->is_passed ? 'bg-sky-50/70 border-sky-200/90' : 'bg-rose-50/70 border-rose-200/90' }} border flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl {{ $attempt->is_passed ? 'bg-sky-500 text-white' : 'bg-rose-500 text-white' }} flex items-center justify-center text-xl shrink-0 shadow-2xs">
-                        {{ $attempt->is_passed ? '🎓' : '⚠️' }}
+                        <i class="bi {{ $attempt->is_passed ? 'bi-mortarboard-fill' : 'bi-exclamation-triangle-fill' }}"></i>
                     </div>
                     <div>
                         <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Status Kelulusan</div>
@@ -187,7 +187,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white/90 rounded-2xl p-5 border border-amber-200/80 shadow-xs flex items-center gap-4">
                 <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl shrink-0">
-                    💻
+                    <i class="bi bi-laptop"></i>
                 </div>
                 <div>
                     <div class="font-extrabold text-sm text-slate-900">Standar Algoritma Visual ANSI/ISO 5807</div>
@@ -197,7 +197,7 @@
 
             <div class="bg-white/90 rounded-2xl p-5 border border-amber-200/80 shadow-xs flex items-center gap-4">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
-                    📐
+                    <i class="bi bi-diagram-3-fill"></i>
                 </div>
                 <div>
                     <div class="font-extrabold text-sm text-slate-900">Verifikasi Otomatis Notasi Alur ISO/ANSI 5807</div>
@@ -278,8 +278,8 @@
 
                         $cardBg = $isCorrect ? 'bg-emerald-50/50 border-emerald-300' : 'bg-rose-50/50 border-rose-300';
                         $statusBadge = $isCorrect 
-                            ? '<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">✓ Jawaban Tepat (+5 Poin)</span>' 
-                            : '<span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 font-extrabold text-xs px-3 py-1 rounded-full">⚠ Perlu Koreksi (0 Poin)</span>';
+                            ? '<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full"><i class="bi bi-check-lg"></i> Jawaban Tepat (+5 Poin)</span>' 
+                            : '<span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 font-extrabold text-xs px-3 py-1 rounded-full"><i class="bi bi-exclamation-triangle-fill"></i> Perlu Koreksi (0 Poin)</span>';
                     @endphp
 
                     <div class="recap-item p-4 sm:p-5 rounded-2xl border-2 {{ $cardBg }} space-y-3.5 transition" data-status="{{ $isCorrect ? 'correct' : 'wrong' }}">
@@ -330,7 +330,7 @@
 
                         <!-- Explanation Box (Pembahasan) -->
                         <div class="p-3 rounded-xl bg-white/80 border border-slate-200/90 text-xs text-slate-700 flex items-start gap-2.5">
-                            <span class="text-amber-500 text-sm font-bold shrink-0">💡</span>
+                            <span class="text-amber-500 text-sm font-bold shrink-0"><i class="bi bi-lightbulb-fill"></i></span>
                             <div>
                                 <strong class="text-slate-900">Pembahasan:</strong>
                                 <span>{{ $q->explanation }}</span>
@@ -356,7 +356,7 @@
                 <form action="{{ route('quiz.retry') }}" method="POST" class="w-full sm:w-auto">
                     @csrf
                     <button type="submit" class="w-full sm:w-auto bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-extrabold text-xs sm:text-[13px] px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
-                        <span>🔄</span>
+                        <i class="bi bi-arrow-repeat"></i>
                         <span>Ulangi Quiz</span>
                     </button>
                 </form>
