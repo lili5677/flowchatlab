@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simbol Standar Flowchart - Flowchart Lab SMK</title>
-    <meta name="description" content="Modul 01 Standarisasi ANSI/ISO Simbol Standar Flowchart dan Studi Kasus Algoritma Bilangan Ganjil Genap untuk Siswa SMK.">
+    <meta name="description" content="Modul 01 Standarisasi ANSI/ISO Simbol Standar Flowchart dan Studi Kasus Algoritma Bilangan Ganjil Genap untuk Siswa SMA/SMK/MA.">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,119 +37,7 @@
 <body class="min-h-screen bg-[#F8BA15] text-slate-900 flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
 
     <!-- ================= NAVBAR ================= -->
-    <header class="w-full bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Left: Logo & Brand Name -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-9 h-9 group-hover:scale-105 transition-transform duration-200">
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-[17px] text-slate-900 tracking-tight leading-snug">Flowchart Lab</span>
-                    <span class="font-bold text-[10px] tracking-wider text-[#EA580C] uppercase leading-none mt-0.5">SMK ALGORITMA VISUAL</span>
-                </div>
-            </a>
-
-            <!-- Center Navigation (Desktop) -->
-            <nav class="hidden md:flex items-center gap-1.5 bg-slate-50/70 p-1.5 rounded-full border border-slate-100">
-                <a href="{{ route('home') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Beranda
-                </a>
-                <a href="{{ route('materi') }}" class="bg-[#F4F1EA] text-slate-900 font-bold px-4 py-1.5 rounded-full text-[13px] shadow-2xs transition">
-                    Materi
-                </a>
-                <a href="{{ route('simulasi') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Simulasi
-                </a>
-                
-                <!-- Quiz Dropdown -->
-                <div class="relative" id="quiz-dropdown-wrapper">
-                    <button type="button" 
-                            id="quiz-dropdown-btn" 
-                            onclick="toggleQuizDropdown(event)" 
-                            class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white inline-flex items-center gap-1.5 cursor-pointer">
-                        <span>Quiz</span>
-                        <svg id="quiz-dropdown-arrow" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <!-- Dropdown Menu (Stays open when clicked) -->
-                    <div id="quiz-dropdown-menu" class="absolute left-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 hidden transition-all z-50">
-                        <a href="#quiz-pengetahuan" onclick="openQuizModal('pengetahuan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-[11px]">📖</span>
-                            <span>Quiz Pengetahuan</span>
-                        </a>
-                        <a href="#quiz-keterampilan" onclick="openQuizModal('keterampilan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">🧩</span>
-                            <span>Quiz Keterampilan</span>
-                        </a>
-                    </div>
-                </div>
-            </nav>
-
-            <!-- Right: User Profile -->
-            <div class="flex items-center gap-3 sm:gap-4">
-                <!-- User Profile Info -->
-                <div class="flex items-center gap-2.5 pl-1 sm:pl-2">
-                    @auth
-                        <div class="text-right hidden sm:block">
-                            <div class="font-extrabold text-[13px] text-slate-900 leading-tight">{{ Auth::user()->name }}</div>
-                            <div class="mt-0.5">
-                                <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                                    {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                                </span>
-                            </div>
-                        </div>
-                    @endauth
-
-                    <!-- User Avatar -->
-                    <div class="relative group cursor-pointer" onclick="openProfileModal()" title="Profil">
-                        <div class="w-9 h-9 rounded-full ring-2 ring-sky-300 ring-offset-2 overflow-hidden bg-sky-50 flex items-center justify-center shrink-0 shadow-2xs hover:ring-sky-400 transition">
-                            <!-- Clean SVG Avatar -->
-                            <svg class="w-full h-full text-sky-800" viewBox="0 0 40 40" fill="none">
-                                <circle cx="20" cy="20" r="20" fill="#E0F2FE" />
-                                <circle cx="20" cy="15" r="7" fill="#FBCFE8" />
-                                <path d="M20 9C15 9 14 13 14 15C14 16 15 17 20 17C25 17 26 16 26 15C26 13 25 9 20 9Z" fill="#1E293B" />
-                                <!-- Uniform & Tie -->
-                                <path d="M9 36C9 28 14 25 20 25C26 25 31 28 31 36" fill="#FFFFFF" />
-                                <path d="M18 25L20 31L22 25" fill="#0284C7" />
-                                <circle cx="18" cy="14" r="1" fill="#0F172A" />
-                                <circle cx="22" cy="14" r="1" fill="#0F172A" />
-                                <path d="M18.5 17C19 18 21 18 21.5 17" stroke="#0F172A" stroke-width="0.8" stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        @auth
-                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                        @endauth
-                    </div>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button type="button" class="md:hidden p-2 text-slate-600 hover:text-slate-900" onclick="toggleMobileMenu()">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Menu (collapsible) -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-4 space-y-2">
-            @auth
-                <div class="sm:hidden pb-2 mb-2 border-b border-slate-100 flex items-center justify-between">
-                    <div>
-                        <div class="font-extrabold text-sm text-slate-900">{{ Auth::user()->name }}</div>
-                        <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                            {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                        </span>
-                    </div>
-                </div>
-            @endauth
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Beranda</a>
-            <a href="{{ route('materi') }}" class="block px-3 py-2 rounded-xl text-sm font-bold bg-[#F4F1EA] text-slate-900">Materi Standar Flowchart</a>
-            <a href="{{ route('simulasi') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Simulasi Interaktif</a>
-            <a href="#quiz" onclick="openQuizModal('all')" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Quiz Interaktif</a>
-        </div>
-    </header>
+    <x-site-navbar active="materi" theme="amber" />
 
     <!-- ================= MAIN CONTENT ================= -->
     <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
@@ -421,7 +309,7 @@
                 </div>
             </section>
 
-            <!-- ================= SECTION 2: STUDI KASUS VOKASI SMK ================= -->
+            <!-- ================= SECTION 2: STUDI KASUS ALGORITMA ================= -->
             <section class="bg-white rounded-[32px] sm:rounded-[38px] p-6 sm:p-9 lg:p-10 shadow-2xl shadow-amber-950/10 border border-white">
                 
                 <!-- Section Badges Header -->
@@ -432,7 +320,7 @@
                             <circle cx="12" cy="12" r="3"/>
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                         </svg>
-                        <span>STUDI KASUS VOKASI SMK</span>
+                        <span>STUDI KASUS ALGORITMA</span>
                     </div>
 
                     <!-- Right: Tingkat Badge -->
@@ -614,30 +502,8 @@
         </div>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-[#18181B] text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-zinc-800 mt-auto">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            
-            <!-- Left: Logo & Copyright -->
-            <div class="flex flex-col sm:flex-row items-center gap-3.5">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-5 h-5">
-                <div>
-                    <div class="text-white font-extrabold text-base tracking-tight">Flowchart Lab SMK</div>
-                    <div class="text-xs text-slate-400 mt-0.5">
-                        &copy; 2025 Flowchart Lab. Media Pembelajaran Logika Algoritma Vokasi Indonesia.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right: Navigation Links -->
-            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-[13px] font-medium text-slate-400">
-                <a href="#panduan" onclick="openInfoModal('Panduan Guru', 'Panduan terstruktur untuk guru mata pelajaran Pemrograman Dasar & Algoritma SMK dalam mendampingi siswa, melihat laporan autocheck, dan memantau tugas.')" class="hover:text-white transition">Panduan Guru</a>
-                <a href="{{ route('materi') }}" class="hover:text-white transition">Dokumentasi Simbol</a>
-                <a href="#bantuan" onclick="openInfoModal('Pusat Bantuan', 'Butuh bantuan seputar pengerjaan flowchart atau simulasi? Hubungi tim pendamping lab atau baca FAQ seputar aturan ANSI/ISO 5807.')" class="hover:text-white transition">Bantuan</a>
-            </div>
-
-        </div>
-    </footer>
+     <!-- ================= FOOTER ================= -->
+    <x-site-footer />
 
     <!-- ================= INTERACTIVE MODALS ================= -->
 
@@ -692,7 +558,7 @@
                 <button type="button" onclick="closeModal('modal-simulasi')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-full text-xs">
                     Tutup
                 </button>
-                <a href="{{ route('home') }}#simulasi" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-full text-xs shadow-md text-center">
+                <a href="{{ route('simulasi') }}" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-full text-xs shadow-md text-center">
                     Buka Kanvas Penuh →
                 </a>
             </div>
@@ -712,28 +578,28 @@
 
             <div class="py-4 space-y-3">
                 <!-- Option 1: Quiz Pengetahuan -->
-                <div onclick="startQuiz('Quiz Pengetahuan Teori Simbol')" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group block">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📖
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
-                        <div class="text-xs text-slate-500">10 Soal pilihan ganda identifikasi simbol &amp; pseudocode</div>
+                        <div class="text-xs text-slate-500">20 Soal pilihan ganda identifikasi simbol & pseudocode</div>
                     </div>
                     <span class="text-amber-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
 
                 <!-- Option 2: Quiz Keterampilan -->
-                <div onclick="startQuiz('Quiz Keterampilan Praktik Alur')" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📋
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
-                        <div class="text-xs text-slate-500">Tantangan drag-and-drop menyusun algoritma perulangan</div>
+                        <div class="text-xs text-slate-500">Tantangan praktik menyusun flowchart algoritma visual</div>
                     </div>
                     <span class="text-emerald-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
             </div>
 
             <button type="button" onclick="closeModal('modal-quiz')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-full text-xs">
@@ -759,7 +625,7 @@
                 <p class="text-xs text-slate-500 mb-1">{{ Auth::user()->email }}</p>
                 <p class="text-xs text-slate-600 font-semibold mb-2">{{ Auth::user()->school ?? 'SMK Negeri' }}</p>
                 <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
-                    {{ Auth::user()->role === 'guru' ? 'Guru / Pembimbing' : 'Siswa SMK' }}
+                    {{ Auth::user()->isAdmin() ? 'Administrator' : 'Siswa' }}
                 </span>
 
                 <div class="grid grid-cols-2 gap-3 text-left bg-slate-50 p-3.5 rounded-2xl mb-4 border border-slate-200/80">
@@ -816,45 +682,6 @@
 
     <!-- Interactivity Scripts -->
     <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        function toggleQuizDropdown(event) {
-            if (event) {
-                event.stopPropagation();
-            }
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            
-            const isCurrentlyOpen = !menu.classList.contains('hidden');
-            if (isCurrentlyOpen) {
-                closeQuizDropdown();
-            } else {
-                menu.classList.remove('hidden');
-                if (arrow) arrow.classList.add('rotate-180');
-                if (btn) btn.classList.add('bg-white', 'text-slate-900', 'shadow-2xs');
-            }
-        }
-
-        function closeQuizDropdown() {
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            if (menu) menu.classList.add('hidden');
-            if (arrow) arrow.classList.remove('rotate-180');
-            if (btn) btn.classList.remove('bg-white', 'text-slate-900', 'shadow-2xs');
-        }
-
-        document.addEventListener('click', function(e) {
-            const wrapper = document.getElementById('quiz-dropdown-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeQuizDropdown();
-            }
-        });
-
         function openSimulationQuickModal() {
             document.getElementById('modal-simulasi').classList.remove('hidden');
             document.getElementById('modal-simulasi').classList.add('flex');

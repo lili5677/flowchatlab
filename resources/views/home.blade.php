@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Flowchart Lab SMK - Media Belajar Logika Algoritma Visual</title>
-    <meta name="description" content="Media belajar interaktif logika dan algoritma alur kerja khusus siswa SMK. Standar ANSI/ISO 5807, gamifikasi terstruktur, dan Kurikulum Merdeka SMK.">
+    <title>Flowchart Lab - Media Belajar Logika Algoritma Visual</title>
+    <meta name="description" content="Media belajar interaktif logika dan algoritma alur kerja untuk pelajar SMA/SMK/MA sederajat. Standar ANSI/ISO 5807, gamifikasi terstruktur, dan Kurikulum Merdeka.">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,120 +38,7 @@
 <body class="min-h-screen bg-white text-slate-900 flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
 
     <!-- ================= NAVBAR ================= -->
-    <header class="w-full bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Left: Logo & Brand Name -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <!-- Flowchart squircle logo icon -->
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-8 h-8">    
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-[17px] text-slate-900 tracking-tight leading-snug">Flowchart Lab</span>
-                    <span class="font-bold text-[10px] tracking-wider text-[#EA580C] uppercase leading-none mt-0.5">SMK ALGORITMA VISUAL</span>
-                </div>
-            </a>
-
-            <!-- Center Navigation (Desktop) -->
-            <nav class="hidden md:flex items-center gap-1.5 bg-slate-50/70 p-1.5 rounded-full border border-slate-100">
-                <a href="{{ route('home') }}" class="bg-[#F4F1EA] text-slate-900 font-bold px-4 py-1.5 rounded-full text-[13px] shadow-2xs transition">
-                    Beranda
-                </a>
-                <a href="{{ route('materi') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Materi
-                </a>
-                <a href="{{ route('simulasi') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Simulasi
-                </a>
-                
-                <!-- Quiz Dropdown -->
-                <div class="relative" id="quiz-dropdown-wrapper">
-                    <button type="button" 
-                            id="quiz-dropdown-btn" 
-                            onclick="toggleQuizDropdown(event)" 
-                            class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white inline-flex items-center gap-1.5 cursor-pointer">
-                        <span>Quiz</span>
-                        <svg id="quiz-dropdown-arrow" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <!-- Dropdown Menu (Stays open when clicked) -->
-                    <div id="quiz-dropdown-menu" class="absolute left-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 hidden transition-all z-50">
-                        <a href="#quiz-pengetahuan" onclick="openQuizModal('pengetahuan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-[11px]">📖</span>
-                            <span>Quiz Pengetahuan</span>
-                        </a>
-                        <a href="#quiz-keterampilan" onclick="openQuizModal('keterampilan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">🧩</span>
-                            <span>Quiz Keterampilan</span>
-                        </a>
-                    </div>
-                </div>
-            </nav>
-
-            <!-- Right: User Profile -->
-            <div class="flex items-center gap-3 sm:gap-4">
-                <!-- User Profile Info -->
-                <div class="flex items-center gap-2.5 pl-1 sm:pl-2">
-                    @auth
-                        <div class="text-right hidden sm:block">
-                            <div class="font-extrabold text-[13px] text-slate-900 leading-tight">{{ Auth::user()->name }}</div>
-                            <div class="mt-0.5">
-                                <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                                    {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                                </span>
-                            </div>
-                        </div>
-                    @endauth
-
-                    <!-- User Avatar -->
-                    <div class="relative group cursor-pointer" onclick="openProfileModal()" title="Profil">
-                        <div class="w-9 h-9 rounded-full ring-2 ring-sky-300 ring-offset-2 overflow-hidden bg-sky-50 flex items-center justify-center shrink-0 shadow-2xs hover:ring-sky-400 transition">
-                            <!-- Clean SVG Avatar -->
-                            <svg class="w-full h-full text-sky-800" viewBox="0 0 40 40" fill="none">
-                                <circle cx="20" cy="20" r="20" fill="#E0F2FE" />
-                                <circle cx="20" cy="15" r="7" fill="#FBCFE8" />
-                                <path d="M20 9C15 9 14 13 14 15C14 16 15 17 20 17C25 17 26 16 26 15C26 13 25 9 20 9Z" fill="#1E293B" />
-                                <!-- Uniform & Tie -->
-                                <path d="M9 36C9 28 14 25 20 25C26 25 31 28 31 36" fill="#FFFFFF" />
-                                <path d="M18 25L20 31L22 25" fill="#0284C7" />
-                                <circle cx="18" cy="14" r="1" fill="#0F172A" />
-                                <circle cx="22" cy="14" r="1" fill="#0F172A" />
-                                <path d="M18.5 17C19 18 21 18 21.5 17" stroke="#0F172A" stroke-width="0.8" stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        @auth
-                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                        @endauth
-                    </div>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button type="button" class="md:hidden p-2 text-slate-600 hover:text-slate-900" onclick="toggleMobileMenu()">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Menu (collapsible) -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-4 space-y-2">
-            @auth
-                <div class="sm:hidden pb-2 mb-2 border-b border-slate-100 flex items-center justify-between">
-                    <div>
-                        <div class="font-extrabold text-sm text-slate-900">{{ Auth::user()->name }}</div>
-                        <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                            {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                        </span>
-                    </div>
-                </div>
-            @endauth
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-sm font-bold bg-[#F4F1EA] text-slate-900">Beranda</a>
-            <a href="{{ route('materi') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Materi Standar Flowchart</a>
-            <a href="{{ route('simulasi') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Simulasi Interaktif</a>
-            <a href="#quiz" onclick="openQuizModal('all')" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Quiz Interaktif</a>
-        </div>
-    </header>
+    <x-site-navbar active="home" theme="amber" />
 
     <main class="flex-1">
         <!-- ================= HERO SECTION ================= -->
@@ -173,7 +60,7 @@
 
                 <!-- Subtitle -->
                 <p class="text-slate-600 font-normal text-base sm:text-[17px] max-w-xl mx-auto leading-relaxed mb-8">
-                    Media belajar interaktif logika dan algoritma alur kerja khusus siswa SMK.
+                    Media belajar interaktif logika dan algoritma alur kerja untuk pelajar SMA/SMK/MA sederajat.
                 </p>
 
                 <!-- Hero CTA Buttons -->
@@ -187,12 +74,12 @@
                     </a>
 
                     <!-- Button 2: Buka Simulasi Cepat -->
-                    <button type="button" onclick="openSimulationQuickModal()" class="w-full sm:w-auto bg-[#FFF9EC] hover:bg-[#FFF3D6] border border-[#FDE6B7] text-slate-800 font-bold text-sm px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-2xs cursor-pointer">
-                        <span class="w-5 h-5 rounded-full bg-[#F59E0B] text-white flex items-center justify-center text-[10px] pl-0.5 shadow-2xs">
+                    <a href="{{ route('simulasi') }}" class="w-full sm:w-auto bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold text-sm uppercase tracking-wide px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2.5 shadow-lg shadow-amber-500/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] pl-0.5">
                             ▶
                         </span>
-                        <span>Buka Simulasi Cepat</span>
-                    </button>
+                        <span>SIMULASI CEPAT</span>
+                    </a>
                 </div>
 
                 <!-- Trust Badges / Checkpoints -->
@@ -428,90 +315,10 @@
         </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-[#18181B] text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-zinc-800">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            
-            <!-- Left: Logo & Copyright -->
-            <div class="flex flex-col sm:flex-row items-center gap-3.5"> 
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-5 h-5">
-                <div>
-                    <div class="text-white font-extrabold text-base tracking-tight">Flowchart Lab SMK</div>
-                    <div class="text-xs text-slate-400 mt-0.5">
-                        &copy; 2025 Flowchart Lab. Media Pembelajaran Logika Algoritma Vokasi Indonesia.
-                    </div>
-                </div>
-            </div>
+     <!-- ================= FOOTER ================= -->
+    <x-site-footer />
 
-            <!-- Right: Navigation Links -->
-            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-[13px] font-medium text-slate-400">
-                <a href="#panduan" onclick="openInfoModal('Panduan Guru', 'Panduan terstruktur untuk guru mata pelajaran Pemrograman Dasar & Algoritma SMK dalam mendampingi siswa, melihat laporan autocheck, dan memantau tugas.')" class="hover:text-white transition">Panduan Guru</a>
-                <a href="{{ route('materi') }}" class="hover:text-white transition">Dokumentasi Simbol</a>
-                <a href="#bantuan" onclick="openInfoModal('Pusat Bantuan', 'Butuh bantuan seputar pengerjaan flowchart atau simulasi? Hubungi tim pendamping lab atau baca FAQ seputar aturan ANSI/ISO 5807.')" class="hover:text-white transition">Bantuan</a>
-            </div>
-
-        </div>
-    </footer>
-
-    <!-- ================= INTERACTIVE MODALS ================= -->
-
-    <!-- Modal 1: Quick Simulation Modal (Buka Simulasi Cepat) -->
-    <div id="modal-simulasi" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">▶</span>
-                    <div>
-                        <h3 class="font-extrabold text-slate-900 text-base">Simulasi Cepat: Menentukan Kelulusan</h3>
-                        <p class="text-xs text-slate-500">Uji logika IF-ELSE algoritma nilai siswa</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeModal('modal-simulasi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
-            </div>
-
-            <!-- Mini Interactive Flowchart Preview -->
-            <div class="py-5 space-y-4">
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-center">
-                    <div class="inline-block bg-rose-500 text-white text-xs font-bold px-4 py-1 rounded-full mb-2">
-                        Start: Masukkan Nilai (Contoh: <span id="sim-score-val">78</span>)
-                    </div>
-                    <div class="text-slate-400 font-bold text-sm">↓</div>
-                    <div class="inline-block bg-amber-400 text-amber-950 text-xs font-bold px-4 py-1.5 rounded-lg my-1 rotate-0 border border-amber-300">
-                        Apakah Nilai &ge; 75 ? (KKM)
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 mt-2">
-                        <div class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-bold">
-                            Ya → <span class="text-emerald-700 underline">Lulus (Tuntas)</span>
-                        </div>
-                        <div class="p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-xs font-bold">
-                            Tidak → <span class="text-rose-700 underline">Remedial</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-700 flex justify-between">
-                        <span>Coba Ubah Nilai Siswa:</span>
-                        <span id="slider-label" class="text-emerald-600 font-extrabold">78 (LULUS)</span>
-                    </label>
-                    <input type="range" min="40" max="100" value="78" id="sim-slider" oninput="updateSimulationScore(this.value)" class="w-full accent-emerald-500 cursor-pointer">
-                </div>
-
-                <div id="sim-status-box" class="p-3 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-semibold text-center">
-                    🎉 Nilai memenuhi KKM SMK. Alur branching mengambil cabang TRUE.
-                </div>
-            </div>
-
-            <div class="flex gap-2.5 pt-2">
-                <button type="button" onclick="closeModal('modal-simulasi')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-full text-xs">
-                    Tutup
-                </button>
-                <button type="button" onclick="alert('Membuka kanvas simulasi penuh untuk 3 Tahap Game...'); closeModal('modal-simulasi');" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-full text-xs shadow-md">
-                    Buka Kanvas Penuh →
-                </button>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- Modal 2: Materi Modal (6 Simbol Standar Flowchart) -->
     <div id="modal-materi" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
@@ -519,7 +326,7 @@
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div>
                     <h3 class="font-extrabold text-slate-900 text-lg">6 Simbol Standar Flowchart ANSI/ISO</h3>
-                    <p class="text-xs text-slate-500">Materi dasar logika alur algoritma SMK RPL & TKJ</p>
+                    <p class="text-xs text-slate-500">Materi dasar logika alur algoritma untuk pelajar SMA/SMK/MA</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-materi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">✕</button>
             </div>
@@ -613,28 +420,28 @@
 
             <div class="py-4 space-y-3">
                 <!-- Option 1: Quiz Pengetahuan -->
-                <div onclick="startQuiz('Quiz Pengetahuan Teori Simbol')" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group block">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📖
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
-                        <div class="text-xs text-slate-500">10 Soal pilihan ganda identifikasi simbol & pseudocode</div>
+                        <div class="text-xs text-slate-500">20 Soal pilihan ganda identifikasi simbol & pseudocode</div>
                     </div>
                     <span class="text-amber-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
 
                 <!-- Option 2: Quiz Keterampilan -->
-                <div onclick="startQuiz('Quiz Keterampilan Praktik Alur')" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📋
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
-                        <div class="text-xs text-slate-500">Tantangan drag-and-drop menyusun algoritma perulangan</div>
+                        <div class="text-xs text-slate-500">Tantangan praktik menyusun flowchart algoritma visual</div>
                     </div>
                     <span class="text-emerald-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
             </div>
 
             <button type="button" onclick="closeModal('modal-quiz')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-full text-xs">
@@ -658,9 +465,9 @@
             @auth
                 <h3 class="font-extrabold text-slate-900 text-base">{{ Auth::user()->name }}</h3>
                 <p class="text-xs text-slate-500 mb-1">{{ Auth::user()->email }}</p>
-                <p class="text-xs text-slate-600 font-semibold mb-2">{{ Auth::user()->school ?? 'SMK Negeri' }}</p>
-                <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
-                    {{ Auth::user()->role === 'guru' ? 'Guru / Pembimbing' : 'Siswa SMK' }}
+                <p class="text-xs text-slate-600 font-semibold mb-2">{{ Auth::user()->school ?? 'Sekolah' }}</p>
+                <span class="{{ Auth::user()->isAdmin() ? 'bg-indigo-100 text-indigo-800' : 'bg-[#FEE3A2] text-[#9A3412]' }} font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+                    {{ Auth::user()->isAdmin() ? 'Administrator' : 'Siswa' }}
                 </span>
 
                 <div class="grid grid-cols-2 gap-3 text-left bg-slate-50 p-3.5 rounded-2xl mb-4 border border-slate-200/80">
@@ -679,6 +486,13 @@
             @endauth
 
             <div class="space-y-2">
+                @auth
+                    @if(Auth::user()->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase py-2.5 rounded-full transition block text-center mb-2 shadow-sm">
+                            Buka Panel Administrator
+                        </a>
+                    @endif
+                @endauth
                 <button type="button" onclick="closeModal('modal-profile')" class="w-full bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs uppercase py-2.5 rounded-full transition">
                     Tutup Profil
                 </button>
@@ -717,46 +531,6 @@
 
     <!-- Simple Vanilla JS for Interactivity -->
     <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        function toggleQuizDropdown(event) {
-            if (event) {
-                event.stopPropagation();
-            }
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            
-            const isCurrentlyOpen = !menu.classList.contains('hidden');
-            if (isCurrentlyOpen) {
-                closeQuizDropdown();
-            } else {
-                menu.classList.remove('hidden');
-                if (arrow) arrow.classList.add('rotate-180');
-                if (btn) btn.classList.add('bg-white', 'text-slate-900', 'shadow-2xs');
-            }
-        }
-
-        function closeQuizDropdown() {
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            if (menu) menu.classList.add('hidden');
-            if (arrow) arrow.classList.remove('rotate-180');
-            if (btn) btn.classList.remove('bg-white', 'text-slate-900', 'shadow-2xs');
-        }
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(e) {
-            const wrapper = document.getElementById('quiz-dropdown-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeQuizDropdown();
-            }
-        });
-
         function openSimulationQuickModal() {
             document.getElementById('modal-simulasi').classList.remove('hidden');
             document.getElementById('modal-simulasi').classList.add('flex');

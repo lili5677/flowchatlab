@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Quiz Pengetahuan Algoritma - Flowchart Lab SMK</title>
+    <meta name="description" content="Uji pemahaman teoritis simbol baku diagram alir ISO 5807 dan logika komputasional untuk siswa.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Styles & Scripts via Vite -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="min-h-screen bg-gradient-to-b from-amber-400 via-amber-200 to-amber-100 text-slate-900 flex flex-col antialiased selection:bg-amber-300 selection:text-amber-950">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="w-full bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Left: Logo & Brand Name -->
+            <a href="javascript:void(0)" onclick="openExitModal()" class="flex items-center gap-3 group cursor-pointer" title="Keluar Kuis">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-9 h-9 group-hover:scale-105 transition-transform duration-200">
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-[17px] text-slate-900 tracking-tight leading-snug">Flowchart Lab</span>
+                    <span class="font-bold text-[10px] tracking-wider text-[#EA580C] uppercase leading-none mt-0.5">BELAJAR ALGORITMA VISUAL</span>
+                </div>
+            </a>
+
+            <!-- Center Info: Progress indicator -->
+            <div class="hidden sm:flex items-center gap-2 bg-slate-100 px-4 py-1.5 rounded-full border border-slate-200/80">
+                <span class="text-xs font-bold text-slate-600">Progres Kuis:</span>
+                <span id="header-progress-text" class="text-xs font-black text-slate-900">Soal {{ $targetNumber }} dari {{ $totalQuestions }}</span>
+                <span id="header-level-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full {{ $activeQuestion['level'] === 'Mudah' ? 'bg-emerald-100 text-emerald-800' : ($activeQuestion['level'] === 'Sedang' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800') }}">
+                    {{ $activeQuestion['level'] }}
+                </span>
+            </div>
+
+            <!-- Right: Exit Button -->
+            <button type="button" onclick="openExitModal()"
+                class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-4 py-2.5 text-xs font-bold text-rose-600 shadow-xs transition-all duration-200 hover:bg-rose-50 hover:shadow-md active:scale-95 cursor-pointer">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"/>
+                </svg>
+                <span>Keluar Kuis</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT WRAPPER ================= -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Hero Section Header (Mengikuti Mockup 1) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+            <div class="space-y-2.5 max-w-2xl">
+                <!-- Badges Row -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-emerald-600 text-white font-extrabold text-[11px] px-3.5 py-1 rounded-full uppercase tracking-wider shadow-2xs">
+                        Modul Evaluasi Tahap 1
+                    </span>
+                    <span class="bg-white/80 backdrop-blur-xs text-amber-950 border border-amber-200 font-bold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider shadow-2xs">
+                        Standar ANSI/ISO 5807
+                    </span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                    Quiz Pengetahuan Algoritma
+                </h1>
+
+                <!-- Subtitle Description -->
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                    Uji pemahaman teoritis simbol baku diagram alir ISO 5807 dan logika komputasional melalui 20 soal tantangan adaptif terstruktur.
+                </p>
+            </div>
+
+            <!-- Top Right: Total Points Card (Mockup 1) -->
+            <div class="shrink-0">
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-2 border-amber-300 shadow-md flex items-center gap-4">
+                    <div class="text-right">
+                        <div class="text-[10px] font-black tracking-wider text-slate-500 uppercase">Total Terkumpul</div>
+                        <div class="text-xl sm:text-2xl font-black text-slate-900 leading-none mt-0.5">
+                            <span id="hero-current-points" class="text-amber-600">{{ $pointsEarned }}</span>
+                            <span class="text-slate-400 text-sm font-bold">/ 100 Poin</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shadow-xs shrink-0">
+                        🏆
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2-COLUMN MAIN QUIZ GRID ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT COLUMN: Question Card & Execution (Lg: 8 cols) -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- Question Header Bar (Pills & Progress) -->
+                <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 border border-amber-200/80 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <!-- Soal X dari 20 -->
+                            <span class="bg-slate-900 text-white font-black text-xs px-3.5 py-1 rounded-full shadow-2xs">
+                                Soal <span id="label-current-question-num">{{ $activeQuestion->attempt_number ?? $targetNumber }}</span> dari {{ $totalQuestions }}
+                            </span>
+                            <!-- Level Tag -->
+                            <span id="label-current-question-level" class="bg-amber-100 text-amber-900 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                                {{ $activeQuestion->level }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar & Percentage -->
+                    <div class="flex items-center gap-3">
+                        <div class="flex-1 bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+                            <div id="quiz-progress-bar" 
+                                 class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300"
+                                 style="width: {{ round(($answeredCount / $totalQuestions) * 100) }}%">
+                            </div>
+                        </div>
+                        <span id="quiz-progress-percent" class="text-xs font-black text-slate-700 shrink-0">
+                            {{ round(($answeredCount / $totalQuestions) * 100) }}% Selesai
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Main Question Card (White Rounded Card) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200/70 shadow-xl space-y-6 relative overflow-hidden">
+
+                    <!-- Question Header & Diagram Symbol Box -->
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-2 flex-1 min-w-0">
+                            <span class="inline-block bg-amber-100 text-amber-900 font-black text-[10px] tracking-wider uppercase px-3 py-1 rounded-lg">
+                                PERTANYAAN <span id="q-number-padded">{{ sprintf('%02d', $activeQuestion->attempt_number ?? $targetNumber) }}</span>
+                            </span>
+                            <h2 id="q-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                {{ $activeQuestion->question_text }}
+                            </h2>
+                        </div>
+
+                        <!-- Top-Right Symbol Preview Box (for questions with flowchart symbol) -->
+                        <div id="q-symbol-container" class="shrink-0 w-28 sm:w-32 self-center sm:self-start rounded-2xl bg-amber-50/70 border-2 border-amber-200 p-2 shadow-2xs {{ $activeQuestion->symbol_type ? 'block' : 'hidden' }}">
+                            <div id="q-symbol-slot">
+                                @if ($activeQuestion->symbol_type)
+                                    <x-flowchart-symbol :type="$activeQuestion->symbol_type" caption="ISO 5807" />
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Options List (A, B, C, D in Sequential Order) -->
+                    <div id="options-container" class="space-y-3" role="radiogroup" aria-label="Pilihan Jawaban">
+                        @php
+                            $currentPrepared = $questions->firstWhere('number', $activeQuestion->attempt_number ?? $targetNumber) ?? $questions->firstWhere('id', $activeQuestion->id) ?? $questions->first();
+                            $isAnswered = $currentPrepared['is_answered'] ?? false;
+                            $userOption = $currentPrepared['selected_option'] ?? null;
+                            $correctKey = $currentPrepared['correct_key'] ?? null;
+                        @endphp
+
+                        @foreach ($currentPrepared['options'] as $opt)
+                            @php
+                                $optId = $opt['id']; // original ID ('A', 'B', 'C', 'D' from bank)
+                                $displayLabel = $opt['display_label']; // always A, B, C, D in order!
+                                $isSelected = ($userOption === $optId);
+                                $isRight = ($isAnswered && $optId === $correctKey);
+                                $isWrong = ($isAnswered && $isSelected && ! $isRight);
+
+                                $cardClass = 'bg-white border-slate-200 hover:border-amber-300 hover:bg-amber-50/30 text-slate-800';
+                                $badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+
+                                if ($isSelected && ! $isAnswered) {
+                                    $cardClass = 'bg-amber-50/70 border-amber-500 ring-2 ring-amber-400/40 text-slate-900 shadow-sm';
+                                    $badgeClass = 'bg-amber-500 text-white border-amber-600';
+                                } elseif ($isRight) {
+                                    $cardClass = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/30 text-emerald-950 font-bold';
+                                    $badgeClass = 'bg-emerald-500 text-white border-emerald-600';
+                                } elseif ($isWrong) {
+                                    $cardClass = 'bg-rose-50 border-rose-400 ring-2 ring-rose-400/30 text-rose-950';
+                                    $badgeClass = 'bg-rose-500 text-white border-rose-600';
+                                }
+                            @endphp
+
+                            <div onclick="selectOption('{{ $optId }}')"
+                                 id="opt-card-{{ $optId }}"
+                                 role="radio"
+                                 aria-checked="{{ $isSelected ? 'true' : 'false' }}"
+                                 tabindex="0"
+                                 onkeydown="if(event.key === ' ' || event.key === 'Enter') { selectOption('{{ $optId }}'); event.preventDefault(); }"
+                                 class="p-4 sm:p-4.5 rounded-2xl border-2 {{ $cardClass }} transition-all duration-150 flex items-center justify-between gap-3.5 cursor-pointer select-none">
+                                
+                                <div class="flex items-center gap-3.5 flex-1">
+                                    <!-- Option Letter Badge: ALWAYS A, B, C, D in order! -->
+                                    <div id="opt-badge-{{ $optId }}" class="w-9 h-9 rounded-xl border {{ $badgeClass }} flex items-center justify-center font-black text-sm shrink-0 shadow-2xs">
+                                        {{ $displayLabel }}
+                                    </div>
+                                    <!-- Option Text -->
+                                    <div class="text-xs sm:text-sm font-semibold leading-snug">
+                                        {{ $opt['text'] }}
+                                    </div>
+                                </div>
+
+                                <!-- Status / Indicator Icon -->
+                                <div id="opt-status-{{ $optId }}" class="shrink-0 flex items-center">
+                                    @if ($isRight)
+                                        <span class="inline-flex items-center gap-1 bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">
+                                            ✓ Kunci Benar
+                                        </span>
+                                    @elseif ($isWrong)
+                                        <span class="inline-flex items-center gap-1 bg-rose-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">
+                                            ✕ Jawaban Kamu
+                                        </span>
+                                    @elseif ($isSelected && ! $isAnswered)
+                                        <span class="w-4 h-4 rounded-full bg-amber-500 ring-2 ring-amber-300"></span>
+                                    @else
+                                        <span class="w-4 h-4 rounded-full border-2 border-slate-300"></span>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <!-- Direct Feedback Banner (Green: Benar / Red: Kurang Tepat) -->
+                    <div id="feedback-panel" class="{{ $isAnswered ? 'block' : 'hidden' }} rounded-2xl p-4 sm:p-5 border transition-all">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon-box" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 shadow-2xs">
+                                <span id="feedback-icon">✓</span>
+                            </div>
+                            <div class="space-y-1 flex-1">
+                                <div id="feedback-title" class="font-extrabold text-sm sm:text-base"></div>
+                                <div id="feedback-explanation" class="text-xs leading-relaxed text-slate-700"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls Bar -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+                        <!-- Review Soal Button -->
+                        <button type="button" 
+                                onclick="openReviewModal()"
+                                class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-[13px] px-5 py-3 rounded-full inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            <span>Review Soal (Daftar)</span>
+                        </button>
+
+                        <div class="w-full sm:w-auto flex items-center gap-3">
+                            <!-- Answer Submit Button (Shown when not answered) -->
+                            <button type="button" 
+                                    id="btn-submit-answer"
+                                    onclick="submitAnswer()"
+                                    class="{{ $isAnswered ? 'hidden' : 'inline-flex' }} w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-[13px] uppercase tracking-wide px-8 py-3.5 rounded-full items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition cursor-pointer">
+                                <span>Jawab Soal</span>
+                                <span>→</span>
+                            </button>
+
+                            <!-- Next Question / View Result Button (Shown after answered) -->
+                            <button type="button" 
+                                    id="btn-next-question"
+                                    onclick="goToNextQuestion()"
+                                    class="{{ $isAnswered ? 'inline-flex' : 'hidden' }} w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-[13px] uppercase tracking-wide px-8 py-3.5 rounded-full items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition cursor-pointer">
+                                <span id="btn-next-label">
+                                    {{ $activeQuestion->question_number >= 20 ? 'Lihat Hasil Quiz' : 'Lanjut ke Soal Berikutnya' }}
+                                </span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TIPS ANALISIS SOAL Box (Mockup 1) -->
+                <div class="bg-amber-100/90 rounded-2xl p-4 sm:p-5 border border-amber-300 shadow-xs flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-sm font-black shrink-0">
+                        💡
+                    </div>
+                    <div>
+                        <div class="font-black text-xs uppercase tracking-wider text-amber-950">Tips Analisis Soal</div>
+                        <p id="tip-text" class="text-xs text-amber-900 mt-0.5 leading-relaxed font-medium">
+                            Identifikasi fungsi utama diagram: oval untuk titik mulai/selesai, jajar genjang untuk input/output, belah ketupat untuk pengujian logika, dan persegi panjang untuk pemrosesan.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Level Roadmap Sidebar (Lg: 4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+
+                <!-- Roadmap Card (White Rounded Card) -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-xl space-y-5">
+                    
+                    <!-- Roadmap Header -->
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-500 font-bold text-base">🗺</span>
+                            <h3 class="font-black text-slate-900 text-sm sm:text-base">Peta Jalur Tingkat</h3>
+                        </div>
+                        <span class="bg-amber-100 text-amber-900 font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">
+                            3 Tingkat
+                        </span>
+                    </div>
+
+                    <!-- 3 Level Cards (Mudah, Sedang, Sulit) -->
+                    <div class="space-y-3" id="roadmap-levels-container">
+                        @foreach ($roadmap['levels'] as $idx => $lvl)
+                            @php
+                                $status = $lvl['status']; // completed, active, locked
+                                $containerStyle = 'bg-slate-50 border-slate-200 text-slate-400';
+                                $badgeStyle = 'bg-slate-200 text-slate-600';
+                                $icon = '🔒';
+                                $statusLabel = 'Terkunci';
+
+                                if ($status === 'completed') {
+                                    $containerStyle = 'bg-emerald-50/80 border-emerald-400 text-emerald-950 shadow-2xs';
+                                    $badgeStyle = 'bg-emerald-600 text-white';
+                                    $icon = '✓';
+                                    $statusLabel = 'Tuntas';
+                                } elseif ($status === 'active') {
+                                    $containerStyle = 'bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-sm';
+                                    $badgeStyle = 'bg-amber-500 text-white';
+                                    $icon = '▶';
+                                    $statusLabel = 'AKTIF';
+                                }
+                            @endphp
+
+                            <div id="level-card-{{ $idx + 1 }}" class="p-3.5 rounded-2xl border-2 {{ $containerStyle }} transition-all">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div id="level-icon-box-{{ $idx + 1 }}" class="w-7 h-7 rounded-xl {{ $badgeStyle }} flex items-center justify-center text-xs font-black shrink-0">
+                                            {{ $icon }}
+                                        </div>
+                                        <div>
+                                            <div class="font-black text-xs">{{ $lvl['name'] }}</div>
+                                            <div class="text-[10px] opacity-75 font-medium">{{ $lvl['range'] }} • {{ $lvl['total_count'] }} Soal</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span id="level-badge-label-{{ $idx + 1 }}" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded {{ $status === 'active' ? 'bg-amber-200 text-amber-900' : ($status === 'completed' ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-600') }}">
+                                            {{ $statusLabel }}
+                                        </span>
+                                        <div id="level-answered-count-{{ $idx + 1 }}" class="text-[10px] opacity-75 mt-0.5 font-bold">
+                                            {{ $lvl['answered_count'] }}/{{ $lvl['total_count'] }} Soal
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <!-- Question Numbers Quick Navigator (1 to 20) with Locked State Handling -->
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2.5 flex items-center justify-between">
+                            <span>Indeks Soal (1–20)</span>
+                            <span class="text-[10px] text-slate-400 font-medium">Klik untuk navigasi</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5" id="nav-buttons-grid">
+                            @foreach ($questions as $qItem)
+                                @php
+                                    $num = $qItem['number'];
+                                    $isAns = $qItem['is_answered'];
+                                    $isCur = ($num === ($activeQuestion->attempt_number ?? $targetNumber));
+                                    $isCor = $qItem['is_correct'];
+                                    $isLocked = $qItem['is_locked'];
+
+                                    $btnClass = 'bg-slate-100 text-slate-500 hover:bg-slate-200 border border-slate-200';
+                                    if ($isLocked) {
+                                        $btnClass = 'bg-slate-100/70 text-slate-400 border border-slate-200/80 cursor-not-allowed opacity-60';
+                                    } elseif ($isCur) {
+                                        $btnClass = 'bg-amber-500 text-white font-black ring-2 ring-amber-300 border-amber-600';
+                                    } elseif ($isAns && $isCor) {
+                                        $btnClass = 'bg-emerald-500 text-white font-bold border-emerald-600';
+                                    } elseif ($isAns && ! $isCor) {
+                                        $btnClass = 'bg-rose-500 text-white font-bold border-rose-600';
+                                    }
+                                @endphp
+                                <button type="button" 
+                                        @if ($isLocked)
+                                            disabled="true"
+                                            title="Tingkat ini masih terkunci! Selesaikan semua soal tingkat sebelumnya terlebih dahulu."
+                                        @else
+                                            onclick="loadQuestion({{ $num }})"
+                                        @endif
+                                        id="nav-q-btn-{{ $num }}"
+                                        data-locked="{{ $isLocked ? 'true' : 'false' }}"
+                                        class="h-8 rounded-xl text-xs flex items-center justify-center gap-0.5 transition-all {{ $btnClass }}">
+                                    <span>{{ $num }}</span>
+                                    @if ($isLocked)
+                                        <span class="text-[9px]">🔒</span>
+                                    @endif
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Bottom Summary Counts (Mockup 1) -->
+                    <div class="pt-3 border-t border-slate-100 grid grid-cols-3 text-center gap-2">
+                        <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                            <div id="summary-tuntas-val" class="font-black text-emerald-700 text-base leading-none">
+                                {{ $roadmap['summary']['tuntas'] }}
+                            </div>
+                            <div class="text-[9px] font-black uppercase tracking-wider text-emerald-800 mt-1">Tuntas</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/80">
+                            <div id="summary-aktif-val" class="font-black text-amber-700 text-base leading-none">
+                                {{ $roadmap['summary']['aktif'] }}
+                            </div>
+                            <div class="text-[9px] font-black uppercase tracking-wider text-amber-800 mt-1">Aktif</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+                            <div id="summary-terkunci-val" class="font-black text-slate-600 text-base leading-none">
+                                {{ $roadmap['summary']['terkunci'] }}
+                            </div>
+                            <div class="text-[9px] font-black uppercase tracking-wider text-slate-500 mt-1">Terkunci</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL: REVIEW SOAL ================= -->
+    <div id="modal-review" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between p-5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-500 text-lg">📋</span>
+                    <h3 class="font-black text-slate-900 text-base">Daftar Review Soal</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-review')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-3 flex-1" id="review-list-container">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-3xl text-right">
+                <button type="button" onclick="closeModal('modal-review')" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-6 py-2.5 rounded-full cursor-pointer">
+                    Tutup Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Keluar -->
+    <div id="exitModal"
+        class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-2xl">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
+                <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+
+            <h3 class="mb-2 text-lg font-extrabold text-slate-800">
+                Keluar dari Kuis?
+            </h3>
+
+            <p class="mb-6 text-sm leading-relaxed text-slate-500">
+                Sesi kuis pengetahuan yang sedang berjalan akan direset.
+                Yakin ingin keluar?
+            </p>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeExitModal()"
+                    class="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50 cursor-pointer">
+                    Batal
+                </button>
+                <form method="POST" action="{{ route('quiz.exit', $attempt->id) }}" class="flex-1">
+                    @csrf
+                    <button type="submit"
+                        class="w-full rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-rose-700 active:scale-95 cursor-pointer">
+                        Ya, Keluar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= QUIZ JAVASCRIPT STATE ENGINE ================= -->
+    <script>
+        // Server state injected safely
+        const attemptId = {{ $attempt->id }};
+        const totalQuestions = {{ $totalQuestions }};
+        let currentQuestionNumber = {{ $activeQuestion->attempt_number ?? $targetNumber }};
+        let questionsData = @json($questions);
+        let selectedOptionId = null;
+        let isSubmitting = false;
+
+        // Visual sequential letters for the 4 option rows
+        const sequentialLetters = ['A', 'B', 'C', 'D'];
+
+        // CSRF Token setup for AJAX
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // Tips per difficulty level
+        const levelTips = {
+            'Mudah': 'Identifikasi bentuk dasar: Oval (Terminator) untuk Start/End, Jajar Genjang untuk Input/Output data, Belah Ketupat untuk Keputusan kondisi, dan Persegi Panjang untuk kalkulasi Proses.',
+            'Sedang': 'Perhatikan keterurutan instruksi logika. Masukan (input) selalu dibutuhkan sebelum data diproses, dan hasil proses ditampilkan melalui simbol input/output.',
+            'Sulit': 'Analisis teliti percabangan bertingkat. Urutan pengecekan IF-ELSE sangat krusial agar rentang nilai tinggi tidak tertelan kondisi yang lebih rendah.'
+        };
+
+        // --- Option Selection ---
+        function selectOption(optId) {
+            const currentQ = questionsData.find(q => q.number === currentQuestionNumber);
+            if (!currentQ || currentQ.is_answered) {
+                return; // cannot change if already answered
+            }
+
+            selectedOptionId = optId;
+
+            // Update UI styles of cards
+            currentQ.options.forEach((opt, idx) => {
+                const card = document.getElementById(`opt-card-${opt.id}`);
+                const badge = document.getElementById(`opt-badge-${opt.id}`);
+                const status = document.getElementById(`opt-status-${opt.id}`);
+
+                if (opt.id === optId) {
+                    card.className = 'p-4 sm:p-4.5 rounded-2xl border-2 bg-amber-50/80 border-amber-500 ring-2 ring-amber-400/40 text-slate-900 shadow-sm transition-all duration-150 flex items-center justify-between gap-3.5 cursor-pointer select-none';
+                    badge.className = 'w-9 h-9 rounded-xl border bg-amber-500 text-white border-amber-600 flex items-center justify-center font-black text-sm shrink-0 shadow-2xs';
+                    status.innerHTML = '<span class="w-4 h-4 rounded-full bg-amber-500 ring-2 ring-amber-300"></span>';
+                } else {
+                    card.className = 'p-4 sm:p-4.5 rounded-2xl border-2 bg-white border-slate-200 hover:border-amber-300 hover:bg-amber-50/30 text-slate-800 transition-all duration-150 flex items-center justify-between gap-3.5 cursor-pointer select-none';
+                    badge.className = 'w-9 h-9 rounded-xl border bg-slate-100 text-slate-700 border-slate-200 flex items-center justify-center font-black text-sm shrink-0 shadow-2xs';
+                    status.innerHTML = '<span class="w-4 h-4 rounded-full border-2 border-slate-300"></span>';
+                }
+            });
+
+            // Enable submit button
+            const submitBtn = document.getElementById('btn-submit-answer');
+            if (submitBtn) {
+                submitBtn.removeAttribute('disabled');
+            }
+        }
+
+        // --- Answer Submission via AJAX ---
+        function submitAnswer() {
+            if (!selectedOptionId || isSubmitting) {
+                return;
+            }
+
+            const currentQ = questionsData.find(q => q.number === currentQuestionNumber);
+            if (!currentQ || currentQ.is_answered) {
+                return;
+            }
+
+            isSubmitting = true;
+            const submitBtn = document.getElementById('btn-submit-answer');
+            submitBtn.innerText = 'Memverifikasi...';
+            submitBtn.setAttribute('disabled', 'true');
+
+            fetch(`/quiz/${attemptId}/answer`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    question_id: currentQ.id,
+                    selected_option: selectedOptionId
+                })
+            })
+            .then(res => res.json())
+            .then(res => {
+                isSubmitting = false;
+
+                if (res.error) {
+                    alert(res.error);
+                    submitBtn.innerText = 'Jawab Soal';
+                    submitBtn.removeAttribute('disabled');
+                    return;
+                }
+
+                // Update local question data
+                currentQ.is_answered = true;
+                currentQ.selected_option = selectedOptionId;
+                currentQ.is_correct = res.is_correct;
+                currentQ.correct_key = res.correct_key;
+                currentQ.explanation = res.explanation;
+
+                // Update hero collected points
+                if (res.points_earned !== undefined) {
+                    const heroPts = document.getElementById('hero-current-points');
+                    if (heroPts) heroPts.innerText = res.points_earned;
+                }
+
+                // Apply visual feedback to options & panel
+                renderQuestionState(currentQ);
+
+                // Update navigator unlocked states if provided
+                if (res.unlocked_questions && Array.isArray(res.unlocked_questions)) {
+                    questionsData.forEach(qItem => {
+                        const isUnlockedNow = res.unlocked_questions.includes(qItem.number);
+                        qItem.is_locked = !isUnlockedNow;
+
+                        const navBtn = document.getElementById(`nav-q-btn-${qItem.number}`);
+                        if (navBtn) {
+                            if (!isUnlockedNow) {
+                                navBtn.disabled = true;
+                                navBtn.setAttribute('data-locked', 'true');
+                                navBtn.title = 'Tingkat ini masih terkunci! Selesaikan semua soal tingkat sebelumnya terlebih dahulu.';
+                                navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center gap-0.5 transition-all bg-slate-100/70 text-slate-400 border border-slate-200/80 cursor-not-allowed opacity-60';
+                                navBtn.innerHTML = `<span>${qItem.number}</span><span class="text-[9px]">🔒</span>`;
+                                navBtn.onclick = null;
+                            } else {
+                                navBtn.disabled = false;
+                                navBtn.setAttribute('data-locked', 'false');
+                                navBtn.removeAttribute('title');
+                                navBtn.onclick = () => loadQuestion(qItem.number);
+                                navBtn.innerHTML = `<span>${qItem.number}</span>`;
+
+                                if (qItem.number === currentQuestionNumber) {
+                                    navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-amber-500 text-white font-black ring-2 ring-amber-300 border-amber-600';
+                                } else if (qItem.is_answered && qItem.is_correct) {
+                                    navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-emerald-500 text-white font-bold border-emerald-600';
+                                } else if (qItem.is_answered && !qItem.is_correct) {
+                                    navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-rose-500 text-white font-bold border-rose-600';
+                                } else {
+                                    navBtn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-slate-100 text-slate-500 hover:bg-slate-200 border border-slate-200';
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Update roadmap level cards & summary counters
+                if (res.roadmap) {
+                    updateRoadmapUI(res.roadmap);
+                }
+
+                // Update overall progress bar
+                updateOverallProgress();
+
+                // Check if quiz finished
+                if (res.is_completed) {
+                    const nextBtn = document.getElementById('btn-next-question');
+                    const nextLabel = document.getElementById('btn-next-label');
+                    if (nextLabel) nextLabel.innerText = 'Lihat Hasil Quiz';
+                    if (nextBtn) {
+                        nextBtn.onclick = function() {
+                            window.location.href = res.redirect || `/quiz/hasil/${attemptId}`;
+                        };
+                    }
+                }
+            })
+            .catch(err => {
+                isSubmitting = false;
+                alert('Gagal mengirim jawaban. Silakan coba kembali.');
+                submitBtn.innerText = 'Jawab Soal';
+                submitBtn.removeAttribute('disabled');
+            });
+        }
+
+        // --- Render UI State for Active Question ---
+        function renderQuestionState(q) {
+            // Update question meta
+            document.getElementById('label-current-question-num').innerText = q.number;
+            document.getElementById('q-number-padded').innerText = String(q.number).padStart(2, '0');
+            document.getElementById('label-current-question-level').innerText = q.level;
+            document.getElementById('q-text').innerText = q.question_text;
+
+            // Symbol box
+            const symbolBox = document.getElementById('q-symbol-container');
+            const symbolSlot = document.getElementById('q-symbol-slot');
+            if (q.symbol_type) {
+                symbolBox.classList.remove('hidden');
+                symbolBox.classList.add('block');
+                symbolSlot.innerHTML = getSymbolSvgHtml(q.symbol_type);
+            } else {
+                symbolBox.classList.add('hidden');
+                symbolBox.classList.remove('block');
+                symbolSlot.innerHTML = '';
+            }
+
+            // Tip update
+            const tipEl = document.getElementById('tip-text');
+            if (tipEl) tipEl.innerText = levelTips[q.level] || levelTips['Mudah'];
+
+            // Options rendering with strictly sequential visual letters (A, B, C, D in rows 0, 1, 2, 3)
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            selectedOptionId = q.selected_option || null;
+
+            let correctText = '';
+
+            q.options.forEach((opt, idx) => {
+                const optId = opt.id;
+                const displayLetter = opt.display_label || sequentialLetters[idx] || 'A';
+                const isSelected = (selectedOptionId === optId);
+                const isRight = (q.is_answered && optId === q.correct_key);
+                const isWrong = (q.is_answered && isSelected && !isRight);
+
+                if (optId === q.correct_key) {
+                    correctText = opt.text;
+                }
+
+                let cardClass = 'bg-white border-slate-200 hover:border-amber-300 hover:bg-amber-50/30 text-slate-800';
+                let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+                let statusHtml = '<span class="w-4 h-4 rounded-full border-2 border-slate-300"></span>';
+
+                if (isSelected && !q.is_answered) {
+                    cardClass = 'bg-amber-50/80 border-amber-500 ring-2 ring-amber-400/40 text-slate-900 shadow-sm';
+                    badgeClass = 'bg-amber-500 text-white border-amber-600';
+                    statusHtml = '<span class="w-4 h-4 rounded-full bg-amber-500 ring-2 ring-amber-300"></span>';
+                } else if (isRight) {
+                    cardClass = 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/30 text-emerald-950 font-bold';
+                    badgeClass = 'bg-emerald-500 text-white border-emerald-600';
+                    statusHtml = '<span class="inline-flex items-center gap-1 bg-emerald-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">✓ Kunci Benar</span>';
+                } else if (isWrong) {
+                    cardClass = 'bg-rose-50 border-rose-400 ring-2 ring-rose-400/30 text-rose-950';
+                    badgeClass = 'bg-rose-500 text-white border-rose-600';
+                    statusHtml = '<span class="inline-flex items-center gap-1 bg-rose-500 text-white font-black text-[11px] px-2.5 py-1 rounded-full shadow-2xs">✕ Jawaban Kamu</span>';
+                }
+
+                const cardEl = document.createElement('div');
+                cardEl.id = `opt-card-${optId}`;
+                cardEl.role = 'radio';
+                cardEl.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                cardEl.tabIndex = 0;
+                cardEl.className = `p-4 sm:p-4.5 rounded-2xl border-2 ${cardClass} transition-all duration-150 flex items-center justify-between gap-3.5 ${q.is_answered ? 'cursor-default' : 'cursor-pointer'} select-none`;
+                cardEl.onclick = () => selectOption(optId);
+                cardEl.onkeydown = (e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        selectOption(optId);
+                        e.preventDefault();
+                    }
+                };
+
+                // The badge always displays displayLetter ('A', 'B', 'C', 'D' in order!)
+                cardEl.innerHTML = `
+                    <div class="flex items-center gap-3.5 flex-1">
+                        <div id="opt-badge-${optId}" class="w-9 h-9 rounded-xl border ${badgeClass} flex items-center justify-center font-black text-sm shrink-0 shadow-2xs">
+                            ${displayLetter}
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold leading-snug">
+                            ${opt.text}
+                        </div>
+                    </div>
+                    <div id="opt-status-${optId}" class="shrink-0 flex items-center">
+                        ${statusHtml}
+                    </div>
+                `;
+
+                container.appendChild(cardEl);
+            });
+
+            // Action Buttons & Feedback Panel
+            const submitBtn = document.getElementById('btn-submit-answer');
+            const nextBtn = document.getElementById('btn-next-question');
+            const feedbackPanel = document.getElementById('feedback-panel');
+
+            if (q.is_answered) {
+                submitBtn.classList.add('hidden');
+                submitBtn.classList.remove('inline-flex');
+
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('inline-flex');
+                
+                const nextLabel = document.getElementById('btn-next-label');
+                const isAllAnswered = questionsData.every(item => item.is_answered);
+                if (nextLabel) {
+                    nextLabel.innerText = (q.number >= 20 || isAllAnswered) ? 'Lihat Hasil Quiz' : 'Lanjut ke Soal Berikutnya';
+                }
+
+                // Render Feedback Panel
+                feedbackPanel.classList.remove('hidden');
+                feedbackPanel.classList.add('block');
+
+                const fbIconBox = document.getElementById('feedback-icon-box');
+                const fbIcon = document.getElementById('feedback-icon');
+                const fbTitle = document.getElementById('feedback-title');
+                const fbDesc = document.getElementById('feedback-explanation');
+
+                if (q.is_correct) {
+                    feedbackPanel.className = 'rounded-2xl p-4 sm:p-5 border bg-emerald-50 border-emerald-300 text-emerald-950 transition-all';
+                    fbIconBox.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 shadow-2xs';
+                    fbIcon.innerText = '✓';
+                    fbTitle.innerText = 'Jawaban Kamu Benar!';
+                    fbDesc.innerText = q.explanation || 'Pemahaman notasi flowchart Anda sangat tepat.';
+                } else {
+                    feedbackPanel.className = 'rounded-2xl p-4 sm:p-5 border bg-rose-50 border-rose-300 text-rose-950 transition-all';
+                    fbIconBox.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 shadow-2xs';
+                    fbIcon.innerText = '✕';
+                    fbTitle.innerText = `Jawaban Kurang Tepat`;
+                    fbDesc.innerHTML = `<span class="font-bold text-rose-900 block mb-0.5">Kunci Jawaban Seharusnya: ${correctText || q.correct_key}</span><span>Pembahasan: ${q.explanation}</span>`;
+                }
+
+            } else {
+                feedbackPanel.classList.add('hidden');
+                feedbackPanel.classList.remove('block');
+
+                submitBtn.classList.remove('hidden');
+                submitBtn.classList.add('inline-flex');
+                submitBtn.innerText = 'Jawab Soal';
+                if (!selectedOptionId) {
+                    submitBtn.setAttribute('disabled', 'true');
+                } else {
+                    submitBtn.removeAttribute('disabled');
+                }
+
+                nextBtn.classList.add('hidden');
+                nextBtn.classList.remove('inline-flex');
+            }
+        }
+
+        // --- Load Specific Question by Number ---
+        function loadQuestion(num) {
+            const target = questionsData.find(q => q.number === num);
+            if (!target) return;
+
+            // Block click if locked!
+            if (target.is_locked) {
+                alert('Tingkat ini masih terkunci! Selesaikan semua soal pada tingkat sebelumnya terlebih dahulu.');
+                return;
+            }
+
+            // Highlight active in navigator
+            questionsData.forEach(qItem => {
+                const btn = document.getElementById(`nav-q-btn-${qItem.number}`);
+                if (!btn) return;
+
+                if (qItem.is_locked) {
+                    btn.disabled = true;
+                    btn.className = 'h-8 rounded-xl text-xs flex items-center justify-center gap-0.5 transition-all bg-slate-100/70 text-slate-400 border border-slate-200/80 cursor-not-allowed opacity-60';
+                } else if (qItem.number === num) {
+                    btn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-amber-500 text-white font-black ring-2 ring-amber-300 border-amber-600';
+                } else if (qItem.is_answered && qItem.is_correct) {
+                    btn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-emerald-500 text-white font-bold border-emerald-600';
+                } else if (qItem.is_answered && !qItem.is_correct) {
+                    btn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-rose-500 text-white font-bold border-rose-600';
+                } else {
+                    btn.className = 'h-8 rounded-xl text-xs flex items-center justify-center transition-all cursor-pointer bg-slate-100 text-slate-500 hover:bg-slate-200 border border-slate-200';
+                }
+            });
+
+            currentQuestionNumber = num;
+            renderQuestionState(target);
+
+            // Update Header progress indicator
+            const progText = document.getElementById('header-progress-text');
+            if (progText) progText.innerText = `Soal ${target.number} dari ${totalQuestions}`;
+            const lvlBadge = document.getElementById('header-level-badge');
+            if (lvlBadge) {
+                lvlBadge.innerText = target.level;
+                lvlBadge.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded-full ' + 
+                    (target.level === 'Mudah' ? 'bg-emerald-100 text-emerald-800' : (target.level === 'Sedang' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'));
+            }
+        }
+
+        // --- Next Question Navigation ---
+        function goToNextQuestion() {
+            const isAllAnswered = questionsData.every(item => item.is_answered);
+            if (isAllAnswered || currentQuestionNumber >= totalQuestions) {
+                window.location.href = `/quiz/hasil/${attemptId}`;
+                return;
+            }
+
+            // Find next unlocked question
+            let nextQ = questionsData.find(q => q.number > currentQuestionNumber && !q.is_locked && !q.is_answered);
+            if (!nextQ) {
+                // Look for any unanswered unlocked question
+                nextQ = questionsData.find(q => !q.is_locked && !q.is_answered);
+            }
+            if (!nextQ) {
+                // If all unlocked are answered, check if next question is unlocked now
+                nextQ = questionsData.find(q => q.number === currentQuestionNumber + 1 && !q.is_locked);
+            }
+
+            if (nextQ) {
+                loadQuestion(nextQ.number);
+            } else {
+                window.location.href = `/quiz/hasil/${attemptId}`;
+            }
+        }
+
+        // --- Update Progress Bar & Percentage ---
+        function updateOverallProgress() {
+            const answeredTotal = questionsData.filter(q => q.is_answered).length;
+            const pct = Math.round((answeredTotal / totalQuestions) * 100);
+
+            const bar = document.getElementById('quiz-progress-bar');
+            const txt = document.getElementById('quiz-progress-percent');
+            if (bar) bar.style.width = `${pct}%`;
+            if (txt) txt.innerText = `${pct}% Selesai`;
+        }
+
+        // --- Update Roadmap Level Cards & Summary ---
+        function updateRoadmapUI(roadmap) {
+            if (!roadmap || !roadmap.levels) return;
+
+            roadmap.levels.forEach((lvl, idx) => {
+                const card = document.getElementById(`level-card-${idx + 1}`);
+                const iconBox = document.getElementById(`level-icon-box-${idx + 1}`);
+                const badgeLabel = document.getElementById(`level-badge-label-${idx + 1}`);
+                const countLabel = document.getElementById(`level-answered-count-${idx + 1}`);
+
+                if (!card) return;
+
+                if (lvl.status === 'completed') {
+                    card.className = 'p-3.5 rounded-2xl border-2 bg-emerald-50/80 border-emerald-400 text-emerald-950 shadow-2xs transition-all';
+                    iconBox.className = 'w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0';
+                    iconBox.innerText = '✓';
+                    badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-200 text-emerald-900';
+                    badgeLabel.innerText = 'Tuntas';
+                } else if (lvl.status === 'active') {
+                    card.className = 'p-3.5 rounded-2xl border-2 bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-300/60 shadow-sm transition-all';
+                    iconBox.className = 'w-7 h-7 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xs font-black shrink-0';
+                    iconBox.innerText = '▶';
+                    badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-900';
+                    badgeLabel.innerText = 'AKTIF';
+                } else {
+                    card.className = 'p-3.5 rounded-2xl border-2 bg-slate-50 border-slate-200 text-slate-400 transition-all';
+                    iconBox.className = 'w-7 h-7 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-black shrink-0';
+                    iconBox.innerText = '🔒';
+                    badgeLabel.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-600';
+                    badgeLabel.innerText = 'Terkunci';
+                }
+
+                if (countLabel) {
+                    countLabel.innerText = `${lvl.answered_count}/${lvl.total_count} Soal`;
+                }
+            });
+
+            if (roadmap.summary) {
+                const tuntas = document.getElementById('summary-tuntas-val');
+                const aktif = document.getElementById('summary-aktif-val');
+                const terkunci = document.getElementById('summary-terkunci-val');
+
+                if (tuntas) tuntas.innerText = roadmap.summary.tuntas;
+                if (aktif) aktif.innerText = roadmap.summary.aktif;
+                if (terkunci) terkunci.innerText = roadmap.summary.terkunci;
+            }
+        }
+
+        // --- Helper: SVG Symbols ---
+        function getSymbolSvgHtml(type) {
+            if (type === 'terminator') {
+                return `
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <svg class="w-full h-10" viewBox="0 0 100 48" fill="none">
+                            <rect x="3" y="6" width="94" height="36" rx="18" class="fill-amber-50 stroke-amber-500" stroke-width="2.5" />
+                            <text x="50" y="27" text-anchor="middle" class="fill-amber-900 text-[10px] font-black uppercase">START / END</text>
+                        </svg>
+                        <span class="mt-1 text-[9px] font-black tracking-widest text-slate-400 uppercase">ISO 5807</span>
+                    </div>
+                `;
+            }
+            if (type === 'input_output') {
+                return `
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <svg class="w-full h-10" viewBox="0 0 100 48" fill="none">
+                            <polygon points="18,6 96,6 82,42 4,42" class="fill-sky-50 stroke-sky-500" stroke-width="2.5" stroke-linejoin="round" />
+                            <text x="50" y="27" text-anchor="middle" class="fill-sky-900 text-[10px] font-black uppercase">INPUT / DATA</text>
+                        </svg>
+                        <span class="mt-1 text-[9px] font-black tracking-widest text-slate-400 uppercase">ISO 5807</span>
+                    </div>
+                `;
+            }
+            if (type === 'decision') {
+                return `
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <svg class="w-full h-10" viewBox="0 0 100 56" fill="none">
+                            <polygon points="50,4 96,28 50,52 4,28" class="fill-amber-50 stroke-amber-500" stroke-width="2.5" stroke-linejoin="round" />
+                            <text x="50" y="32" text-anchor="middle" class="fill-amber-950 text-[10px] font-black uppercase">IF / THEN</text>
+                        </svg>
+                        <span class="mt-1 text-[9px] font-black tracking-widest text-slate-400 uppercase">ISO 5807</span>
+                    </div>
+                `;
+            }
+            if (type === 'process') {
+                return `
+                    <div class="flex flex-col items-center justify-center text-center">
+                        <svg class="w-full h-10" viewBox="0 0 100 48" fill="none">
+                            <rect x="4" y="6" width="92" height="36" rx="4" class="fill-emerald-50 stroke-emerald-500" stroke-width="2.5" stroke-linejoin="round" />
+                            <text x="50" y="27" text-anchor="middle" class="fill-emerald-900 text-[10px] font-black uppercase">PROSES / HITUNG</text>
+                        </svg>
+                        <span class="mt-1 text-[9px] font-black tracking-widest text-slate-400 uppercase">ISO 5807</span>
+                    </div>
+                `;
+            }
+            return '';
+        }
+
+        // --- Review Modal ---
+        function openReviewModal() {
+            const listEl = document.getElementById('review-list-container');
+            listEl.innerHTML = '';
+
+            questionsData.forEach(q => {
+                if (q.is_locked) {
+                    return; // Don't show locked questions in review
+                }
+
+                const item = document.createElement('div');
+                item.className = 'p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ' +
+                    (q.is_answered 
+                        ? (q.is_correct ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300') 
+                        : 'bg-slate-50 border-slate-200');
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
+                        <div class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${q.is_answered ? (q.is_correct ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white') : 'bg-slate-200 text-slate-600'}">
+                            ${q.number}
+                        </div>
+                        <div class="truncate text-xs font-bold text-slate-800">
+                            ${q.question_text}
+                        </div>
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2">
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${q.is_answered ? (q.is_correct ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900') : 'bg-slate-200 text-slate-600'}">
+                            ${q.is_answered ? (q.is_correct ? '✓ Tepat' : '✕ Koreksi') : 'Belum Dijawab'}
+                        </span>
+                        <button type="button" onclick="loadQuestion(${q.number}); closeModal('modal-review');" class="text-xs font-bold text-amber-700 hover:text-amber-900 px-2.5 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">
+                            Buka →
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+
+            document.getElementById('modal-review').classList.remove('hidden');
+            document.getElementById('modal-review').classList.add('flex');
+        }
+
+        function openExitModal() {
+            const modal = document.getElementById('exitModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeExitModal() {
+            const modal = document.getElementById('exitModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // --- Navbar Functions ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function toggleQuizDropdown(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('quiz-dropdown-menu');
+            const arrow = document.getElementById('quiz-dropdown-arrow');
+            if (menu) {
+                menu.classList.toggle('hidden');
+                if (arrow) arrow.classList.toggle('rotate-180');
+            }
+        }
+
+        function closeQuizDropdown() {
+            const menu = document.getElementById('quiz-dropdown-menu');
+            const arrow = document.getElementById('quiz-dropdown-arrow');
+            if (menu) menu.classList.add('hidden');
+            if (arrow) arrow.classList.remove('rotate-180');
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('quiz-dropdown-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeQuizDropdown();
+            }
+        });
+    </script>
+</body>
+</html>

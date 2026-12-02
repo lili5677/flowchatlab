@@ -1,0 +1,617 @@
+[
+  {
+    "question_number": 1,
+    "level": "Mudah",
+    "question_text": "Dalam notasi diagram alir, simbol berbentuk kapsul atau oval yang berfungsi menandai titik awal masuk dan titik akhir penghentian suatu alur algoritma disebut…",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Terminator" },
+      { "id": "B", "text": "Konektor (Connector)" },
+      { "id": "C", "text": "Proses (Process)" },
+      { "id": "D", "text": "Input/Output (Data)" }
+    ],
+    "correct_key": "A",
+    "explanation": "Simbol Terminator berbentuk kapsul atau oval dan menurut standar ANSI/ISO 5807 berfungsi khusus menandai batas eksekusi program, yaitu titik awal (Mulai/Start) dan titik akhir (Selesai/End). Konektor (lingkaran kecil) dipakai menyambung alur di halaman yang sama, Proses (persegi panjang) untuk pengolahan data atau perhitungan, sedangkan Input/Output (jajar genjang) untuk menerima masukan atau menampilkan hasil.",
+    "points": 5
+  },
+  {
+    "question_number": 2,
+    "level": "Mudah",
+    "question_text": "Dalam penyusunan diagram alir, aktivitas menerima data masukan dari pengguna maupun menampilkan hasil keluaran ke layar komputer direpresentasikan oleh simbol berbentuk…",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Persegi panjang tegak (Proses)" },
+      { "id": "B", "text": "Belah ketupat (Keputusan)" },
+      { "id": "C", "text": "Jajar genjang (Input/Output)" },
+      { "id": "D", "text": "Lingkaran kecil (Konektor)" }
+    ],
+    "correct_key": "C",
+    "explanation": "Bentuk jajar genjang dalam standar ISO 5807 merepresentasikan operasi Input/Output (Data), yaitu interaksi aliran data antara pengguna/perangkat eksternal dengan sistem—baik saat membaca masukan (seperti 'Input nilai') maupun menampilkan keluaran ('Cetak hasil'). Persegi panjang dipakai untuk proses komputasi internal, belah ketupat untuk percabangan logika, dan lingkaran kecil sebagai penyambung jalur alur.",
+    "points": 5
+  },
+  {
+    "question_number": 3,
+    "level": "Mudah",
+    "question_text": "Simbol diagram alir berbentuk belah ketupat (diamond) digunakan untuk menyatakan operasi apa?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Menandai dimulainya eksekusi algoritma utama" },
+      { "id": "B", "text": "Menampilkan pesan keluaran hasil ke pengguna" },
+      { "id": "C", "text": "Menjalankan operasi aritmatika dan penugasan nilai variabel" },
+      { "id": "D", "text": "Menguji kondisi logika yang menentukan percabangan jalur Ya atau Tidak" }
+    ],
+    "correct_key": "D",
+    "explanation": "Simbol belah ketupat disebut Keputusan (Decision). Di dalamnya dituliskan ekspresi syarat atau kondisi logika yang hanya bernilai benar (Ya/True) atau salah (Tidak/False), sehingga alur program dapat bercabang memilih langkah berikutnya. Operasi penugasan aritmatika memakai persegi panjang, output memakai jajar genjang, dan awal algoritma memakai kapsul/oval.",
+    "points": 5
+  },
+  {
+    "question_number": 4,
+    "level": "Mudah",
+    "question_text": "Manakah definisi yang paling tepat untuk menjelaskan pengertian diagram alir (flowchart) dalam pengembangan perangkat lunak?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Bahasa pemrograman tingkat tinggi yang langsung dijalankan oleh prosesor tanpa kompilasi" },
+      { "id": "B", "text": "Diagram visual bersimbol baku yang menggambarkan urutan langkah logis penyelesaian suatu masalah" },
+      { "id": "C", "text": "Aplikasi basis data untuk menyimpan seluruh riwayat nilai pengguna" },
+      { "id": "D", "text": "Perangkat keras komputer yang bertugas menghitung operasi aritmatika biner" }
+    ],
+    "correct_key": "B",
+    "explanation": "Flowchart (diagram alir) adalah representasi grafis menggunakan simbol-simbol standar (seperti ISO 5807) dan garis berpanah untuk memvisualisasikan alur logika serta urutan langkah penyelesaian masalah dari awal hingga akhir. Flowchart bersifat independen terhadap bahasa pemrograman tertentu, bukan bahasa pemrograman langsung, basis data, maupun perangkat keras.",
+    "points": 5
+  },
+  {
+    "question_number": 5,
+    "level": "Mudah",
+    "question_text": "Perhatikan simbol Terminator di samping. Berdasarkan kaidah penulisan diagram alir yang baku, manakah teks instruksi yang tepat diisikan ke dalam simbol tersebut?",
+    "symbol_type": "terminator",
+    "options": [
+      { "id": "A", "text": "Mulai atau Selesai" },
+      { "id": "B", "text": "Hitung Luas = panjang * lebar" },
+      { "id": "C", "text": "Apakah nilai >= 75 ?" },
+      { "id": "D", "text": "Masukkan nama lengkap siswa" }
+    ],
+    "correct_key": "A",
+    "explanation": "Simbol Terminator khusus digunakan sebagai penanda awal dan akhir suatu algoritma sehingga di dalamnya diisi kata penanda batas eksekusi seperti 'Mulai', 'Selesai', 'Start', atau 'End'. Instruksi 'Hitung Luas' seharusnya memakai simbol Proses, 'Apakah nilai >= 75 ?' memakai Keputusan, dan 'Masukkan nama lengkap siswa' memakai Input/Output.",
+    "points": 5
+  },
+  {
+    "question_number": 6,
+    "level": "Mudah",
+    "question_text": "Simbol Keputusan (Decision) seperti pada gambar di samping berfungsi menguji kondisi boolean. Berapa jumlah jalur keluar standar yang harus dimiliki simbol ini?",
+    "symbol_type": "decision",
+    "options": [
+      { "id": "A", "text": "Satu jalur keluar tanpa label kondisi" },
+      { "id": "B", "text": "Dua jalur keluar yang masing-masing berlabel Ya (True) dan Tidak (False)" },
+      { "id": "C", "text": "Empat jalur keluar untuk setiap pilihan menu" },
+      { "id": "D", "text": "Tidak memiliki jalur keluar karena langsung mengakhiri program" }
+    ],
+    "correct_key": "B",
+    "explanation": "Setiap pengujian kondisi di dalam simbol Keputusan (Decision) menghasilkan nilai logika biner: terpenuhi (Ya/True) atau tidak terpenuhi (Tidak/False). Oleh karena itu, simbol Decision memiliki satu jalur masuk dan minimal dua jalur keluar yang wajib diberi label 'Ya' dan 'Tidak' agar arah eksekusi pada setiap kondisi selalu jelas dan tidak ambigu.",
+    "points": 5
+  },
+  {
+    "question_number": 7,
+    "level": "Mudah",
+    "question_text": "Mengacu pada konvensi baku penulisan flowchart, bagaimana arah aliran utama pembacaan instruksi yang dihubungkan dengan garis berpanah (flowline)?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Selalu mengalir dari bawah ke atas secara vertikal" },
+      { "id": "B", "text": "Mengalir secara acak menyesuaikan ukuran kertas" },
+      { "id": "C", "text": "Mengalir dari kanan ke kiri menuju titik tengah halaman" },
+      { "id": "D", "text": "Mengalir dari atas ke bawah atau dari kiri ke kanan mengikuti arah panah" }
+    ],
+    "correct_key": "D",
+    "explanation": "Konvensi baku penyusunan flowchart menetapkan bahwa alur utama dibaca dari atas ke bawah (top-to-bottom) dan dari kiri ke kanan (left-to-right), dimulai dari Terminator 'Mulai' hingga 'Selesai'. Garis berpanah (flowline) membantu pembaca menelusuri perpindahan kendali antarblok secara konsisten, kecuali pada jalur kembali (looping) yang memang mengarah ke atas.",
+    "points": 5
+  },
+  {
+    "question_number": 8,
+    "level": "Mudah",
+    "question_text": "Mengapa seorang programmer dianjurkan merancang flowchart terlebih dahulu sebelum langsung menulis baris kode program?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Supaya jumlah baris kode yang ditulis menjadi jauh lebih panjang" },
+      { "id": "B", "text": "Karena komputer tidak dapat menjalankan program jika tidak ada file flowchart" },
+      { "id": "C", "text": "Untuk memetakan alur logika dan mendeteksi potensi kesalahan alur lebih awal sebelum implementasi" },
+      { "id": "D", "text": "Agar kapasitas RAM yang dipakai aplikasi otomatis berkurang setengahnya" }
+    ],
+    "correct_key": "C",
+    "explanation": "Flowchart berperan sebagai cetak biru (blueprint) visual dari logika program. Dengan merancangnya terlebih dahulu, pengembang dapat memeriksa kelengkapan input, ketepatan proses, serta percabangan kondisi secara terstruktur sehingga kesalahan logika (logic error) dapat ditemukan dan diperbaiki lebih cepat sebelum diterjemahkan ke sintaks kode pemrograman.",
+    "points": 5
+  },
+  {
+    "question_number": 9,
+    "level": "Sedang",
+    "question_text": "Pada perancangan sistem kasir, terdapat instruksi pengolahan data 'total = harga_satuan * jumlah_beli'. Simbol mana yang tepat diterapkan untuk langkah tersebut?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Terminator, karena menandai selesainya perhitungan transaksi" },
+      { "id": "B", "text": "Proses (Persegi Panjang), karena melakukan kalkulasi aritmatika dan penyimpanan nilai ke variabel" },
+      { "id": "C", "text": "Input/Output (Jajar Genjang), karena melibatkan data harga dan jumlah" },
+      { "id": "D", "text": "Keputusan (Belah Ketupat), karena menghasilkan angka total yang berbeda-beda" }
+    ],
+    "correct_key": "B",
+    "explanation": "Instruksi 'total = harga_satuan * jumlah_beli' adalah operasi komputasi internal (perkalian dua variabel dan penugasan hasilnya ke variabel 'total') tanpa interaksi langsung dengan pengguna maupun percabangan ya/tidak. Sesuai standar ISO 5807, segala bentuk pengolahan data, rumus matematika, atau pembaruan nilai variabel wajib menggunakan simbol Proses (persegi panjang).",
+    "points": 5
+  },
+  {
+    "question_number": 10,
+    "level": "Sedang",
+    "question_text": "Sebuah sistem evaluasi akademik perlu memeriksa kondisi ketuntasan belajar siswa dengan syarat 'nilai >= 75 ?'. Simbol apa yang harus digunakan untuk merepresentasikan langkah ini?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Proses, karena melibatkan angka nilai 75" },
+      { "id": "B", "text": "Terminator, karena menentukan apakah siswa selesai belajar atau tidak" },
+      { "id": "C", "text": "Keputusan (Decision), karena menguji kondisi perbandingan bernilai benar atau salah" },
+      { "id": "D", "text": "Input/Output, karena membaca data nilai ujian siswa" }
+    ],
+    "correct_key": "C",
+    "explanation": "Ekspresi 'nilai >= 75 ?' merupakan kondisi perbandingan relasional yang mengevaluasi apakah nilai siswa memenuhi batas minimum KKM atau tidak. Karena hasilnya menghasilkan dua kemungkinan jalur (Ya jika terpenuhi, Tidak jika gagal), langkah ini wajib ditempatkan pada simbol Keputusan (belah ketupat), bukan simbol Proses maupun Input/Output.",
+    "points": 5
+  },
+  {
+    "question_number": 11,
+    "level": "Sedang",
+    "question_text": "Terapkan pola alur sekuensial (Input–Proses–Output) untuk memilih urutan langkah yang benar dalam menghitung luas persegi panjang!",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Mulai → Cetak luas → Hitung luas = p × l → Input p dan l → Selesai" },
+      { "id": "B", "text": "Mulai → Hitung luas = p × l → Input p dan l → Cetak luas → Selesai" },
+      { "id": "C", "text": "Input p dan l → Mulai → Hitung luas = p × l → Cetak luas → Selesai" },
+      { "id": "D", "text": "Mulai → Input p dan l → Hitung luas = p × l → Cetak luas → Selesai" }
+    ],
+    "correct_key": "D",
+    "explanation": "Alur sekuensial harus mengikuti ketergantungan data: (1) Mulai menggunakan Terminator, (2) Input nilai panjang `p` dan lebar `l` terlebih dahulu agar variabel memiliki nilai, (3) Proses perhitungan `luas = p × l`, (4) Output hasil luas ke layar, dan (5) Selesai. Menghitung atau mencetak sebelum input dilakukan akan menyebabkan kesalahan karena variabel `p` dan `l` belum terisi data.",
+    "points": 5
+  },
+  {
+    "question_number": 12,
+    "level": "Sedang",
+    "question_text": "Kamu diminta menuliskan rumus penghitungan rata-rata dua nilai `a` dan `b` ke dalam blok Proses diagram alir. Penulisan rumus manakah yang paling tepat secara matematis?",
+    "symbol_type": "process",
+    "options": [
+      { "id": "A", "text": "rata = (a + b) * 2" },
+      { "id": "B", "text": "rata = a + b" },
+      { "id": "C", "text": "rata = a + b / 2" },
+      { "id": "D", "text": "rata = (a + b) / 2" }
+    ],
+    "correct_key": "D",
+    "explanation": "Dalam aturan prioritas operator matematika dan pemrograman (PEMDAS/BODMAS), pembagian memiliki prioritas lebih tinggi daripada penjumlahan. Jika ditulis 'a + b / 2' tanpa tanda kurung, sistem akan membagi 'b' dengan 2 terlebih dahulu lalu menjumlahkannya dengan 'a', sehingga hasilnya keliru. Tanda kurung pada '(a + b) / 2' memastikan kedua nilai dijumlahkan dulu sebelum dibagi 2.",
+    "points": 5
+  },
+  {
+    "question_number": 13,
+    "level": "Sedang",
+    "question_text": "Diketahui suatu blok Keputusan berisi syarat 'Apakah usia >= 17 ?' untuk verifikasi pembuatan KTP. Jika pengguna memasukkan nilai usia = 16, jalur manakah yang ditempuh program?",
+    "symbol_type": "decision",
+    "options": [
+      { "id": "A", "text": "Jalur Ya (True), karena 16 mendekati angka batas 17" },
+      { "id": "B", "text": "Jalur Tidak (False), karena pernyataan 16 >= 17 bernilai salah" },
+      { "id": "C", "text": "Kedua jalur Ya dan Tidak dijalankan secara bersamaan" },
+      { "id": "D", "text": "Alur berhenti di blok Keputusan tanpa menempuh jalur mana pun" }
+    ],
+    "correct_key": "B",
+    "explanation": "Operator '>=' berarti 'lebih besar dari atau sama dengan'. Ketika input usia = 16 dimasukkan, ekspresi perbandingan '16 >= 17' dievaluasi bernilai Salah (False). Dalam logika percabangan flowchart, nilai kondisi Salah wajib mengarahkan aliran kendali ke cabang berlabel 'Tidak' (False), sedangkan cabang 'Ya' hanya ditempuh untuk usia 17 ke atas.",
+    "points": 5
+  },
+  {
+    "question_number": 14,
+    "level": "Sedang",
+    "question_text": "Untuk merancang diagram alir yang mengklasifikasikan apakah sebuah bilangan bulat merupakan bilangan 'Genap' atau 'Ganjil' menggunakan sisa bagi (`bil mod 2 == 0`), berapa simbol Keputusan minimal yang dibutuhkan?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Nol, karena cukup menggunakan blok Proses secara berurutan" },
+      { "id": "B", "text": "Satu simbol Keputusan saja" },
+      { "id": "C", "text": "Dua simbol Keputusan (masing-masing untuk Genap dan Ganjil)" },
+      { "id": "D", "text": "Tiga simbol Keputusan agar mencakup nol, genap, dan ganjil" }
+    ],
+    "correct_key": "B",
+    "explanation": "Masalah penentuan Genap atau Ganjil bersifat biner (hanya dua kemungkinan yang saling meniadakan). Cukup satu simbol Keputusan dengan syarat 'Apakah bil mod 2 == 0 ?'. Jika bernilai Ya (sisa bagi 0), bilangan tersebut pasti Genap; jika Tidak (sisa bagi bukan 0), bilangan tersebut otomatis Ganjil tanpa perlu pengujian syarat kedua.",
+    "points": 5
+  },
+  {
+    "question_number": 15,
+    "level": "Sedang",
+    "question_text": "Diketahui alur dasar: Mulai → Input p, l → Proses 'hasil = p + l' → Cetak hasil → Selesai. Jika spesifikasi diubah agar alur menghitung keliling persegi panjang (K = 2 × (p + l)), bagian manakah yang perlu dimodifikasi?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Mengganti Terminator 'Mulai' dengan simbol Persiapan" },
+      { "id": "B", "text": "Mengubah ekspresi rumus di dalam simbol Proses menjadi 'hasil = 2 * (p + l)'" },
+      { "id": "C", "text": "Menambah satu lagi simbol Input setelah blok Proses" },
+      { "id": "D", "text": "Membalik arah panah dari blok Cetak hasil menuju blok Input" }
+    ],
+    "correct_key": "B",
+    "explanation": "Data masukan (panjang `p` dan lebar `l`) serta kebutuhan output ('Cetak hasil') tetap sama dengan alur sebelumnya. Satu-satunya perubahan spesifikasi ada pada cara mengolah `p` dan `l` menjadi keliling, sehingga modifikasi cukup dilakukan pada formula di dalam simbol Proses dari `hasil = p + l` menjadi `hasil = 2 * (p + l)`.",
+    "points": 5
+  },
+  {
+    "question_number": 16,
+    "level": "Sulit",
+    "question_text": "Evaluasilah rancangan potongan diagram alir berikut: `Mulai → Input nilai → Cetak \"Lulus\" → Apakah nilai >= 75 ? → Selesai`. Mengapa alur tersebut dinyatakan cacat secara logika?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Karena simbol Input ditempatkan setelah simbol Mulai" },
+      { "id": "B", "text": "Karena hasil \"Lulus\" sudah dicetak terlebih dahulu sebelum syarat `nilai >= 75` diperiksa oleh Decision" },
+      { "id": "C", "text": "Karena tidak menggunakan simbol Konektor sebelum Terminator Selesai" },
+      { "id": "D", "text": "Karena di dalam algoritma kelulusan wajib ada minimal dua simbol Proses aritmatika" }
+    ],
+    "correct_key": "B",
+    "explanation": "Dalam evaluasi alur kontrol algoritma, keputusan bersyarat harus selalu dievaluasi sebelum aksi konsekuensinya dijalankan. Pada potongan di atas, pesan \"Lulus\" langsung dicetak tanpa syarat, sehingga siswa bernilai 40 sekalipun tetap tercetak \"Lulus\" sebelum kondisi diperiksa. Seharusnya blok Keputusan `nilai >= 75 ?` diletakkan tepat setelah Input, baru bercabang ke cetak \"Lulus\" (Ya) atau \"Remedial\" (Tidak).",
+    "points": 5
+  },
+  {
+    "question_number": 17,
+    "level": "Sulit",
+    "question_text": "Sebuah sistem penilaian mengklasifikasikan skor siswa menjadi tepat tiga kategori: A (≥ 85), B (75–84), dan C (< 75). Evaluasilah kebutuhan struktur percabangan paling efisien: berapa jumlah minimal simbol Keputusan yang diperlukan?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Satu simbol Keputusan saja sudah cukup untuk tiga kategori" },
+      { "id": "B", "text": "Tiga simbol Keputusan, satu untuk masing-masing huruf A, B, dan C" },
+      { "id": "C", "text": "Dua simbol Keputusan bertingkat (cek syarat pertama, lalu syarat kedua di cabang Tidak)" },
+      { "id": "D", "text": "Empat simbol Keputusan agar setiap rentang batas atas dan bawah dicek terpisah" }
+    ],
+    "correct_key": "C",
+    "explanation": "Secara umum, untuk membagi rentang nilai menjadi N kategori terurut (N = 3), hanya dibutuhkan minimal N − 1 = 2 simbol Keputusan bertingkat. Keputusan pertama menguji `nilai >= 85 ?` (Ya → cetak A). Pada cabang Tidak (yang otomatis berarti nilai < 85), Keputusan kedua menguji `nilai >= 75 ?` (Ya → cetak B, Tidak → otomatis cetak C karena pasti < 75).",
+    "points": 5
+  },
+  {
+    "question_number": 18,
+    "level": "Sulit",
+    "question_text": "Analisislah bug desain berikut: Untuk aturan A (≥ 85), B (≥ 75), dan C (< 75), pembuat flowchart menempatkan pengujian `nilai >= 75 ?` (Ya → cetak B) lebih dulu, lalu pada cabang Tidak menguji `nilai >= 85 ?` (Ya → cetak A, Tidak → cetak C). Apa dampaknya bila input `nilai = 92`?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Nilai 92 akan masuk ke kategori C karena tidak lolos syarat kedua" },
+      { "id": "B", "text": "Tidak ada dampak apa pun, nilai 92 tetap tercetak sebagai kategori A" },
+      { "id": "C", "text": "Program mengalami perulangan tak berujung (infinite loop)" },
+      { "id": "D", "text": "Nilai 92 keliru dikategorikan sebagai B dan pengujian kategori A tidak pernah terjangkau" }
+    ],
+    "correct_key": "D",
+    "explanation": "Ketika input 92 masuk ke Keputusan pertama `nilai >= 75 ?`, perbandingan `92 >= 75` langsung bernilai Benar (Ya), sehingga eksekusi masuk ke cabang cetak \"B\" dan selesai. Syarat `nilai >= 85 ?` yang ditaruh pada cabang Tidak menjadi unreachable (tidak pernah dieksekusi untuk nilai ≥ 85). Dalam percabangan bertingkat berurut menurun, kondisi batas paling ketat/tinggi (`>= 85`) harus diuji paling awal.",
+    "points": 5
+  },
+  {
+    "question_number": 19,
+    "level": "Sulit",
+    "question_text": "Saat meninjau diagram alir transaksi, kamu menemukan sebuah simbol Keputusan `Apakah stok >= jumlah_beli ?` yang hanya digambar dengan satu panah keluar berlabel 'Ya', tanpa ada cabang 'Tidak'. Bagaimana hasil evaluasi validitas flowchart tersebut?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Tidak valid, karena setiap Decision wajib menangani kedua kemungkinan hasil (Ya dan Tidak) agar tidak terjadi jalan buntu" },
+      { "id": "B", "text": "Tetap valid, karena komputer secara otomatis menghentikan program jika stok kurang" },
+      { "id": "C", "text": "Valid selama di dalam belah ketupat diganti menjadi simbol Proses" },
+      { "id": "D", "text": "Hanya kurang estetis karena warna garis panah belum dibedakan" }
+    ],
+    "correct_key": "A",
+    "explanation": "Prinsip keutuhan alur kontrol menuntut setiap cabang yang mungkin terjadi dari simbol Keputusan harus memiliki jalur penyelesaian yang terdefinisi. Jika cabang 'Tidak' dihilangkan, maka saat `stok < jumlah_beli` sistem berada dalam keadaan menggantung (undefined flow) tanpa instruksi lanjutan maupun pengakhiran menuju Terminator Selesai.",
+    "points": 5
+  },
+  {
+    "question_number": 20,
+    "level": "Sulit",
+    "question_text": "Telusurilah nilai variabel pada alur berikut: `Input a = 3, b = 9` → Keputusan `Apakah a > b ?` (Cabang Ya: `selisih = a - b`, Cabang Tidak: `selisih = b - a`) → Proses `selisih = selisih * 2` → Cetak `selisih`. Nilai akhir apa yang tercetak?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "-12" },
+      { "id": "B", "text": "6" },
+      { "id": "C", "text": "12" },
+      { "id": "D", "text": "18" }
+    ],
+    "correct_key": "C",
+    "explanation": "Langkah penelusuran (tracing): (1) Nilai awal `a = 3` dan `b = 9`. (2) Pada Decision `a > b ?`, perbandingan `3 > 9` bernilai Salah, sehingga alur menempuh cabang Tidak: `selisih = b - a = 9 - 3 = 6`. (3) Kedua cabang bertemu kembali ke blok Proses berikutnya, yaitu `selisih = selisih * 2 = 6 * 2 = 12`. (4) Nilai akhir yang tercetak di layar adalah 12.",
+    "points": 5
+  },
+  {
+    "question_number": 21,
+    "level": "Mudah",
+    "question_text": "Apa perbedaan peran utama antara simbol Konektor berbentuk lingkaran kecil berlabel huruf/angka dengan garis berpanah (flowline) dalam diagram alir?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Konektor menyambungkan alur yang terpisah jauh pada halaman yang sama agar garis panah tidak saling bertabrakan" },
+      { "id": "B", "text": "Konektor hanya digunakan untuk menghitung operasi perkalian berulang" },
+      { "id": "C", "text": "Flowline digunakan untuk mengakhiri program sedangkan Konektor untuk memulainya" },
+      { "id": "D", "text": "Konektor menggantikan simbol Keputusan saat kondisi bernilai benar" }
+    ],
+    "correct_key": "A",
+    "explanation": "Garis berpanah (flowline) menghubungkan simbol secara langsung dan berdekatan. Namun, ketika diagram alir menjadi panjang atau bercabang banyak pada halaman yang sama, penggunaan garis panjang sering kali saling bersilangan dan membingungkan. Simbol Konektor (lingkaran kecil berlabel pasangan huruf/angka yang sama, misalnya 'A' ke 'A') dipakai menyambung alur secara rapi tanpa garis bertabrakan.",
+    "points": 5
+  },
+  {
+    "question_number": 22,
+    "level": "Mudah",
+    "question_text": "Simbol Persegi Panjang (Proses) di samping khusus dipakai untuk pengolahan data internal. Manakah contoh instruksi berikut yang paling tepat diletakkan di dalamnya?",
+    "symbol_type": "process",
+    "options": [
+      { "id": "A", "text": "Input nilai_uts, nilai_uas" },
+      { "id": "B", "text": "nilai_akhir = (0.4 * nilai_uts) + (0.6 * nilai_uas)" },
+      { "id": "C", "text": "Apakah nilai_akhir >= 75 ?" },
+      { "id": "D", "text": "Tampilkan nilai_akhir ke layar" }
+    ],
+    "correct_key": "B",
+    "explanation": "Ekspresi `nilai_akhir = (0.4 * nilai_uts) + (0.6 * nilai_uas)` merupakan operasi aritmatika pembobotan nilai yang memproses data di dalam memori komputer, sehingga tepat menggunakan simbol Proses. Membaca nilai UTS/UAS maupun menampilkan nilai akhir memakai simbol Input/Output (jajar genjang), sementara memeriksa `>= 75 ?` memakai simbol Keputusan (belah ketupat).",
+    "points": 5
+  },
+  {
+    "question_number": 23,
+    "level": "Mudah",
+    "question_text": "Mengapa penyusunan diagram alir wajib mematuhi standar simbol baku yang seragam daripada menggunakan bentuk bebas buatan sendiri?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Agar file gambar diagram menjadi berukuran jauh lebih kecil saat disimpan" },
+      { "id": "B", "text": "Supaya diagram dapat dibaca dan ditafsirkan dengan makna yang seragam oleh seluruh programmer maupun pembaca lain" },
+      { "id": "C", "text": "Agar flowchart dapat langsung dieksekusi oleh sistem operasi tanpa ditulis ulang menjadi kode" },
+      { "id": "D", "text": "Supaya pembuat diagram tidak perlu menuliskan teks instruksi apa pun di dalam simbol" }
+    ],
+    "correct_key": "B",
+    "explanation": "Standarisasi simbol seperti ISO 5807 menciptakan bahasa visual universal di bidang teknologi informasi. Ketika setiap bentuk sudah memiliki makna baku (oval = awal/akhir, jajar genjang = input/output, persegi panjang = proses, belah ketupat = keputusan), analis, programmer, maupun penguji dari tim berbeda dapat memahami logika program secara akurat tanpa salah tafsir.",
+    "points": 5
+  },
+  {
+    "question_number": 24,
+    "level": "Mudah",
+    "question_text": "Simbol Jajar Genjang di samping mewakili operasi Input maupun Output secara bersamaan. Bagaimana cara membedakan apakah suatu blok jajar genjang sedang melakukan masukan atau keluaran?",
+    "symbol_type": "input_output",
+    "options": [
+      { "id": "A", "text": "Dari warna garis tepinya yang selalu wajib berbeda" },
+      { "id": "B", "text": "Dari kemiringan sudutnya yang dibalik ke arah kiri untuk Output" },
+      { "id": "C", "text": "Dari kata kerja instruksi di dalamnya, seperti 'Input / Baca' untuk masukan dan 'Cetak / Tampilkan' untuk keluaran" },
+      { "id": "D", "text": "Dari letaknya karena blok Output tidak pernah terhubung ke simbol Selesai" }
+    ],
+    "correct_key": "C",
+    "explanation": "Menurut standar ISO 5807, baik masukan (Input) maupun keluaran (Output) memakai bentuk geometri yang sama persis, yakni jajar genjang miring ke kanan. Pembedaan perannya ditunjukkan secara eksplisit melalui kata kerja instruksi di dalam simbol: kata 'Input', 'Baca', atau 'Masukkan' menandakan input data dari luar, sedangkan 'Cetak', 'Tampilkan', atau 'Output' menandakan pengiriman hasil keluar.",
+    "points": 5
+  },
+  {
+    "question_number": 25,
+    "level": "Mudah",
+    "question_text": "Mengapa teks di dalam simbol Keputusan (Decision) harus dirumuskan sebagai pertanyaan atau kondisi logika perbandingan, bukan perintah aksi langsung seperti 'Hitung diskon'?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Karena perintah aksi langsung tidak menghasilkan jawaban biner Ya/Tidak untuk menentukan arah cabang alur" },
+      { "id": "B", "text": "Karena simbol Keputusan hanya boleh diisi maksimal dua kata saja" },
+      { "id": "C", "text": "Karena simbol belah ketupat tidak mendukung penulisan huruf kapital" },
+      { "id": "D", "text": "Karena perhitungan diskon hanya boleh dilakukan di akhir program setelah Selesai" }
+    ],
+    "correct_key": "A",
+    "explanation": "Tujuan utama simbol Keputusan adalah mengevaluasi suatu kondisi agar program dapat memilih antara cabang Ya (True) atau Tidak (False). Kalimat perintah seperti 'Hitung diskon' tidak memiliki nilai kebenaran Ya/Tidak sehingga pembaca tidak tahu kapan cabang Ya atau Tidak harus dipilih. Sebaliknya, kondisi seperti 'Apakah total >= 100000 ?' jelas menghasilkan Ya atau Tidak.",
+    "points": 5
+  },
+  {
+    "question_number": 26,
+    "level": "Mudah",
+    "question_text": "Pada sebuah diagram alir terstruktur yang rapi, mengapa umumnya cukup disediakan satu Terminator 'Mulai' dan satu Terminator 'Selesai' walaupun terdapat percabangan di tengahnya?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Karena peraturan standar melarang penggunaan simbol oval lebih dari satu kali dalam satu layar" },
+      { "id": "B", "text": "Untuk menjaga kejelasan titik masuk tunggal dan titik penghentian tunggal agar alur mudah dilacak dan diuji" },
+      { "id": "C", "text": "Karena setiap cabang pada percabangan tidak diperbolehkan menuju simbol Selesai" },
+      { "id": "D", "text": "Agar jumlah simbol pada flowchart selalu berjumlah bilangan genap" }
+    ],
+    "correct_key": "B",
+    "explanation": "Dalam paradigma pemrograman terstruktur, alur kerja yang baik memiliki prinsip 'single entry, single exit' (satu titik masuk dan satu titik keluar). Dengan menggabungkan kembali seluruh jalur percabangan menuju satu Terminator 'Selesai', alur diagram menjadi lebih teratur, tidak tercerai-berai, dan lebih mudah dipetakan ke blok fungsi atau kode program.",
+    "points": 5
+  },
+  {
+    "question_number": 27,
+    "level": "Mudah",
+    "question_text": "Apa tujuan pemberian label 'Ya' (True) dan 'Tidak' (False) pada kedua panah yang keluar dari simbol Keputusan?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Sebagai hiasan diagram agar ukuran garis panah tampak seimbang" },
+      { "id": "B", "text": "Untuk membedakan langkah mana yang dieksekusi ketika kondisi terpenuhi dan ketika kondisi tidak terpenuhi" },
+      { "id": "C", "text": "Untuk menandai langkah yang harus dihapus apabila program selesai" },
+      { "id": "D", "text": "Menunjukkan bahwa program dapat berjalan ke kedua jalur dalam waktu bersamaan" }
+    ],
+    "correct_key": "B",
+    "explanation": "Tanpa label 'Ya' dan 'Tidak' pada garis keluar simbol Keputusan, pembaca tidak dapat mengetahui jalur mana yang dijalankan jika syarat terpenuhi dan jalur mana jika syarat gagal. Label ini secara tegas memetakan nilai kebenaran kondisi (True → Ya, False → Tidak) ke rute instruksi masing-masing.",
+    "points": 5
+  },
+  {
+    "question_number": 28,
+    "level": "Sedang",
+    "question_text": "Perhatikan empat langkah aplikasi kasir berikut: (1) Memasukkan harga barang, (2) Menghitung diskon 10%, (3) Memperbarui variabel total bayar, (4) Menampilkan struk belanja ke layar. Langkah manakah yang TIDAK tepat jika digambarkan dengan simbol Proses?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Langkah (2) dan (3), karena melibatkan rumus matematika" },
+      { "id": "B", "text": "Langkah (1) dan (4), karena keduanya merupakan interaksi Input dan Output" },
+      { "id": "C", "text": "Langkah (2) saja, karena diskon adalah potongan harga" },
+      { "id": "D", "text": "Langkah (3) saja, karena memperbarui variabel termasuk penyimpanan" }
+    ],
+    "correct_key": "B",
+    "explanation": "Langkah (2) menghitung diskon dan (3) memperbarui total bayar adalah pengolahan data di dalam memori sehingga memang memakai simbol Proses (persegi panjang). Sebaliknya, langkah (1) menerima masukan harga dari kasir (Input) dan (4) mencetak/menampilkan struk ke layar (Output) melibatkan pertukaran data dengan pengguna, sehingga wajib menggunakan simbol Input/Output (jajar genjang).",
+    "points": 5
+  },
+  {
+    "question_number": 29,
+    "level": "Sedang",
+    "question_text": "Analisislah masalah keterbacaan yang timbul apabila sebuah diagram alir langsung dimulai dari simbol Input atau Proses tanpa adanya simbol Terminator 'Mulai' di bagian paling atas!",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Pembaca kesulitan mengidentifikasi titik masuk resmi eksekusi alur, terutama jika di dalam diagram terdapat garis balik perulangan" },
+      { "id": "B", "text": "Nilai variabel angka otomatis berubah menjadi negatif saat dihitung" },
+      { "id": "C", "text": "Simbol Jajar Genjang berubah maknanya menjadi simbol Keputusan" },
+      { "id": "D", "text": "Garis panah pada seluruh diagram menjadi tidak boleh diberi arah" }
+    ],
+    "correct_key": "A",
+    "explanation": "Simbol Terminator 'Mulai' berfungsi sebagai penanda titik awal eksekusi (entry point). Pada flowchart yang memiliki percabangan atau perulangan (garis panah naik kembali ke langkah sebelumnya), ketiadaan Terminator 'Mulai' membuat pembaca bingung menentukan dari mana eksekusi pertama kali dimulai serta membedakan titik start dengan titik target loop.",
+    "points": 5
+  },
+  {
+    "question_number": 30,
+    "level": "Sedang",
+    "question_text": "Pada kondisi percabangan 'Apakah nilai >= 75 ?' dengan cabang Ya mencetak 'Lulus' dan cabang Tidak mencetak 'Remedial', analisislah hasil yang diperoleh ketika siswa mendapat nilai batas tepat 75!",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Tercetak 'Remedial', karena 75 belum lebih besar dari 75" },
+      { "id": "B", "text": "Tercetak 'Lulus', karena operator '>=' mengikutsertakan nilai yang sama dengan batas 75" },
+      { "id": "C", "text": "Tercetak keduanya karena 75 berada tepat di perbatasan Ya dan Tidak" },
+      { "id": "D", "text": "Tidak ada output karena syarat tidak mendefinisikan nilai sama dengan 75" }
+    ],
+    "correct_key": "B",
+    "explanation": "Analisis kasus batas (boundary case) sangat penting dalam logika algoritma. Operator '>=' (lebih besar dari atau sama dengan) bernilai benar baik ketika `nilai > 75` maupun ketika `nilai == 75`. Oleh karena itu, input 75 memenuhi kondisi '75 >= 75' (Ya), sehingga siswa tersebut dinyatakan 'Lulus'. (Berbeda jika operator yang dipakai adalah '>' murni).",
+    "points": 5
+  },
+  {
+    "question_number": 31,
+    "level": "Sedang",
+    "question_text": "Seorang siswa diminta membandingkan dua input bilangan `A` dan `B` untuk menentukan apakah `A` lebih besar dari `B`. Penulisan kondisi di dalam simbol Keputusan manakah yang paling tepat dan bebas ambiguitas?",
+    "symbol_type": "decision",
+    "options": [
+      { "id": "A", "text": "A + B ?" },
+      { "id": "B", "text": "Cetak A terbesar" },
+      { "id": "C", "text": "Apakah A > B ?" },
+      { "id": "D", "text": "Input bilangan A dan B ?" }
+    ],
+    "correct_key": "C",
+    "explanation": "Di dalam simbol Keputusan, ekspresi harus berupa relasi logika yang dapat dievaluasi menjadi Ya atau Tidak. Pilihan 'Apakah A > B ?' menggunakan operator perbandingan '>' yang jelas memberikan jawaban Ya bila nilai A melebihi B, dan Tidak bila sebaliknya. Ekspresi 'A + B ?' adalah operasi aritmatika tanpa nilai kebenaran, sedangkan 'Cetak' dan 'Input' adalah aktivitas I/O.",
+    "points": 5
+  },
+  {
+    "question_number": 32,
+    "level": "Sedang",
+    "question_text": "Sebuah minimarket memberi diskon 10% hanya jika total belanja >= Rp100.000, sedangkan jika kurang dari itu diskon bernilai 0. Mengapa alur ini tidak dapat disusun hanya dengan blok sekuensial tanpa simbol Keputusan?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Karena alur sekuensial mengeksekusi setiap blok secara linear tanpa kemampuan memilih salah satu rumus diskon berdasarkan syarat" },
+      { "id": "B", "text": "Karena alur sekuensial tidak boleh memakai simbol Input/Output" },
+      { "id": "C", "text": "Karena perhitungan persentase 10% hanya dapat dilakukan di dalam simbol Belah Ketupat" },
+      { "id": "D", "text": "Karena simbol Proses tidak mendukung operasi pengurangan total dikurangi diskon" }
+    ],
+    "correct_key": "A",
+    "explanation": "Struktur sekuensial menjalankan seluruh instruksi satu demi satu secara tetap untuk setiap input tanpa pengecualian. Jika rumus `diskon = 10% * total` diletakkan secara sekuensial biasa, pembeli di bawah Rp100.000 tetap akan mendapat potongan harga. Dibutuhkan struktur percabangan (Decision) untuk memisahkan rute antara pembeli yang berhak mendapat diskon dan yang tidak.",
+    "points": 5
+  },
+  {
+    "question_number": 33,
+    "level": "Sedang",
+    "question_text": "Dalam flowchart perulangan untuk mencetak angka 1 sampai 10 menggunakan pencacah `i` (diawali `i = 1`), langkah `i = i + 1` diletakkan setelah cetak `i` lalu diarahkan kembali ke blok `Apakah i <= 10 ?`. Analisislah fungsi penting dari langkah `i = i + 1` tersebut!",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Untuk mereset nilai `i` kembali menjadi 1 setiap kali selesai mencetak" },
+      { "id": "B", "text": "Untuk menaikkan nilai pencacah secara bertahap agar kondisi perulangan pada akhirnya bernilai Tidak dan berhenti pada angka 10" },
+      { "id": "C", "text": "Untuk mengubah simbol Keputusan menjadi simbol Terminator" },
+      { "id": "D", "text": "Untuk mencetak angka 11 sebelum perulangan berakhir" }
+    ],
+    "correct_key": "B",
+    "explanation": "Langkah `i = i + 1` disebut pembaruan pencacah (increment). Setiap iterasi, nilai `i` bertambah 1 (dari 1, 2, ..., hingga 11). Ketika `i` mencapai 11, pengujian `11 <= 10 ?` bernilai Tidak sehingga program keluar dari siklus perulangan menuju Selesai. Tanpa langkah `i = i + 1`, nilai `i` akan selalu 1 dan menyebabkan perulangan tak terbatas (infinite loop).",
+    "points": 5
+  },
+  {
+    "question_number": 34,
+    "level": "Sedang",
+    "question_text": "Jika seorang pemula menggambar langkah 'Tampilkan Total Harga ke Layar' memakai simbol Persegi Panjang (Proses) alih-alih Jajar Genjang (Input/Output), kekeliruan analisis apa yang muncul saat diagram dibaca tim pengembang?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Tim akan salah menafsirkan langkah tersebut sebagai operasi kalkulasi internal di memori, bukan instruksi penampilan antarmuka keluar" },
+      { "id": "B", "text": "Variabel total harga otomatis berubah menjadi nol sebelum dicetak" },
+      { "id": "C", "text": "Diagram dianggap memiliki dua cabang Ya dan Tidak sekaligus" },
+      { "id": "D", "text": "Program tidak lagi membutuhkan simbol Terminator Mulai dan Selesai" }
+    ],
+    "correct_key": "A",
+    "explanation": "Setiap simbol dalam ISO 5807 menyampaikan maksud operasional secara instan. Persegi panjang memberi sinyal bahwa langkah tersebut adalah pemrosesan logika atau aritmatika internal, sedangkan Jajar Genjang memberi sinyal interaksi I/O dengan pengguna atau perangkat luar. Kesalahan penggunaan simbol dapat membuat pengembang kebingungan membedakan mana bagian perhitungan dan mana bagian antarmuka tampilan.",
+    "points": 5
+  },
+  {
+    "question_number": 35,
+    "level": "Sulit",
+    "question_text": "Analisislah hasil akhir dari percobaan menukar isi dua variabel berikut: Diketahui nilai awal `A = 15` dan `B = 40`. Siswa menjalankan dua blok Proses berurutan: `A = B`, kemudian `B = A`. Berapa nilai akhir `A` dan `B`?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "A = 40 dan B = 15 (nilai berhasil bertukar sempurna)" },
+      { "id": "B", "text": "A = 15 dan B = 15 (nilai B tertimpa oleh A)" },
+      { "id": "C", "text": "A = 40 dan B = 40 (nilai awal A hilang tertimpa saat langkah pertama)" },
+      { "id": "D", "text": "A = 55 dan B = 40 (terjadi penjumlahan kedua nilai)" }
+    ],
+    "correct_key": "C",
+    "explanation": "Pada penelusuran langkah demi langkah: (1) Awalnya A = 15, B = 40. (2) Instruksi pertama `A = B` menyalin isi B ke A, sehingga A kini bernilai 40 dan nilai lama A (15) hilang tertimpa. (3) Instruksi kedua `B = A` menyalin nilai A yang baru (40) ke B, sehingga B tetap 40. Jadi hasil akhirnya adalah A = 40 dan B = 40. Masalah klasik ini membuktikan perlunya variabel bantu sementara (`temp`) saat menukar nilai.",
+    "points": 5
+  },
+  {
+    "question_number": 36,
+    "level": "Sulit",
+    "question_text": "Evaluasilah kesalahan pengkabelan label cabang pada kasus seleksi `Apakah nilai >= 75 ?`: panah berlabel 'Ya' keliru diarahkan ke `Cetak \"Remedial\"`, sedangkan panah berlabel 'Tidak' diarahkan ke `Cetak \"Lulus\"`. Apa akibatnya jika input `nilai = 88` diuji?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Sistem tetap mencetak \"Lulus\" karena komputer tahu nilai 88 di atas 75" },
+      { "id": "B", "text": "Sistem mencetak \"Remedial\" secara keliru karena 88 memenuhi kondisi sehingga mengikuti jalur 'Ya'" },
+      { "id": "C", "text": "Sistem mencetak kedua teks \"Lulus\" dan \"Remedial\" secara bergantian" },
+      { "id": "D", "text": "Sistem menolak input 88 dan meminta siswa mengulang masukan" }
+    ],
+    "correct_key": "B",
+    "explanation": "Komputer menjalankan instruksi secara harfiah mengikuti struktur logika yang dirancang, bukan menebak maksud pembuat soal. Ketika `nilai = 88` diuji pada `88 >= 75 ?`, hasilnya Benar sehingga eksekusi pasti menelusuri panah 'Ya'. Karena panah 'Ya' keliru disambungkan ke `Cetak \"Remedial\"`, keluaran program menjadi terbalik dari aturan sebenarnya. Ini menekankan pentingnya verifikasi label cabang saat mengevaluasi flowchart.",
+    "points": 5
+  },
+  {
+    "question_number": 37,
+    "level": "Sulit",
+    "question_text": "Dalam mengevaluasi kualitas struktur diagram alir percabangan dua jalur (Lulus vs Remedial), bagaimana kaidah penutup terbaik setelah masing-masing cabang mencetak hasil outputnya?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Kedua cabang dibiarkan berhenti di masing-masing blok Output tanpa menyambung ke Terminator" },
+      { "id": "B", "text": "Salah satu cabang dikembalikan ke Terminator 'Mulai' secara langsung" },
+      { "id": "C", "text": "Kedua cabang digabungkan kembali aliran panahnya menuju satu titik Terminator 'Selesai' yang sama" },
+      { "id": "D", "text": "Kedua cabang disambungkan saling silang satu sama lain sebelum berakhir" }
+    ],
+    "correct_key": "C",
+    "explanation": "Sesuai standar desain algoritma terstruktur (structured flowchart), setiap cabang yang terpecah dari satu simbol Keputusan idealnya kembali menyatu (merge) menuju langkah lanjutan atau satu simbol Terminator 'Selesai' tunggal. Membiarkan cabang menggantung tanpa Terminator melanggar kelengkapan alur, sementara mengembalikan cabang langsung ke 'Mulai' memicu loop tak terhingga.",
+    "points": 5
+  },
+  {
+    "question_number": 38,
+    "level": "Sulit",
+    "question_text": "Rancanglah urutan instruksi blok Proses yang tepat menggunakan variabel bantu `temp` agar nilai awal dua variabel `A` dan `B` berhasil saling bertukar tanpa ada data yang hilang!",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "temp = A → A = B → B = temp" },
+      { "id": "B", "text": "A = temp → temp = B → B = A" },
+      { "id": "C", "text": "A = B → temp = A → B = temp" },
+      { "id": "D", "text": "temp = A → B = temp → A = B" }
+    ],
+    "correct_key": "A",
+    "explanation": "Rancangan algoritma penukaran (swap) yang benar bekerja dalam 3 tahap aman: (1) `temp = A` mengamankan nilai asli A ke dalam variabel cadangan `temp`; (2) `A = B` kini aman menimpa A dengan nilai asli B; (3) `B = temp` memindahkan nilai asli A (yang tersimpan di `temp`) ke B. Pada pilihan lain, ada nilai awal yang langsung tertimpa sebelum diamankan ke `temp`.",
+    "points": 5
+  },
+  {
+    "question_number": 39,
+    "level": "Sulit",
+    "question_text": "Kamu diminta merancang struktur flowchart perulangan terkontrol untuk mencetak deret bilangan genap: 2, 4, 6, 8, 10 menggunakan pencacah `i`. Rancangan langkah manakah yang paling tepat dan bebas infinite loop?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Inisialisasi `i = 2` → Decision `i <= 10 ?` → Ya: Cetak `i` → Proses `i = i + 2` → kembali ke Decision; Tidak → Selesai" },
+      { "id": "B", "text": "Inisialisasi `i = 2` → Decision `i >= 10 ?` → Ya: Cetak `i` → Proses `i = i + 2` → kembali ke Decision; Tidak → Selesai" },
+      { "id": "C", "text": "Inisialisasi `i = 1` → Cetak `i` → Decision `i <= 10 ?` → Ya: Proses `i = i + 2` → Selesai" },
+      { "id": "D", "text": "Inisialisasi `i = 2` → Decision `i <= 10 ?` → Ya: Cetak `i` → Proses `i = i - 2` → kembali ke Decision; Tidak → Selesai" }
+    ],
+    "correct_key": "A",
+    "explanation": "Rancangan perulangan memerlukan 3 elemen utama yang serasi: nilai awal (`i = 2`), syarat penghentian (`i <= 10 ?`), dan perubahan pencacah yang mendekatkan ke batas berhenti (`i = i + 2`). Pada opsi A, iterasi mencetak 2, 4, 6, 8, 10 lalu ketika `i` menjadi 12 syarat `12 <= 10` bernilai Tidak dan loop berhenti bersih. Opsi B langsung berhenti karena `2 >= 10` salah, sedangkan opsi D (`i - 2`) menyebabkan infinite loop ke arah negatif.",
+    "points": 5
+  },
+  {
+    "question_number": 40,
+    "level": "Sulit",
+    "question_text": "Rancanglah alur logika percabangan untuk syarat kelulusan beasiswa yang mewajibkan DUA kriteria sekaligus: `nilai >= 85` DAN `kehadiran >= 80`. Susunan keputusan bertahap manakah yang paling akurat menerjemahkan aturan tersebut?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Cek `nilai >= 85 ?` → jika Ya langsung cetak 'Lolos' tanpa memeriksa kehadiran, dan cek kehadiran hanya di cabang Tidak" },
+      { "id": "B", "text": "Cek `nilai >= 85 ?` → pada cabang Ya lanjut cek `kehadiran >= 80 ?` (Ya: cetak 'Lolos', Tidak: cetak 'Gagal'); cabang Tidak pertama langsung ke 'Gagal'" },
+      { "id": "C", "text": "Cek `nilai >= 85 ?` lalu cetak 'Lolos', kemudian di bawahnya baru cek `kehadiran >= 80 ?`" },
+      { "id": "D", "text": "Cukup menggunakan satu simbol Proses bertuliskan `nilai + kehadiran = Lolos`" }
+    ],
+    "correct_key": "B",
+    "explanation": "Operator logika DAN (AND) menuntut kedua syarat bernilai Benar secara bersamaan. Dalam rancangan percabangan bertingkat, Keputusan pertama menguji `nilai >= 85 ?`. Jika Tidak, siswa otomatis gagal karena satu syarat saja sudah gugur. Hanya jika cabang pertama bernilai Ya, alur berlanjut memeriksa `kehadiran >= 80 ?`; bila Ya barulah dinyatakan 'Lolos', dan bila Tidak tetap masuk ke status 'Gagal'.",
+    "points": 5
+  },
+  {
+    "question_number": 41,
+    "level": "Sulit",
+    "question_text": "Rancanglah alur lengkap perhitungan kasir bersyarat: jika `total >= 100000` maka `diskon = 0.1 * total`, jika tidak maka `diskon = 0`, lalu hitung `bayar = total - diskon` dan cetak `bayar`. Bagaimana rancangan struktur alur yang paling efisien?",
+    "symbol_type": null,
+    "options": [
+      { "id": "A", "text": "Decision `total >= 100000 ?` bercabang ke `diskon = 0.1 * total` (Ya) dan `diskon = 0` (Tidak), lalu kedua cabang bertemu sebelum satu blok Proses `bayar = total - diskon` dan `Cetak bayar`" },
+      { "id": "B", "text": "Proses `bayar = total - diskon` diletakkan sebelum simbol Decision `total >= 100000 ?`" },
+      { "id": "C", "text": "Mencetak `bayar` sebelum variabel `diskon` dihitung di cabang Ya maupun Tidak" },
+      { "id": "D", "text": "Menghitung `diskon = 0.1 * total` dan `diskon = 0` secara berurutan tanpa memakai Decision" }
+    ],
+    "correct_key": "A",
+    "explanation": "Rancangan alur yang efisien memanfaatkan penggabungan cabang (branch merge): simbol Decision `total >= 100000 ?` memisahkan penentuan nilai `diskon` (cabang Ya menghitung `0.1 * total`, cabang Tidak menetapkan `0`), kemudian kedua jalur menyatu kembali ke satu blok Proses bersama (`bayar = total - diskon`) dan satu blok Output (`Cetak bayar`). Cara ini menghindari duplikasi langkah hitung dan cetak yang sama di kedua cabang.",
+    "points": 5
+  }
+]

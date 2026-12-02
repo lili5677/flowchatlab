@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simulasi Interaktif Flowchart - Flowchart Lab SMK</title>
-    <meta name="description" content="Simulasi interaktif logika algoritma alur kerja flowchart khusus siswa SMK. Bangun, pasang simbol, dan uji eksekusi alur program secara visual.">
+    <meta name="description" content="Simulasi interaktif logika algoritma alur kerja flowchart khusus siswa. Bangun, pasang simbol, dan uji eksekusi alur program secara visual.">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,116 +95,7 @@
 <body class="min-h-screen bg-[#F8BA15] text-slate-900 flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
 
     <!-- ================= NAVBAR ================= -->
-    <header class="w-full bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Left: Logo & Brand Name -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-9 h-9 group-hover:scale-105 transition-transform duration-200">
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-[17px] text-slate-900 tracking-tight leading-snug">Flowchart Lab</span>
-                    <span class="font-bold text-[10px] tracking-wider text-[#EA580C] uppercase leading-none mt-0.5">SMK ALGORITMA VISUAL</span>
-                </div>
-            </a>
-
-            <!-- Center Navigation (Desktop) -->
-            <nav class="hidden md:flex items-center gap-1.5 bg-slate-50/70 p-1.5 rounded-full border border-slate-100">
-                <a href="{{ route('home') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Beranda
-                </a>
-                <a href="{{ route('materi') }}" class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white">
-                    Materi
-                </a>
-                <a href="{{ route('simulasi') }}" class="bg-[#F4F1EA] text-slate-900 font-bold px-4 py-1.5 rounded-full text-[13px] shadow-2xs transition">
-                    Simulasi
-                </a>
-                
-                <!-- Quiz Dropdown -->
-                <div class="relative" id="quiz-dropdown-wrapper">
-                    <button type="button" 
-                            id="quiz-dropdown-btn" 
-                            onclick="toggleQuizDropdown(event)" 
-                            class="text-slate-600 hover:text-slate-900 font-semibold px-3.5 py-1.5 rounded-full text-[13px] transition hover:bg-white inline-flex items-center gap-1.5 cursor-pointer">
-                        <span>Quiz</span>
-                        <svg id="quiz-dropdown-arrow" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                    <!-- Dropdown Menu (Stays open when clicked) -->
-                    <div id="quiz-dropdown-menu" class="absolute left-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 hidden transition-all z-50">
-                        <a href="#quiz-pengetahuan" onclick="openQuizModal('pengetahuan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-[11px]">📖</span>
-                            <span>Quiz Pengetahuan</span>
-                        </a>
-                        <a href="#quiz-keterampilan" onclick="openQuizModal('keterampilan'); closeQuizDropdown();" class="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
-                            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px]">🧩</span>
-                            <span>Quiz Keterampilan</span>
-                        </a>
-                    </div>
-                </div>
-            </nav>
-
-            <!-- Right: User Profile -->
-            <div class="flex items-center gap-3 sm:gap-4">
-                <div class="flex items-center gap-2.5 pl-1 sm:pl-2">
-                    @auth
-                        <div class="text-right hidden sm:block">
-                            <div class="font-extrabold text-[13px] text-slate-900 leading-tight">{{ Auth::user()->name }}</div>
-                            <div class="mt-0.5">
-                                <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                                    {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                                </span>
-                            </div>
-                        </div>
-                    @endauth
-
-                    <!-- User Avatar -->
-                    <div class="relative group cursor-pointer" onclick="openProfileModal()" title="Profil">
-                        <div class="w-9 h-9 rounded-full ring-2 ring-sky-300 ring-offset-2 overflow-hidden bg-sky-50 flex items-center justify-center shrink-0 shadow-2xs hover:ring-sky-400 transition">
-                            <svg class="w-full h-full text-sky-800" viewBox="0 0 40 40" fill="none">
-                                <circle cx="20" cy="20" r="20" fill="#E0F2FE" />
-                                <circle cx="20" cy="15" r="7" fill="#FBCFE8" />
-                                <path d="M20 9C15 9 14 13 14 15C14 16 15 17 20 17C25 17 26 16 26 15C26 13 25 9 20 9Z" fill="#1E293B" />
-                                <path d="M9 36C9 28 14 25 20 25C26 25 31 28 31 36" fill="#FFFFFF" />
-                                <path d="M18 25L20 31L22 25" fill="#0284C7" />
-                                <circle cx="18" cy="14" r="1" fill="#0F172A" />
-                                <circle cx="22" cy="14" r="1" fill="#0F172A" />
-                                <path d="M18.5 17C19 18 21 18 21.5 17" stroke="#0F172A" stroke-width="0.8" stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        @auth
-                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                        @endauth
-                    </div>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button type="button" class="md:hidden p-2 text-slate-600 hover:text-slate-900" onclick="toggleMobileMenu()">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Menu -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-4 space-y-2">
-            @auth
-                <div class="sm:hidden pb-2 mb-2 border-b border-slate-100 flex items-center justify-between">
-                    <div>
-                        <div class="font-extrabold text-sm text-slate-900">{{ Auth::user()->name }}</div>
-                        <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                            {{ Auth::user()->role === 'guru' ? 'Guru SMK' : 'Siswa SMK' }}
-                        </span>
-                    </div>
-                </div>
-            @endauth
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Beranda</a>
-            <a href="{{ route('materi') }}" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Materi Standar Flowchart</a>
-            <a href="{{ route('simulasi') }}" class="block px-3 py-2 rounded-xl text-sm font-bold bg-[#F4F1EA] text-slate-900">Simulasi Interaktif</a>
-            <a href="#quiz" onclick="openQuizModal('all')" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Quiz Interaktif</a>
-        </div>
-    </header>
+    <x-site-navbar active="simulasi" theme="amber" />
 
     <!-- ================= MAIN SIMULATION SECTION ================= -->
     <main class="flex-1 py-6 sm:py-8">
@@ -225,9 +116,15 @@
                 <div class="flex items-center gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                     <span class="text-xs font-extrabold text-slate-700 whitespace-nowrap">Pilih Simulasi:</span>
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
-                        <button type="button" onclick="loadSimulation(1)" id="level-btn-1" class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow-xs transition cursor-pointer">1</button>
-                        <button type="button" onclick="loadSimulation(2)" id="level-btn-2" class="w-8 h-8 rounded-xl bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs flex items-center justify-center font-extrabold transition cursor-pointer">2</button>
-                        <button type="button" onclick="loadSimulation(3)" id="level-btn-3" class="w-8 h-8 rounded-xl bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs flex items-center justify-center font-extrabold transition cursor-pointer">3</button>
+                        @if(isset($simulations) && $simulations->count() > 0)
+                            @foreach($simulations as $s)
+                                <button type="button" onclick="loadSimulation({{ $s->level_number }})" id="level-btn-{{ $s->level_number }}" class="w-8 h-8 rounded-xl {{ $loop->first ? 'bg-amber-500 text-white shadow-xs' : 'bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs' }} flex items-center justify-center font-extrabold transition cursor-pointer">{{ $s->level_number }}</button>
+                            @endforeach
+                        @else
+                            <button type="button" onclick="loadSimulation(1)" id="level-btn-1" class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow-xs transition cursor-pointer">1</button>
+                            <button type="button" onclick="loadSimulation(2)" id="level-btn-2" class="w-8 h-8 rounded-xl bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs flex items-center justify-center font-extrabold transition cursor-pointer">2</button>
+                            <button type="button" onclick="loadSimulation(3)" id="level-btn-3" class="w-8 h-8 rounded-xl bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs flex items-center justify-center font-extrabold transition cursor-pointer">3</button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -246,19 +143,22 @@
                             </span>
                             <div class="flex items-center gap-1.5">
                                 <span id="challenge-step-badge" class="bg-amber-100 text-amber-900 font-black text-xs px-3 py-1 rounded-full border border-amber-200">
-                                    1/3
+                                    {{ isset($simulations) && $simulations->count() > 0 ? '1/' . $simulations->count() : '1/3' }}
                                 </span>
                             </div>
                         </div>
 
+                        @php
+                            $firstSim = isset($simulations) && $simulations->count() > 0 ? $simulations->first() : null;
+                        @endphp
                         <!-- Level Title -->
                         <h2 id="challenge-title" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-                            Menentukan Kelulusan Nilai Siswa (KKM &ge; 75)
+                            {{ $firstSim ? $firstSim->title : 'Menentukan Kelulusan Nilai Siswa (KKM ≥ 75)' }}
                         </h2>
 
                         <!-- Level Description -->
                         <p id="challenge-desc" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-6">
-                            Sebuah sistem harus mengevaluasi nilai siswa. Jika nilai ujian minimal 75, cetak status <span class="bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded text-xs">"Lulus"</span>. Lengkapi blok keputusan yang belum terpasang dan periksa kesesuaian alurnya.
+                            {!! $firstSim ? $firstSim->desc : 'Sebuah sistem harus mengevaluasi nilai siswa. Jika nilai ujian minimal 75, cetak status <span class="bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded text-xs">"Lulus"</span>. Lengkapi blok keputusan yang belum terpasang dan periksa kesesuaian alurnya.' !!}
                         </p>
 
                         <!-- Action Button: Hanya Petunjuk (Tombol Reset telah dihapus) -->
@@ -436,30 +336,8 @@
         </div>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-[#18181B] text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-zinc-800 mt-auto">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            
-            <!-- Left: Logo & Copyright -->
-            <div class="flex flex-col sm:flex-row items-center gap-3.5">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-5 h-5">
-                <div>
-                    <div class="text-white font-extrabold text-base tracking-tight">Flowchart Lab SMK</div>
-                    <div class="text-xs text-slate-400 mt-0.5">
-                        &copy; 2025 Flowchart Lab. Media Pembelajaran Logika Algoritma Vokasi Indonesia.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right: Navigation Links -->
-            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs sm:text-[13px] font-medium text-slate-400">
-                <a href="#panduan" onclick="openInfoModal('Panduan Guru', 'Panduan terstruktur untuk guru mata pelajaran Pemrograman Dasar & Algoritma SMK dalam mendampingi siswa, melihat laporan autocheck, dan memantau tugas.')" class="hover:text-white transition">Panduan Guru</a>
-                <a href="{{ route('materi') }}" class="hover:text-white transition">Dokumentasi Simbol</a>
-                <a href="#bantuan" onclick="openInfoModal('Pusat Bantuan', 'Butuh bantuan seputar pengerjaan flowchart atau simulasi? Hubungi tim pendamping lab atau baca FAQ seputar aturan ANSI/ISO 5807.')" class="hover:text-white transition">Bantuan</a>
-            </div>
-
-        </div>
-    </footer>
+     <!-- ================= FOOTER ================= -->
+    <x-site-footer />
 
     <!-- ================= MODALS ================= -->
 
@@ -579,7 +457,7 @@
                 <p class="text-xs text-slate-500 mb-1">{{ Auth::user()->email }}</p>
                 <p class="text-xs text-slate-600 font-semibold mb-2">{{ Auth::user()->school ?? 'SMK Negeri' }}</p>
                 <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
-                    {{ Auth::user()->role === 'guru' ? 'Guru / Pembimbing' : 'Siswa SMK' }}
+                    {{ Auth::user()->isAdmin() ? 'Administrator' : 'Siswa' }}
                 </span>
 
                 <div class="grid grid-cols-2 gap-3 text-left bg-slate-50 p-3.5 rounded-2xl mb-4 border border-slate-200/80">
@@ -635,27 +513,27 @@
             </div>
 
             <div class="py-4 space-y-3">
-                <div onclick="alert('Memulai Quiz Pengetahuan!'); closeModal('modal-quiz');" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.index') }}" class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📖
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-amber-900">Quiz Pengetahuan</div>
-                        <div class="text-xs text-slate-500">10 Soal pilihan ganda identifikasi simbol &amp; pseudocode</div>
+                        <div class="text-xs text-slate-500">20 Soal pilihan ganda identifikasi simbol &amp; logika</div>
                     </div>
                     <span class="text-amber-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
 
-                <div onclick="alert('Memulai Quiz Keterampilan!'); closeModal('modal-quiz');" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
+                <a href="{{ route('quiz.keterampilan') }}" class="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-3.5 group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
                         📋
                     </div>
                     <div class="flex-1">
                         <div class="font-extrabold text-slate-900 text-sm group-hover:text-emerald-900">Quiz Keterampilan</div>
-                        <div class="text-xs text-slate-500">Tantangan drag-and-drop menyusun algoritma perulangan</div>
+                        <div class="text-xs text-slate-500">Tantangan praktik menyusun flowchart algoritma visual</div>
                     </div>
                     <span class="text-emerald-600 font-extrabold text-xs">Mulai →</span>
-                </div>
+                </a>
             </div>
 
             <button type="button" onclick="closeModal('modal-quiz')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-full text-xs">
@@ -677,6 +555,11 @@
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
+        @php
+            $simsJson = isset($simulations) && $simulations->count() > 0 ? $simulations->values() : [];
+        @endphp
+        const DB_SIMULATIONS = @json($simsJson);
+
         /* ================= SIMULATION CONFIGURATION ================= */
         const SIMULATION_CONFIG = {
             1: {
@@ -684,6 +567,8 @@
                 title: 'Menentukan Kelulusan Nilai Siswa (KKM ≥ 75)',
                 desc: 'Sebuah sistem harus mengevaluasi nilai siswa. Jika nilai ujian minimal 75, cetak status <span class="bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded text-xs">"Lulus"</span>. Lengkapi blok keputusan yang belum terpasang dan periksa kesesuaian alurnya.',
                 expectedSymbol: 'decision',
+                layoutType: 'branching',
+                configData: {},
                 slotPrompt: 'Klik / Pasang Simbol Keputusan',
                 slotConditionText: '< Nilai >= 75 ? >',
                 slotTextInside: 'Nilai >= 75 ?',
@@ -704,6 +589,8 @@
                 title: 'Menghitung Luas Persegi Panjang (L = p × l)',
                 desc: 'Sebuah sistem kalkulasi menerima input panjang dan lebar. Hitung luas dengan rumus <span class="bg-sky-100 text-sky-800 font-bold px-1.5 py-0.5 rounded text-xs">"Luas = p × l"</span>. Lengkapi blok proses perhitungan yang hilang agar program menghasilkan output yang akurat.',
                 expectedSymbol: 'process',
+                layoutType: 'sequential',
+                configData: {},
                 slotPrompt: 'Klik / Pasang Simbol Proses',
                 slotConditionText: '< Luas = Panjang * Lebar >',
                 slotTextInside: 'Luas = Panjang × Lebar',
@@ -724,6 +611,8 @@
                 title: 'Perulangan Menampilkan Angka (Loop While i ≤ 5)',
                 desc: 'Algoritma harus menampilkan angka 1 sampai 5 secara berurutan. Pasang blok penambahan counter <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded text-xs">"i = i + 1"</span> agar loop berjalan teratur dan tidak menimbulkan perulangan tanpa henti (infinite loop).',
                 expectedSymbol: 'process',
+                layoutType: 'loop',
+                configData: {},
                 slotPrompt: 'Klik / Pasang Simbol Proses Counter',
                 slotConditionText: '< i = i + 1 (Increment) >',
                 slotTextInside: 'i = i + 1',
@@ -741,6 +630,32 @@
             }
         };
 
+        if (Array.isArray(DB_SIMULATIONS) && DB_SIMULATIONS.length > 0) {
+            const totalSim = DB_SIMULATIONS.length;
+            DB_SIMULATIONS.forEach((sim, idx) => {
+                const nextLvl = idx + 1 < totalSim ? DB_SIMULATIONS[idx + 1].level_number : DB_SIMULATIONS[0].level_number;
+                const nextText = idx + 1 < totalSim 
+                    ? `Lanjut ke Tantangan ${idx + 2}: ${DB_SIMULATIONS[idx + 1].title.split('(')[0]} →`
+                    : '🔄 Ulangi Dari Awal (Simulasi 1)';
+                SIMULATION_CONFIG[sim.level_number] = {
+                    stepBadge: `${idx + 1}/${totalSim}`,
+                    title: sim.title,
+                    desc: sim.desc,
+                    expectedSymbol: sim.expected_symbol,
+                    layoutType: sim.layout_type || 'branching',
+                    configData: sim.config_data || {},
+                    slotPrompt: sim.slot_prompt || 'Klik / Pasang Simbol',
+                    slotConditionText: sim.slot_condition_text || `< ${sim.slot_text_inside} >`,
+                    slotTextInside: sim.slot_text_inside,
+                    hintText: sim.hint_text,
+                    successTitle: sim.success_title,
+                    successDesc: sim.success_desc,
+                    nextLevel: nextLvl,
+                    nextBtnText: nextText
+                };
+            });
+        }
+
         let currentLevel = 1;
         let placedSymbol = null; // null | 'decision' | 'process' | 'io' | 'terminator'
         let currentZoom = 100;
@@ -757,7 +672,8 @@
             placedSymbol = null;
             isRunning = false;
 
-            const config = SIMULATION_CONFIG[levelNumber];
+            const config = SIMULATION_CONFIG[levelNumber] || SIMULATION_CONFIG[1];
+            if (!config) return;
 
             // Update Left Panel Badges & Text
             document.getElementById('challenge-step-badge').innerText = config.stepBadge;
@@ -768,10 +684,10 @@
             updatePaletteVisuals(null);
 
             // Update Level Tabs Buttons (1 Box dengan Status Eksekusi)
-            [1, 2, 3].forEach(lvl => {
+            Object.keys(SIMULATION_CONFIG).forEach(lvl => {
                 const btn = document.getElementById('level-btn-' + lvl);
                 if (btn) {
-                    if (lvl === currentLevel) {
+                    if (parseInt(lvl) === currentLevel) {
                         btn.className = 'w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shadow-xs transition cursor-pointer';
                     } else {
                         btn.className = 'w-8 h-8 rounded-xl bg-transparent text-slate-600 hover:bg-white hover:shadow-2xs flex items-center justify-center font-extrabold transition cursor-pointer';
@@ -789,7 +705,7 @@
             renderFlowchartArea();
 
             // Reset execution console
-            document.getElementById('console-logs').innerHTML = `<div>[0.00s] Simulasi ${levelNumber}/3 siap. Menunggu pemasangan simbol.</div>`;
+            document.getElementById('console-logs').innerHTML = `<div>[0.00s] Simulasi ${config.stepBadge} siap. Menunggu pemasangan simbol.</div>`;
             document.getElementById('console-badge').innerText = 'READY';
             document.getElementById('console-badge').className = 'bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded text-[10px]';
         }
@@ -797,12 +713,13 @@
         /* ================= RENDER FLOWCHART PER LEVEL ================= */
         function renderFlowchartArea() {
             const container = document.getElementById('flowchart-render-area');
-            if (currentLevel === 1) {
-                renderLevel1(container);
-            } else if (currentLevel === 2) {
-                renderLevel2(container);
-            } else if (currentLevel === 3) {
-                renderLevel3(container);
+            const config = SIMULATION_CONFIG[currentLevel] || {};
+            if (config.layoutType === 'sequential' || currentLevel === 2) {
+                renderLevel2(container, config);
+            } else if (config.layoutType === 'loop' || currentLevel === 3) {
+                renderLevel3(container, config);
+            } else {
+                renderLevel1(container, config);
             }
         }
 
@@ -1621,43 +1538,6 @@
         }
 
         /* ================= GENERAL UI CONTROLS ================= */
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        function toggleQuizDropdown(event) {
-            if (event) event.stopPropagation();
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            
-            const isCurrentlyOpen = !menu.classList.contains('hidden');
-            if (isCurrentlyOpen) {
-                closeQuizDropdown();
-            } else {
-                menu.classList.remove('hidden');
-                if (arrow) arrow.classList.add('rotate-180');
-                if (btn) btn.classList.add('bg-white', 'text-slate-900', 'shadow-2xs');
-            }
-        }
-
-        function closeQuizDropdown() {
-            const menu = document.getElementById('quiz-dropdown-menu');
-            const arrow = document.getElementById('quiz-dropdown-arrow');
-            const btn = document.getElementById('quiz-dropdown-btn');
-            if (menu) menu.classList.add('hidden');
-            if (arrow) arrow.classList.remove('rotate-180');
-            if (btn) btn.classList.remove('bg-white', 'text-slate-900', 'shadow-2xs');
-        }
-
-        document.addEventListener('click', function(e) {
-            const wrapper = document.getElementById('quiz-dropdown-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeQuizDropdown();
-            }
-        });
-
         function openQuizModal(type) {
             document.getElementById('modal-quiz').classList.remove('hidden');
             document.getElementById('modal-quiz').classList.add('flex');

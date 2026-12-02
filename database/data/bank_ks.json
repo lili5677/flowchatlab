@@ -1,0 +1,478 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "nama_level": "Mudah",
+      "deskripsi": "Algoritma sekuensial sederhana tanpa percabangan",
+      "tugas": [
+        {
+          "kode": "KS-1-1",
+          "judul": "Menghitung Keliling Persegi",
+          "soal": "Susun flowchart untuk menghitung keliling bangun datar persegi dengan rumus Keliling = 4 × sisi berdasarkan panjang sisi yang dimasukkan pengguna.",
+          "feedback_benar": "Hebat! Kamu sudah menyusun alur sekuensial menghitung keliling persegi secara tepat: diawali Terminator (Mulai), Input sisi dengan Jajar Genjang, Proses perhitungan rumus dengan Persegi Panjang, Output hasil dengan Jajar Genjang, dan diakhiri Terminator (Selesai).",
+          "feedback_salah": "Periksa kembali urutan dan bentuk simbolnya. Pastikan input panjang sisi serta tampilan hasil menggunakan simbol Input/Output (Jajar Genjang), perhitungan rumus Keliling = 4 * s menggunakan simbol Proses (Persegi Panjang), dan Mulai/Selesai menggunakan Terminator.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan panjang sisi (s)",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Hitung Keliling = 4 * s",
+              "simbol": "P",
+              "urutan": 3
+            },
+            {
+              "teks": "Tampilkan Keliling",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-1-2",
+          "judul": "Menghitung Luas Segitiga",
+          "soal": "Susunlah flowchart untuk menghitung luas bidang segitiga siku-siku dari nilai alas dan tinggi yang diinputkan pengguna.",
+          "feedback_benar": "Tepat sekali! Alur input alas dan tinggi, proses kalkulasi Luas = 0.5 * alas * tinggi, serta penampilan output sudah menggunakan simbol standar ANSI/ISO 5807 dengan urutan yang benar.",
+          "feedback_salah": "Cek kembali langkah yang keliru. Input data alas dan tinggi maupun menampilkan luas wajib memakai Jajar Genjang (Input/Output), sedangkan rumus perhitungan luas memakai Persegi Panjang (Proses).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan panjang alas dan tinggi",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Hitung Luas = 0.5 * alas * tinggi",
+              "simbol": "P",
+              "urutan": 3
+            },
+            {
+              "teks": "Tampilkan Luas Segitiga",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-1-3",
+          "judul": "Konversi Suhu Celcius ke Fahrenheit",
+          "soal": "Buatlah alur proses konversi suhu dari satuan Celcius menjadi Fahrenheit dengan formula F = (9/5 × C) + 32.",
+          "feedback_benar": "Sempurna! Alur konversi suhu tersusun rapi mulai dari membaca nilai Celcius (IO), menghitung konversi F = (9/5 * C) + 32 (Proses), hingga menampilkan suhu Fahrenheit (IO).",
+          "feedback_salah": "Masih ada bagian yang perlu diperbaiki. Ingat bahwa membaca suhu C dan menampilkan hasil F termasuk Input/Output (Jajar Genjang), sementara operasi perhitungan rumus konversi harus berada di dalam simbol Proses (Persegi Panjang).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan suhu dalam satuan Celcius (C)",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Hitung F = (9/5 * C) + 32",
+              "simbol": "P",
+              "urutan": 3
+            },
+            {
+              "teks": "Tampilkan hasil suhu Fahrenheit (F)",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-1-4",
+          "judul": "Menghitung Total Harga Belanja",
+          "soal": "Susun urutan flowchart kasir untuk menghitung total tagihan belanja dari input harga satuan barang dan jumlah barang yang dibeli.",
+          "feedback_benar": "Bagus! Kamu berhasil merangkai logika kasir sederhana dengan tepat: input harga & jumlah (IO), hitung Total = harga * jumlah (Proses), lalu tampilkan total belanja (IO).",
+          "feedback_salah": "Perhatikan kembali peran tiap simbol dan urutannya. Data harga dan jumlah harus dimasukkan dulu (Input/Output) sebelum dikalikan pada blok Proses, lalu hasilnya dicetak dengan simbol Input/Output.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan harga satuan dan jumlah barang",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Hitung Total = harga * jumlah",
+              "simbol": "P",
+              "urutan": 3
+            },
+            {
+              "teks": "Tampilkan Total Harga Belanja",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "nama_level": "Sedang",
+      "deskripsi": "Algoritma percabangan kondisi tunggal (If-Else)",
+      "tugas": [
+        {
+          "kode": "KS-2-1",
+          "judul": "Menentukan Bilangan Ganjil atau Genap",
+          "soal": "Rancanglah flowchart percabangan untuk memeriksa sebuah bilangan bulat apakah termasuk bilangan ganjil atau bilangan genap berdasarkan sisa bagi (modulus 2).",
+          "feedback_benar": "Mantap! Logika percabangan ganjil-genap sudah sangat tepat: pengecekan kondisi `bil mod 2 == 0` ditempatkan pada simbol Keputusan (Belah Ketupat), diikuti cabang output Ya/Tidak dengan Jajar Genjang.",
+          "feedback_salah": "Cek kembali simbol percabangan dan cabangnya. Pertanyaan syarat `Apakah bil mod 2 == 0?` wajib memakai simbol Belah Ketupat (Keputusan), sedangkan hasil cetak Genap/Ganjil memakai Jajar Genjang (Input/Output).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan sebuah bilangan bulat (bil)",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah bil mod 2 == 0?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: cetak “Genap”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: cetak “Ganjil”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-2-2",
+          "judul": "Pemeriksaan Kelulusan Nilai Ujian",
+          "soal": "Susun alur penentuan kelulusan siswa berdasarkan nilai ujian dengan KKM minimal 75. Jika nilai >= 75 dinyatakan Lulus, jika tidak Remedial.",
+          "feedback_benar": "Luar biasa! Kamu sudah tepat meletakkan syarat `nilai >= 75` pada simbol Keputusan (Belah Ketupat) setelah input nilai, serta memilih simbol Input/Output untuk menampilkan status Lulus dan Remedial.",
+          "feedback_salah": "Masih ada yang kurang tepat pada simbol atau urutannya. Pastikan kondisi perbandingan `Apakah nilai >= 75?` menggunakan Belah Ketupat (Keputusan) dan muncul setelah langkah memasukkan nilai ujian.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan nilai ujian siswa",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah nilai >= 75?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: cetak “Lulus”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: cetak “Remedial”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-2-3",
+          "judul": "Kelayakan Pembuatan KTP Siswa",
+          "soal": "Susun flowchart verifikasi kelayakan usia warga negara untuk pembuatan KTP dengan syarat usia minimal 17 tahun.",
+          "feedback_benar": "Benar sekali! Pengecekan syarat usia minimal 17 tahun dengan simbol Belah Ketupat (Keputusan) dan percabangan output Ya/Tidak sudah tersusun sesuai kaidah flowchart.",
+          "feedback_salah": "Periksa kembali penempatan kondisi `Apakah usia >= 17?` dan simbol pada setiap cabang. Setiap pengujian syarat logika harus menggunakan simbol Keputusan (Belah Ketupat).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan usia pengguna",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah usia >= 17?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: cetak “Boleh Buat KTP”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: cetak “Belum Cukup Umur”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-2-4",
+          "judul": "Penentuan Diskon Belanja Supermarket",
+          "soal": "Susun logika flowchart pemberian diskon 10% jika total belanja minimal Rp 100.000, jika di bawah itu tidak mendapat diskon.",
+          "feedback_benar": "Keren! Kamu mampu membedakan blok Keputusan (`Apakah total belanja >= 100000?`), blok Proses pada cabang penghitungan diskon, dan blok Input/Output untuk menampilkan total bayar akhir.",
+          "feedback_salah": "Perhatikan perbedaan Proses dan Output pada kasus ini. Menghitung `diskon = 10% * total` maupun menetapkan `diskon = 0` adalah simbol Proses (Persegi Panjang), sedangkan menampilkan total bayar menggunakan Input/Output.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan total nilai belanja",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah total belanja >= 100000?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: hitung diskon = 10% * total",
+              "simbol": "P",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: diskon = 0",
+              "simbol": "P",
+              "urutan": 4
+            },
+            {
+              "teks": "Tampilkan total bayar = total - diskon",
+              "simbol": "IO",
+              "urutan": 5
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "nama_level": "Sulit",
+      "deskripsi": "Algoritma dengan kondisi bertingkat atau kalkulasi bertahap",
+      "tugas": [
+        {
+          "kode": "KS-3-1",
+          "judul": "Perulangan Cetak Angka 1 sampai 10",
+          "soal": "Rancang alur perulangan (looping) terkontrol untuk mencetak angka dari 1 sampai 10 secara terurut menggunakan variabel pencacah (counter).",
+          "feedback_benar": "Sangat baik! Urutan perulangan dari inisialisasi `i = 1` (Proses), pengecekan batas `i <= 10` (Keputusan), pencetakan `i` (IO), hingga pembaruan `i = i + 1` (Proses) sudah sempurna.",
+          "feedback_salah": "Teliti kembali urutan siklus perulangan: nilai awal `i = 1` (Proses) harus ditetapkan sebelum kondisi `Apakah i <= 10?` (Keputusan), lalu cetak `i` (IO), dan terakhir perbarui nilai `i = i + 1` (Proses).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Inisialisasi variabel pencacah i = 1",
+              "simbol": "P",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah i <= 10?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Cetak nilai i ke layar",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Hitung i = i + 1",
+              "simbol": "P",
+              "urutan": 5
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 6
+            }
+          ]
+        },
+        {
+          "kode": "KS-3-2",
+          "judul": "Menghitung Nilai Akhir & Rata-rata 3 Mata Pelajaran",
+          "soal": "Susun alur penerimaan 3 nilai mapel kejuruan, kalkulasi akumulasi nilai total, lalu hitung rata-rata dan tampilkan hasilnya.",
+          "feedback_benar": "Tepat! Urutan dua tahap perhitungan — menghitung Total terlebih dahulu lalu menghitung Rata-rata dengan simbol Proses sebelum menampilkannya sebagai Output — sudah sangat akurat.",
+          "feedback_salah": "Cek kembali ketergantungan langkahnya. Nilai `Total` harus dihitung lebih dulu pada simbol Proses sebelum `Rata = Total / 3` bisa dihitung dan ditampilkan hasilnya lewat simbol Input/Output.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan nilai MTK, B.Inggris, dan Kejuruan",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Hitung Total = MTK + B.Inggris + Kejuruan",
+              "simbol": "P",
+              "urutan": 3
+            },
+            {
+              "teks": "Hitung Rata = Total / 3",
+              "simbol": "P",
+              "urutan": 4
+            },
+            {
+              "teks": "Tampilkan Nilai Rata-rata",
+              "simbol": "IO",
+              "urutan": 5
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 6
+            }
+          ]
+        },
+        {
+          "kode": "KS-3-3",
+          "judul": "Menentukan Bilangan Terbesar dari Dua Nilai",
+          "soal": "Susun flowchart pengambilan keputusan untuk membandingkan dua bilangan A dan B, lalu tentukan bilangan mana yang memiliki nilai lebih besar.",
+          "feedback_benar": "Bagus sekali! Kamu telah menyusun perbandingan `Apakah A > B?` dengan simbol Keputusan serta menata cabang output Ya dan Tidak menggunakan simbol Input/Output secara tepat.",
+          "feedback_salah": "Periksa kembali langkah perbandingan dua bilangan. Memasukkan nilai A dan B (IO) harus dilakukan sebelum menguji kondisi `Apakah A > B?` menggunakan simbol Keputusan (Belah Ketupat).",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan nilai bilangan A dan B",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah A > B?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: cetak “A lebih besar dari B”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: cetak “B lebih besar atau sama dengan A”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        },
+        {
+          "kode": "KS-3-4",
+          "judul": "Validasi Kekuatan Password Akun",
+          "soal": "Susunlah alur validasi keamanan kata sandi pengguna saat mendaftar: sistem memeriksa apakah panjang karakter sudah mencapai batas aman minimal 8 karakter.",
+          "feedback_benar": "Mantap! Alur validasi panjang password telah disusun dengan benar: input password (IO), pengecekan syarat `panjang password >= 8` (Keputusan), dan pesan status validasi (IO).",
+          "feedback_salah": "Periksa kembali alur validasi keamanan password. Pastikan input password memakai Jajar Genjang, kondisi pengecekan panjang karakter memakai Belah Ketupat (Keputusan), dan kedua hasil cetak memakai Input/Output.",
+          "langkah": [
+            {
+              "teks": "Mulai",
+              "simbol": "T",
+              "urutan": 1
+            },
+            {
+              "teks": "Masukkan teks password dari user",
+              "simbol": "IO",
+              "urutan": 2
+            },
+            {
+              "teks": "Apakah panjang password >= 8 karakter?",
+              "simbol": "D",
+              "urutan": 3
+            },
+            {
+              "teks": "Ya: cetak “Password Memenuhi Syarat”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Tidak: cetak “Password Terlalu Pendek”",
+              "simbol": "IO",
+              "urutan": 4
+            },
+            {
+              "teks": "Selesai",
+              "simbol": "T",
+              "urutan": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
