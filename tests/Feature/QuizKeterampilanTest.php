@@ -413,4 +413,180 @@ class QuizKeterampilanTest extends TestCase
         $page->assertDontSee('Keliru · Kunci:');
         $page->assertDontSee('Kunci:');
     }
+
+    public function test_check_graph_menilai_alur_sekuensial_berdasarkan_struktur_bukan_posisi(): void
+    {
+        $task = $this->bankService->findTaskByCode('KS-1-1');
+        $this->assertNotNull($task);
+        $this->assertIsArray($task['graph_kunci']);
+
+        $siswaGraph = [
+            'nodes' => array_map(static function (array $node, int $idx): array {
+                return [
+                    'id' => 'student_n_'.$idx,
+                    'simbol' => $node['simbol'],
+                    'teks' => $node['teks'],
+                    'x' => (int) ($node['x'] ?? 100) + 280,
+                    'y' => (int) ($node['y'] ?? 100) + 140,
+                ];
+            }, $task['graph_kunci']['nodes'], array_keys($task['graph_kunci']['nodes'])),
+            'edges' => array_map(static function (array $edge, int $idx) use ($task): array {
+                $idMap = [];
+                foreach ($task['graph_kunci']['nodes'] as $nodeIdx => $node) {
+                    $idMap[$node['id']] = 'student_n_'.$nodeIdx;
+                }
+
+                return [
+                    'id' => 'student_e_'.$idx,
+                    'from' => $idMap[$edge['from']],
+                    'fromPort' => $edge['fromPort'] ?? 'out',
+                    'to' => $idMap[$edge['to']],
+                    'toPort' => $edge['toPort'] ?? 'in',
+                ];
+            }, $task['graph_kunci']['edges'], array_keys($task['graph_kunci']['edges'])),
+        ];
+
+        $result = $this->checker->checkGraph(
+            $task['graph_kunci'],
+            $siswaGraph,
+            $task['feedback_benar'] ?? null,
+            $task['feedback_salah'] ?? null
+        );
+
+        $this->assertSame('graph', $result['mode']);
+        $this->assertSame(100, $result['skor']);
+        $this->assertTrue($result['urutan_benar']);
+        $this->assertTrue($result['is_semua_benar']);
+        $this->assertTrue($result['is_lengkap']);
+
+        foreach ($siswaGraph['nodes'] as $idx => $expectedNode) {
+            $returnedNode = $result['siswa_graph']['nodes'][$idx] ?? null;
+            $this->assertNotNull($returnedNode);
+            $this->assertSame($expectedNode['x'], $returnedNode['x']);
+            $this->assertSame($expectedNode['y'], $returnedNode['y']);
+            $this->assertNull($result['node_evaluations'][$expectedNode['id']]['catatan']);
+        }
+    }
+
+    public function test_check_graph_memeriksa_cabang_ya_dan_tidak_pada_percabangan(): void
+    {
+        $task = $this->bankService->findTaskByCode('KS-2-1');
+        $this->assertNotNull($task);
+        $this->assertIsArray($task['graph_kunci']);
+
+        $benarResult = $this->checker->checkGraph($task['graph_kunci'], $task['graph_kunci']);
+        $this->assertSame(100, $benarResult['skor']);
+        $this->assertTrue($benarResult['is_semua_benar']);
+
+        $decisionIds = [];
+        foreach ($task['graph_kunci']['nodes'] as $node) {
+            if (($node['simbol'] ?? '') === 'D') {
+                $decisionIds[$node['id']] = true;
+            }
+        }
+        $this->assertNotEmpty($decisionIds);
+
+        $swappedGraph = $task['graph_kunci'];
+        $swappedGraph['edges'] = array_map(static function (array $edge) use ($decisionIds): array {
+            if (isset($decisionIds[$edge['from']])) {
+                if (($edge['fromPort'] ?? '') === 'ya') {
+                    $edge['fromPort'] = 'tidak';
+                } elseif (($edge['fromPort'] ?? '') === 'tidak') {
+                    $edge['fromPort'] = 'ya';
+                }
+            }
+
+            return $edge;
+        }, $task['graph_kunci']['edges']);
+
+        $swappedResult = $this->checker->checkGraph($task['graph_kunci'], $swappedGraph);
+        $this->assertFalse($swappedResult['urutan_benar']);
+        $this->assertFalse($swappedResult['is_semua_benar']);
+        $this->assertLessThan(100, $swappedResult['skor']);
+        $this->assertContains(false, array_column($swappedResult['edge_evaluations'], 'is_benar'), true);
+
+        foreach ($decisionIds as $decId => $_) {
+            $this->assertSame('Cabang Ya / Tidak keliru', $swappedResult['node_evaluations'][$decId]['catatan'] ?? null);
+        }
+
+        $joinedPesan = implode(' ', $swappedResult['pesan']);
+        $this->assertStringContainsString('Arah cabang pada', $joinedPesan);
+        $this->assertStringContainsString('seharusnya cabang Ya', $joinedPesan);
+        $this->assertStringContainsString('cabang Tidak', $joinedPesan);
+        $this->assertNotEmpty($swappedResult['solusi_alur']);
+    }
+
+    public function test_check_graph_menangani_perulangan_dan_node_terputus(): void
+    {
+        $task = $this->bankService->findTaskByCode('KS-3-1');
+        $this->assertNotNull($task);
+        $this->assertIsArray($task['graph_kunci']);
+
+        $loopResult = $this->checker->checkGraph($task['graph_kunci'], $task['graph_kunci']);
+        $this->assertSame(100, $loopResult['skor']);
+        $this->assertTrue($loopResult['is_semua_benar']);
+
+        $disconnectedGraph = $task['graph_kunci'];
+        array_pop($disconnectedGraph['edges']);
+
+        $disconnectedResult = $this->checker->checkGraph($task['graph_kunci'], $disconnectedGraph);
+        $this->assertFalse($disconnectedResult['urutan_benar']);
+        $this->assertFalse($disconnectedResult['is_semua_benar']);
+        $this->assertLessThan(100, $disconnectedResult['skor']);
+    }
+
+    public function test_siswa_dapat_submit_graph_json_hingga_halaman_hasil(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create([
+            'role' => 'siswa',
+        ]);
+        $this->actingAs($user);
+
+        $task = $this->bankService->findTaskByCode('KS-2-1');
+        $this->assertNotNull($task);
+
+        session([
+            'quiz_keterampilan' => [
+                'tasks' => [$task],
+                'current_index' => 0,
+                'results' => [],
+                'user_answers' => [],
+                'skor_akhir' => null,
+                'status' => 'in_progress',
+            ],
+        ]);
+
+        $tugasPage = $this->get(route('quiz.keterampilan.tugas'));
+        $tugasPage->assertStatus(200);
+        $tugasPage->assertSee('id="student-flowchart-paper"', false);
+
+        $submitResponse = $this->post(route('quiz.keterampilan.submit'), [
+            'graph_json' => json_encode($task['graph_kunci'], JSON_THROW_ON_ERROR),
+        ]);
+        $submitResponse->assertRedirect(route('quiz.keterampilan.tugas'));
+
+        $evaluatedPage = $this->get(route('quiz.keterampilan.tugas'));
+        $evaluatedPage->assertStatus(200);
+        $evaluatedPage->assertSee('id="student-result-flowchart-paper"', false);
+        $evaluatedPage->assertDontSee('Alur Panah Tepat');
+        $evaluatedPage->assertDontSee('Panduan Simbol');
+        $evaluatedPage->assertSee('Skor Tugas');
+
+        $nextResponse = $this->post(route('quiz.keterampilan.next'));
+        $nextResponse->assertRedirect(route('quiz.keterampilan.hasil'));
+
+        $hasilPage = $this->get(route('quiz.keterampilan.hasil'));
+        $hasilPage->assertStatus(200);
+        $hasilPage->assertSee('id="hasil-graph-paper-0"', false);
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'skor_praktik' => 100,
+        ]);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $user->id,
+            'action' => 'keterampilan_completed',
+        ]);
+    }
 }

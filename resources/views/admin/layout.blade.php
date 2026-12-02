@@ -15,6 +15,7 @@
 
     <!-- Styles & Scripts via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
 
     <style>
         body {
@@ -120,16 +121,6 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
                 </svg>
                 <span class="truncate">Quiz Keterampilan</span>
-            </a>
-
-            <!-- Manajemen Simulasi -->
-            <a href="{{ route('admin.simulasi.index') }}"
-               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition {{ request()->routeIs('admin.simulasi.*') ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/70' }}">
-                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <span class="truncate">Simulasi Flowchart</span>
             </a>
 
             <div class="pt-4 px-3 pb-2 text-[10px] font-black uppercase tracking-wider text-slate-400">Sistem</div>
@@ -307,5 +298,6 @@
             }
         });
     </script>
+    @stack('scripts')
 </body>
 </html>

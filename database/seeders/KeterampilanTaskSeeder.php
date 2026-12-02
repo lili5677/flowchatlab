@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\KeterampilanTask;
+use App\Services\KeterampilanGraphBuilder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 
@@ -30,11 +31,16 @@ class KeterampilanTaskSeeder extends Seeder
         }
 
         $count = 0;
+        $builder = app(KeterampilanGraphBuilder::class);
+
         foreach ($data['levels'] as $levelData) {
             $level = $levelData['level'] ?? 1;
             $namaLevel = $levelData['nama_level'] ?? 'Mudah';
 
             foreach ($levelData['tugas'] ?? [] as $tugas) {
+                $langkah = $tugas['langkah'] ?? [];
+                $graphKunci = $tugas['graph_kunci'] ?? $builder->fromLangkah($langkah);
+
                 KeterampilanTask::updateOrCreate(
                     ['kode' => $tugas['kode']],
                     [
@@ -42,7 +48,8 @@ class KeterampilanTaskSeeder extends Seeder
                         'nama_level' => $namaLevel,
                         'judul' => $tugas['judul'],
                         'soal' => $tugas['soal'],
-                        'langkah' => $tugas['langkah'] ?? [],
+                        'langkah' => $langkah,
+                        'graph_kunci' => $graphKunci,
                         'feedback_benar' => $tugas['feedback_benar'] ?? null,
                         'feedback_salah' => $tugas['feedback_salah'] ?? null,
                     ]

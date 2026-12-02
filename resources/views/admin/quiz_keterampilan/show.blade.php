@@ -2,7 +2,11 @@
 
 @section('title', 'Detail Tugas ' . $task->kode)
 @section('page-title', 'Detail Tugas Keterampilan')
-@section('page-subtitle', 'Pratinjau skenario masalah dan susunan kunci langkah flowchart.')
+@section('page-subtitle', 'Pratinjau skenario masalah dan diagram kunci jawaban flowchart.')
+
+@push('head')
+    @vite(['resources/js/flowchart-editor.js'])
+@endpush
 
 @section('header-actions')
     <div class="flex items-center gap-2">
@@ -39,7 +43,7 @@
                 @endif
             </div>
             <span class="text-xs font-bold text-slate-400">
-                {{ count($task->langkah ?? []) }} Langkah Total
+                {{ count($graphKunci['nodes'] ?? $task->langkah ?? []) }} Simbol · {{ count($graphKunci['edges'] ?? []) }} Panah
             </span>
         </div>
 
@@ -53,40 +57,13 @@
             </div>
         </div>
 
-        <!-- Flowchart Steps Timeline -->
+        <!-- Visual Graph Kunci Preview -->
         <div class="space-y-3 pt-2">
             <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">
-                Urutan Kunci Flowchart (Solusi Ideal)
+                Diagram Kunci Jawaban Flowchart
             </div>
-
-            @php
-                $symbolLabels = [
-                    'T' => ['name' => 'Terminator', 'badge' => 'bg-amber-100 text-amber-900 border-amber-300'],
-                    'IO' => ['name' => 'Input / Output', 'badge' => 'bg-sky-100 text-sky-900 border-sky-300'],
-                    'P' => ['name' => 'Proses', 'badge' => 'bg-indigo-100 text-indigo-900 border-indigo-300'],
-                    'D' => ['name' => 'Keputusan (Decision)', 'badge' => 'bg-purple-100 text-purple-900 border-purple-300'],
-                ];
-            @endphp
-
-            <div class="space-y-3 relative before:absolute before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200">
-                @foreach($task->langkah ?? [] as $st)
-                    @php
-                        $symInfo = $symbolLabels[$st['simbol'] ?? ''] ?? ['name' => $st['simbol'], 'badge' => 'bg-slate-100 text-slate-700 border-slate-300'];
-                    @endphp
-                    <div class="relative flex items-center gap-4 pl-1">
-                        <div class="w-7 h-7 rounded-full bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0 z-10 shadow-xs">
-                            {{ $st['urutan'] ?? $loop->iteration }}
-                        </div>
-                        <div class="flex-1 p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs flex items-center justify-between gap-3">
-                            <span class="text-xs font-bold text-slate-800 leading-relaxed">
-                                {{ $st['teks'] ?? '' }}
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold border shrink-0 {{ $symInfo['badge'] }}">
-                                {{ $symInfo['name'] }}
-                            </span>
-                        </div>
-                    </div>
-                @endforeach
+            <div class="rounded-3xl border-2 border-slate-200 bg-[#FFFDF7] overflow-auto">
+                <div id="admin-show-flowchart-paper" class="min-w-[720px]"></div>
             </div>
         </div>
 
@@ -114,4 +91,23 @@
     </div>
 
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const graphData = @json($graphKunci);
+        const initPreview = () => {
+            if (! window.FlowchartCanvasEditor) {
+                setTimeout(initPreview, 40);
+                return;
+            }
+            new window.FlowchartCanvasEditor({
+                container: '#admin-show-flowchart-paper',
+                mode: 'readonly',
+                height: 620,
+                initialGraph: graphData,
+            });
+        };
+        initPreview();
+    });
+</script>
 @endsection

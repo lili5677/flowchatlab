@@ -58,12 +58,18 @@ class KeterampilanBankService
                             'tugas' => [],
                         ];
                     }
+                    $langkah = $task->langkah ?? [];
+                    $graphKunci = (! empty($task->graph_kunci) && ! empty($task->graph_kunci['nodes']))
+                        ? $task->graph_kunci
+                        : app(KeterampilanGraphBuilder::class)->fromLangkah($langkah);
+
                     $levelGroups[$lvl]['tugas'][] = [
                         'id' => $task->id,
                         'kode' => $task->kode,
                         'judul' => $task->judul,
                         'soal' => $task->soal,
-                        'langkah' => $task->langkah ?? [],
+                        'langkah' => $langkah,
+                        'graph_kunci' => $graphKunci,
                         'feedback_benar' => $task->feedback_benar,
                         'feedback_salah' => $task->feedback_salah,
                     ];
@@ -88,6 +94,14 @@ class KeterampilanBankService
 
         if (! is_array($data) || ! isset($data['levels'])) {
             throw new RuntimeException('Format bank soal bank_ks.json tidak valid.');
+        }
+
+        $builder = app(KeterampilanGraphBuilder::class);
+        foreach ($data['levels'] as $lIdx => $lvl) {
+            foreach ($lvl['tugas'] ?? [] as $tIdx => $tugas) {
+                $data['levels'][$lIdx]['tugas'][$tIdx]['graph_kunci'] = $tugas['graph_kunci']
+                    ?? $builder->fromLangkah($tugas['langkah'] ?? []);
+            }
         }
 
         $this->cache = $data;
@@ -118,6 +132,11 @@ class KeterampilanBankService
             if (Schema::hasTable('keterampilan_tasks')) {
                 $task = KeterampilanTask::where('kode', $code)->first();
                 if ($task) {
+                    $langkah = $task->langkah ?? [];
+                    $graphKunci = (! empty($task->graph_kunci) && ! empty($task->graph_kunci['nodes']))
+                        ? $task->graph_kunci
+                        : app(KeterampilanGraphBuilder::class)->fromLangkah($langkah);
+
                     return [
                         'id' => $task->id,
                         'kode' => $task->kode,
@@ -125,7 +144,8 @@ class KeterampilanBankService
                         'nama_level' => $task->nama_level ?: 'Mudah',
                         'judul' => $task->judul,
                         'soal' => $task->soal,
-                        'langkah' => $task->langkah ?? [],
+                        'langkah' => $langkah,
+                        'graph_kunci' => $graphKunci,
                         'feedback_benar' => $task->feedback_benar,
                         'feedback_salah' => $task->feedback_salah,
                     ];
@@ -171,6 +191,8 @@ class KeterampilanBankService
                 $chosen = $tugasList[$randomIndex];
                 $chosen['level'] = $lvl['level'] ?? 1;
                 $chosen['nama_level'] = $lvl['nama_level'] ?? 'Mudah';
+                $chosen['graph_kunci'] = $chosen['graph_kunci']
+                    ?? app(KeterampilanGraphBuilder::class)->fromLangkah($chosen['langkah'] ?? []);
                 $selectedTasks[] = $chosen;
             }
         }

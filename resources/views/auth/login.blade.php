@@ -167,7 +167,7 @@
                         >
                         <span>Ingat Saya</span>
                     </label>
-                    <a href="#lupa-sandi" onclick="alert('Untuk bantuan reset kata sandi, hubungi admin lab atau guru pembimbing.')" class="font-bold text-[#B45309] hover:text-[#92400E] transition">
+                    <a href="#lupa-sandi" onclick="alert('Untuk bantuan reset kata sandi, hubungi admin lab.')" class="font-bold text-[#B45309] hover:text-[#92400E] transition">
                         Lupa Kata Sandi?
                     </a>
                 </div>

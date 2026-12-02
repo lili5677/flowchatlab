@@ -7,6 +7,7 @@ use App\Models\ActivityLog;
 use App\Models\User;
 use App\Services\KeterampilanBankService;
 use App\Services\KeterampilanChecker;
+use App\Services\KeterampilanGraphBuilder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,7 +17,8 @@ class QuizKeterampilanController extends Controller
 {
     public function __construct(
         protected KeterampilanBankService $bankService,
-        protected KeterampilanChecker $checker
+        protected KeterampilanChecker $checker,
+        protected KeterampilanGraphBuilder $graphBuilder
     ) {}
 
     /**
@@ -149,23 +151,42 @@ class QuizKeterampilanController extends Controller
             return redirect()->route('quiz.keterampilan.tugas');
         }
 
-        $jawabanSiswa = $request->input('jawaban', []);
-        if (! is_array($jawabanSiswa)) {
-            $jawabanSiswa = [];
+        if ($request->filled('graph_json')) {
+            $siswaGraph = json_decode((string) $request->input('graph_json'), true);
+            if (! is_array($siswaGraph)) {
+                $siswaGraph = ['nodes' => [], 'edges' => []];
+            }
+
+            $kunciGraph = (! empty($currentTask['graph_kunci']) && ! empty($currentTask['graph_kunci']['nodes']))
+                ? $currentTask['graph_kunci']
+                : $this->graphBuilder->fromLangkah($currentTask['langkah'] ?? []);
+
+            $evaluasi = $this->checker->checkGraph(
+                $kunciGraph,
+                $siswaGraph,
+                $currentTask['feedback_benar'] ?? null,
+                $currentTask['feedback_salah'] ?? null
+            );
+
+            $quiz['results'][$currentIndex] = $evaluasi;
+            $quiz['user_answers'][$currentIndex] = $siswaGraph;
+        } else {
+            $jawabanSiswa = $request->input('jawaban', []);
+            if (! is_array($jawabanSiswa)) {
+                $jawabanSiswa = [];
+            }
+
+            $kunciLangkah = $currentTask['langkah'] ?? [];
+            $evaluasi = $this->checker->check(
+                $kunciLangkah,
+                $jawabanSiswa,
+                $currentTask['feedback_benar'] ?? null,
+                $currentTask['feedback_salah'] ?? null
+            );
+
+            $quiz['results'][$currentIndex] = $evaluasi;
+            $quiz['user_answers'][$currentIndex] = $jawabanSiswa;
         }
-
-        // Check and evaluate server-side
-        $kunciLangkah = $currentTask['langkah'] ?? [];
-        $evaluasi = $this->checker->check(
-            $kunciLangkah,
-            $jawabanSiswa,
-            $currentTask['feedback_benar'] ?? null,
-            $currentTask['feedback_salah'] ?? null
-        );
-
-        // Save to session
-        $quiz['results'][$currentIndex] = $evaluasi;
-        $quiz['user_answers'][$currentIndex] = $jawabanSiswa;
 
         $request->session()->put('quiz_keterampilan', $quiz);
 

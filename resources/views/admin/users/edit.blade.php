@@ -63,7 +63,6 @@
                 </label>
                 <select name="role" id="role" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-400 focus:outline-none bg-white">
                     <option value="siswa" {{ old('role', $user->role) === 'siswa' ? 'selected' : '' }}>Siswa (Peserta Didik SMK)</option>
-                    <option value="guru" {{ old('role', $user->role) === 'guru' ? 'selected' : '' }}>Guru SMK (Pendidik)</option>
                     <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Administrator (Akses Penuh)</option>
                 </select>
             </div>

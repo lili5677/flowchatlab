@@ -14,7 +14,7 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/flowchart-editor.js'])
 
     <style>
         body {
@@ -445,6 +445,12 @@
                         <div class="recap-detail {{ $detailOpen ? 'open' : '' }}" id="recap-{{ $idx }}">
                             <div class="border-t border-slate-100 px-5 pt-4 pb-5 space-y-3">
 
+                                @if(($res['mode'] ?? '') === 'graph' && ! empty($res['siswa_graph']))
+                                    <div class="rounded-2xl border-2 border-slate-200 bg-[#FFFDF7] overflow-auto mb-3">
+                                        <div id="hasil-graph-paper-{{ $idx }}" class="min-w-[700px]"></div>
+                                    </div>
+                                @endif
+
                                 @forelse($evaluasiLangkah as $step)
                                 @php
                                     $simbolOk    = (bool) ($step['is_simbol_benar'] ?? false);
@@ -580,6 +586,46 @@
             panel.classList.toggle('open');
             chevron.classList.toggle('rotated');
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const hasilGraphs = [
+                @foreach($tasks as $idx => $task)
+                    @php $res = $results[$idx] ?? []; @endphp
+                    @if(($res['mode'] ?? '') === 'graph' && ! empty($res['siswa_graph']))
+                        {
+                            idx: {{ $idx }},
+                            graph: @json($res['siswa_graph']),
+                            evaluations: {
+                                node_evaluations: @json($res['node_evaluations'] ?? []),
+                                edge_evaluations: @json($res['edge_evaluations'] ?? []),
+                            }
+                        },
+                    @endif
+                @endforeach
+            ];
+
+            if (hasilGraphs.length === 0) return;
+
+            const initHasilGraphs = () => {
+                if (! window.FlowchartCanvasEditor) {
+                    setTimeout(initHasilGraphs, 40);
+                    return;
+                }
+                hasilGraphs.forEach((item) => {
+                    const el = document.getElementById('hasil-graph-paper-' + item.idx);
+                    if (! el) return;
+                    new window.FlowchartCanvasEditor({
+                        container: el,
+                        mode: 'readonly',
+                        height: 460,
+                        initialGraph: item.graph,
+                        evaluations: item.evaluations,
+                    });
+                });
+            };
+
+            initHasilGraphs();
+        });
     </script>
 </body>
 </html>

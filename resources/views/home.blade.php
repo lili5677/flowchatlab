@@ -467,7 +467,7 @@
                 <p class="text-xs text-slate-500 mb-1">{{ Auth::user()->email }}</p>
                 <p class="text-xs text-slate-600 font-semibold mb-2">{{ Auth::user()->school ?? 'Sekolah' }}</p>
                 <span class="{{ Auth::user()->isAdmin() ? 'bg-indigo-100 text-indigo-800' : 'bg-[#FEE3A2] text-[#9A3412]' }} font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
-                    {{ Auth::user()->isAdmin() ? 'Administrator' : (Auth::user()->role === 'guru' ? 'Guru / Pembimbing' : 'Siswa') }}
+                    {{ Auth::user()->isAdmin() ? 'Administrator' : 'Siswa' }}
                 </span>
 
                 <div class="grid grid-cols-2 gap-3 text-left bg-slate-50 p-3.5 rounded-2xl mb-4 border border-slate-200/80">

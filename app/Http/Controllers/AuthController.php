@@ -72,7 +72,7 @@ class AuthController extends Controller
             'school' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'same:password_confirmation'],
-            'role' => ['nullable', 'string', 'in:siswa,guru'],
+            'role' => ['nullable', 'string', 'in:siswa'],
             'terms' => ['accepted'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',

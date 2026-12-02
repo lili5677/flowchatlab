@@ -2,7 +2,7 @@
 
 @section('title', 'Tambah Pengguna Baru')
 @section('page-title', 'Tambah Pengguna Baru')
-@section('page-subtitle', 'Buat akun siswa, guru, atau administrator baru untuk Flowchart Lab.')
+@section('page-subtitle', 'Buat akun siswa atau administrator baru untuk Flowchart Lab.')
 
 @section('header-actions')
     <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
@@ -65,7 +65,6 @@
                 </label>
                 <select name="role" id="role" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-400 focus:outline-none bg-white">
                     <option value="siswa" {{ old('role') === 'siswa' ? 'selected' : '' }}>Siswa (Peserta Didik SMK)</option>
-                    <option value="guru" {{ old('role') === 'guru' ? 'selected' : '' }}>Guru SMK (Pendidik)</option>
                     <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator (Akses Penuh)</option>
                 </select>
             </div>

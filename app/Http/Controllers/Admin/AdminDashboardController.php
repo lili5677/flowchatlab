@@ -7,7 +7,6 @@ use App\Models\ActivityLog;
 use App\Models\KeterampilanTask;
 use App\Models\Question;
 use App\Models\QuizAttempt;
-use App\Models\Simulation;
 use App\Models\User;
 use Illuminate\View\View;
 
@@ -21,7 +20,6 @@ class AdminDashboardController extends Controller
         // User statistics
         $totalUsers = User::count();
         $totalSiswa = User::where('role', 'siswa')->count();
-        $totalGuru = User::where('role', 'guru')->count();
         $totalAdmin = User::where('role', 'admin')->count();
 
         // Quiz Pengetahuan statistics
@@ -51,7 +49,6 @@ class AdminDashboardController extends Controller
         // Bank Soal & Content counts
         $totalQuestions = Question::count();
         $totalKeterampilanTasks = KeterampilanTask::count();
-        $totalSimulations = Simulation::count();
 
         // Recent activity logs
         $recentLogs = ActivityLog::with('user')
@@ -68,7 +65,6 @@ class AdminDashboardController extends Controller
             'stats' => [
                 'totalUsers' => $totalUsers,
                 'totalSiswa' => $totalSiswa,
-                'totalGuru' => $totalGuru,
                 'totalAdmin' => $totalAdmin,
                 'totalAttempts' => $totalAttempts,
                 'completedAttempts' => $completedAttempts,
@@ -85,7 +81,6 @@ class AdminDashboardController extends Controller
                 ],
                 'totalQuestions' => $totalQuestions,
                 'totalKeterampilanTasks' => $totalKeterampilanTasks,
-                'totalSimulations' => $totalSimulations,
             ],
             'topStudents' => $topStudents,
             'recentLogs' => $recentLogs,

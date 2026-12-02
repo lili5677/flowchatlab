@@ -24,14 +24,14 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-100">
             <div class="flex items-center gap-4">
                 <div class="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl shrink-0
-                    {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : ($user->isGuru() ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700') }}">
+                    {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : 'bg-sky-100 text-sky-700' }}">
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 </div>
                 <div>
                     <div class="flex items-center gap-3">
                         <h2 class="text-xl font-black text-slate-900">{{ $user->name }}</h2>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase
-                            {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : ($user->isGuru() ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700') }}">
+                            {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : 'bg-sky-100 text-sky-700' }}">
                             {{ $user->role_label }}
                         </span>
                     </div>

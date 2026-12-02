@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProgressController;
 use App\Http\Controllers\Admin\AdminQuizKeterampilanController;
 use App\Http\Controllers\Admin\AdminQuizPengetahuanController;
-use App\Http\Controllers\Admin\AdminSimulationController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
@@ -87,9 +86,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Manajemen Quiz Keterampilan
     Route::resource('quiz-keterampilan', AdminQuizKeterampilanController::class);
-
-    // Manajemen Simulasi
-    Route::resource('simulasi', AdminSimulationController::class);
 
     // Progress Siswa & Statistik
     Route::get('/progress', [AdminProgressController::class, 'index'])->name('progress.index');

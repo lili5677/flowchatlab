@@ -310,4 +310,54 @@ class AdminFeatureTest extends TestCase
         $response->assertSee('id="admin-sidebar-toggle"', false);
         $response->assertSee('id="admin-sidebar-backdrop"', false);
     }
+
+    public function test_guru_role_is_removed_from_admin_and_registration(): void
+    {
+        $admin = $this->createAdmin();
+        $siswa = $this->createSiswa();
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertStatus(200)
+            ->assertDontSee('Total Guru');
+
+        $this->actingAs($admin)->get(route('admin.users.index'))
+            ->assertStatus(200)
+            ->assertDontSee('Guru SMK')
+            ->assertDontSee('role=guru');
+
+        $this->actingAs($admin)->get(route('admin.users.create'))
+            ->assertStatus(200)
+            ->assertDontSee('Guru SMK (Pendidik)')
+            ->assertDontSee('value="guru"', false);
+
+        $this->actingAs($admin)->get(route('admin.users.edit', $siswa->id))
+            ->assertStatus(200)
+            ->assertDontSee('Guru SMK (Pendidik)')
+            ->assertDontSee('value="guru"', false);
+
+        $this->actingAs($admin)->post(route('admin.users.store'), [
+            'name' => 'Test Guru',
+            'email' => 'guru@smk.sch.id',
+            'password' => 'secret1234',
+            'role' => 'guru',
+        ])->assertSessionHasErrors('role');
+
+        $this->actingAs($admin)->put(route('admin.users.update', $siswa->id), [
+            'name' => $siswa->name,
+            'email' => $siswa->email,
+            'role' => 'guru',
+        ])->assertSessionHasErrors('role');
+
+        auth()->logout();
+
+        $this->post(route('register'), [
+            'name' => 'Daftar Guru',
+            'school' => 'SMKN 1',
+            'email' => 'daftarguru@smk.sch.id',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'role' => 'guru',
+            'terms' => '1',
+        ])->assertSessionHasErrors('role');
+    }
 }

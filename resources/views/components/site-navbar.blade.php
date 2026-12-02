@@ -110,7 +110,7 @@
                                     </span>
                                 @else
                                     <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                                        {{ Auth::user()->role === 'guru' ? 'Guru' : 'Siswa' }}
+                                        Siswa
                                     </span>
                                 @endif
                             </div>
@@ -153,7 +153,7 @@
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold {{ $roleBadgeClass }}">
-                                            {{ Auth::user()->role === 'guru' ? 'Guru Pembimbing' : 'Siswa' }}
+                                            Siswa
                                         </span>
                                     @endif
                                 </div>
@@ -229,7 +229,7 @@
                 <div class="min-w-0">
                     <div class="font-extrabold text-sm text-slate-900 truncate">{{ Auth::user()->name }}</div>
                     <span class="bg-[#FEE3A2] text-[#9A3412] font-black text-[9px] px-2 py-0.5 rounded uppercase tracking-wider inline-block mt-0.5">
-                        {{ Auth::user()->isAdmin() ? 'Administrator' : (Auth::user()->role === 'guru' ? 'Guru' : 'Siswa') }}
+                        {{ Auth::user()->isAdmin() ? 'Administrator' : 'Siswa' }}
                     </span>
                 </div>
                 @if(Auth::user()->isAdmin())

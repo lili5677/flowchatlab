@@ -23,8 +23,9 @@ class SubmitKeterampilanRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'graph_json' => ['nullable', 'string'],
             'jawaban' => ['nullable', 'array'],
-            'jawaban.*.teks' => ['required', 'string'],
+            'jawaban.*.teks' => ['required_with:jawaban', 'string'],
             'jawaban.*.simbol' => ['nullable', 'string', 'in:T,P,IO,D,t,p,io,d'],
         ];
     }
@@ -38,7 +39,7 @@ class SubmitKeterampilanRequest extends FormRequest
     {
         return [
             'jawaban.array' => 'Data jawaban harus berupa daftar langkah.',
-            'jawaban.*.teks.required' => 'Teks langkah tidak boleh kosong.',
+            'jawaban.*.teks.required_with' => 'Teks langkah tidak boleh kosong.',
             'jawaban.*.simbol.in' => 'Bentuk simbol tidak valid.',
         ];
     }

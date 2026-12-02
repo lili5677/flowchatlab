@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <!-- Styles & Scripts via Vite -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/flowchart-editor.js'])
 
     <style>
         body {
@@ -515,15 +515,62 @@
                 </div>
             </div>
 
-            <!-- ================= 5. DUA KOLOM: DAFTAR LANGKAH & KANVAS ================= -->
+            <!-- ================= 5. DUA KOLOM: PALET & LANGKAH + KANVAS DRAW.IO ================= -->
             <div class="quiz-workspace-grid">
 
-                <!-- ================= KOLOM KIRI: DAFTAR LANGKAH SOAL ================= -->
-                <div class="bg-white rounded-[28px] p-5 sm:p-6 shadow-xl shadow-amber-950/5 border border-white space-y-4 min-w-0">
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <!-- ================= KOLOM KIRI: PALET SIMBOL & DAFTAR LANGKAH ================= -->
+                <div class="bg-white rounded-[28px] p-5 sm:p-6 shadow-xl shadow-amber-950/5 border border-white space-y-5 min-w-0">
+
+                    @if(! $isSubmitted)
+                        <!-- Palet Simbol Draw.io -->
+                        <div class="space-y-3 pb-4 border-b border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-black text-slate-900 text-sm">1. Palet Simbol Flowchart</h3>
+                                    <p class="text-[11px] text-slate-500">Seret simbol ke kanvas (atau klik untuk menambah)</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div draggable="true"
+                                     data-palette-symbol="T"
+                                     onclick="studentAddSymbol('T')"
+                                     class="student-palette-item p-3 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 cursor-grab active:cursor-grabbing flex flex-col items-center text-center gap-1 transition select-none shadow-2xs">
+                                    <span class="px-3.5 py-1 rounded-full bg-amber-300 border border-amber-500 text-[10px] font-black text-slate-900">Terminator</span>
+                                    <span class="text-[10px] font-bold text-slate-600">Mulai / Selesai</span>
+                                </div>
+
+                                <div draggable="true"
+                                     data-palette-symbol="IO"
+                                     onclick="studentAddSymbol('IO')"
+                                     class="student-palette-item p-3 rounded-2xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-grab active:cursor-grabbing flex flex-col items-center text-center gap-1 transition select-none shadow-2xs">
+                                    <span class="px-3.5 py-1 bg-slate-900 text-white text-[10px] font-black rounded-sm -skew-x-12"><span class="inline-block skew-x-12">Input/Output</span></span>
+                                    <span class="text-[10px] font-bold text-slate-600">Baca / Cetak</span>
+                                </div>
+
+                                <div draggable="true"
+                                     data-palette-symbol="P"
+                                     onclick="studentAddSymbol('P')"
+                                     class="student-palette-item p-3 rounded-2xl border-2 border-sky-300 bg-sky-50 hover:bg-sky-100 cursor-grab active:cursor-grabbing flex flex-col items-center text-center gap-1 transition select-none shadow-2xs">
+                                    <span class="px-3.5 py-1 rounded-md bg-sky-200 border border-sky-500 text-[10px] font-black text-sky-950">Proses</span>
+                                    <span class="text-[10px] font-bold text-slate-600">Hitung / Aksi</span>
+                                </div>
+
+                                <div draggable="true"
+                                     data-palette-symbol="D"
+                                     onclick="studentAddSymbol('D')"
+                                     class="student-palette-item p-3 rounded-2xl border-2 border-orange-300 bg-orange-50 hover:bg-orange-100 cursor-grab active:cursor-grabbing flex flex-col items-center text-center gap-1 transition select-none shadow-2xs">
+                                    <span class="px-3 py-1 bg-amber-100 border border-amber-500 text-[10px] font-black text-amber-900 rounded-md">◇ Keputusan</span>
+                                    <span class="text-[10px] font-bold text-slate-600">Cabang Ya / Tidak</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                         <div>
-                            <h3 class="font-black text-slate-900 text-sm">Daftar Langkah Soal</h3>
-                            <p class="text-[11px] text-slate-500">Klik tombol (+) untuk memasang ke kanvas</p>
+                            <h3 class="font-black text-slate-900 text-sm">{{ $isSubmitted ? 'Daftar Langkah Soal' : '2. Label Langkah Soal' }}</h3>
+                            <p class="text-[11px] text-slate-500">{{ $isSubmitted ? 'Langkah yang tersedia pada soal' : 'Seret ke simbol di kanvas atau klik untuk menempelkan' }}</p>
                         </div>
                         <span class="bg-slate-100 text-slate-800 text-[10px] font-black px-3 py-1 rounded-full">
                             {{ count($shuffledSteps) }} Langkah
@@ -538,9 +585,10 @@
                                 $cleanDisplayTeks = ucfirst(preg_replace('/^(ya|tidak)\s*:\s*/i', '', $teksStep));
                                 $isInstalled = false;
                                 if ($isSubmitted && $result) {
-                                    foreach ($savedAnswer as $ans) {
+                                    $evalSource = $result['evaluasi_langkah'] ?? [];
+                                    foreach ($evalSource as $ans) {
                                         $ansClean = ucfirst(preg_replace('/^(ya|tidak)\s*:\s*/i', '', $ans['teks'] ?? ''));
-                                        if (($ans['teks'] ?? '') === $teksStep || $ansClean === $cleanDisplayTeks) {
+                                        if (mb_strtolower($ans['teks'] ?? '') === mb_strtolower($teksStep) || mb_strtolower($ansClean) === mb_strtolower($cleanDisplayTeks)) {
                                             $isInstalled = true;
                                             break;
                                         }
@@ -549,11 +597,11 @@
                             @endphp
 
                             <div id="pool-item-{{ $index }}"
+                                 draggable="{{ $isSubmitted ? 'false' : 'true' }}"
                                  data-step-index="{{ $index }}"
-                                 data-step-text="{{ $teksStep }}"
-                                 data-clean-text="{{ $cleanDisplayTeks }}"
-                                 onclick="{{ $isSubmitted ? '' : 'installStep(' . $index . ')' }}"
-                                 class="p-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/70 transition select-none flex items-center justify-between gap-3 {{ $isSubmitted ? 'opacity-40 cursor-not-allowed' : 'hover:border-amber-400 hover:bg-amber-50/50 cursor-pointer group shadow-2xs hover:-translate-y-0.5' }} {{ $isInstalled ? 'opacity-35 pointer-events-none bg-slate-100 text-slate-400' : '' }}">
+                                 data-step-text="{{ $cleanDisplayTeks }}"
+                                 onclick="{{ $isSubmitted ? '' : 'assignPoolStepToCanvas(' . $index . ')' }}"
+                                 class="step-pool-item p-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 transition select-none flex items-center justify-between gap-3 {{ $isSubmitted ? 'opacity-60 cursor-default' : 'hover:border-amber-400 hover:bg-amber-50/60 cursor-pointer group shadow-2xs' }} {{ $isInstalled ? 'opacity-45 bg-slate-100 text-slate-400' : '' }}">
                                  
                                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
                                     <span class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-black flex items-center justify-center shrink-0 shadow-2xs">
@@ -565,11 +613,13 @@
                                 </div>
 
                                 @if(! $isSubmitted)
-                                    <button type="button" 
-                                            aria-label="Pasang langkah: {{ $cleanDisplayTeks }}"
-                                            class="w-7 h-7 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center font-black text-sm shrink-0 transition group-hover:scale-105 shadow-2xs">
-                                        +
-                                    </button>
+                                    <span id="pool-badge-{{ $index }}" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 shrink-0 transition">
+                                        Pasang
+                                    </span>
+                                @elseif($isInstalled)
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 shrink-0">
+                                        ✓
+                                    </span>
                                 @endif
                             </div>
                         @endforeach
@@ -584,273 +634,118 @@
                         <ul class="text-[11px] text-slate-600 space-y-1.5 leading-relaxed font-medium">
                             <li class="flex items-start gap-1.5">
                                 <span class="text-emerald-600 font-bold">•</span>
-                                <span><strong>Lengkap:</strong> Seluruh {{ count($shuffledSteps) }} langkah terpasang tanpa tertinggal.</span>
+                                <span><strong>Lengkap:</strong> Seluruh {{ count($shuffledSteps) }} langkah terpasang dengan labelnya.</span>
                             </li>
                             <li class="flex items-start gap-1.5">
                                 <span class="text-emerald-600 font-bold">•</span>
-                                <span><strong>Simbol Tepat:</strong> Pemilihan simbol sesuai standar ANSI/ISO (bobot 50%).</span>
+                                <span><strong>Simbol Tepat:</strong> Pemilihan bentuk simbol standar ANSI/ISO (bobot 50%).</span>
                             </li>
                             <li class="flex items-start gap-1.5">
                                 <span class="text-emerald-600 font-bold">•</span>
-                                <span><strong>Urutan Tepat:</strong> Alur sekuensial tidak menurun (bobot 50%).</span>
+                                <span><strong>Alur &amp; Cabang Ya/Tidak Tepat:</strong> Urutan panah serta cabang Ya dan Tidak dari Keputusan sesuai logika soal, bebas di posisi mana pun di layar (bobot 50%).</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- ================= KOLOM KANAN: KANVAS PERAKITAN ALUR ================= -->
+                <!-- ================= KOLOM KANAN: KANVAS DRAW.IO ================= -->
                 <div class="bg-white rounded-[28px] p-5 sm:p-6 shadow-xl shadow-amber-950/5 border border-white space-y-4 min-w-0">
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="font-black text-slate-900 text-sm">Kanvas Perakitan Alur Diagram</h3>
-                            <p class="text-[11px] text-slate-500">Pilih bentuk simbol dan tata urutan langkah dari atas ke bawah</p>
+                            <h3 class="font-black text-slate-900 text-sm">Kanvas Diagram Flowchart</h3>
+                            <p class="text-[11px] text-slate-500">
+                                {{ $isSubmitted ? 'Tata letak diagram sesuai susunanmu beserta catatan koreksi langsung pada kanvas' : 'Tarik panah dari titik keluar bawah/samping simbol menuju titik masuk atas simbol berikutnya' }}
+                            </p>
                         </div>
 
                         @if(! $isSubmitted)
-                            <button type="button" onclick="clearCanvas()" aria-label="Reset Susunan Kanvas" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-full border border-slate-200 transition cursor-pointer flex items-center gap-1">
-                                <span>🔄</span>
-                                <span>Reset Susunan</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="studentCanvas?.zoomOut()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" title="Perkecil">−</button>
+                                <button type="button" onclick="studentCanvas?.resetZoom()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 cursor-pointer">100%</button>
+                                <button type="button" onclick="studentCanvas?.zoomIn()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" title="Perbesar">+</button>
+                                <button type="button" onclick="clearCanvas()" aria-label="Reset Susunan Kanvas" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-full border border-slate-200 transition cursor-pointer flex items-center gap-1">
+                                    <span>🔄</span>
+                                    <span>Reset Kanvas</span>
+                                </button>
+                            </div>
                         @endif
                     </div>
+
+                    @if(! $isSubmitted)
+                        <!-- Inspector Bar for Selected Symbol -->
+                        <div id="student-inspector-bar" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+                            <div id="student-inspector-empty" class="text-xs text-slate-600 font-medium flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold text-[10px]">TIPS</span>
+                                <span>Seret simbol dari Palet ke kanvas, klik simbol untuk memilih label langkah, lalu tarik panah antar titik sambung (<strong class="text-emerald-700">Ya</strong> / <strong class="text-rose-600">Tidak</strong> pada Keputusan).</span>
+                            </div>
+                            <div id="student-inspector-active" class="hidden flex flex-wrap items-center gap-2.5">
+                                <span class="text-[11px] font-black text-slate-700 uppercase tracking-wider">Simbol Terpilih:</span>
+                                <select id="student-node-symbol"
+                                        onchange="if(selectedStudentNodeId) studentCanvas?.updateNodeSymbol(selectedStudentNodeId, this.value)"
+                                        class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                    <option value="T">⬭ Terminator</option>
+                                    <option value="IO">▱ Input/Output</option>
+                                    <option value="P">▭ Proses</option>
+                                    <option value="D">◇ Keputusan (Ya / Tidak)</option>
+                                </select>
+                                <select id="student-node-label-select"
+                                        onchange="if(selectedStudentNodeId) studentCanvas?.updateNodeText(selectedStudentNodeId, this.value)"
+                                        class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                    <option value="">-- Pilih Teks Langkah Soal --</option>
+                                </select>
+                                <button type="button" onclick="studentCanvas?.removeSelectedNode()"
+                                        class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold transition cursor-pointer">
+                                    ✕ Hapus
+                                </button>
+                            </div>
+                        </div>
+                    @endif
 
                     <!-- Canvas Area -->
-                    <div id="canvas-container" class="min-h-[380px] p-4 sm:p-6 rounded-3xl bg-[#FFFDF7] border-2 border-dashed border-[#FBD688] flex flex-col items-center justify-start space-y-1.5">
-                        
-                        @if($isSubmitted && $result)
-                            <!-- Submitted Render with Real Geometric Flowchart Shapes -->
-                            @if(empty($result['evaluasi_langkah']))
-                                <div class="py-16 text-center text-xs text-slate-400 font-medium">
-                                    Tidak ada langkah yang terpasang pada kanvas saat dikirim.
-                                </div>
-                            @else
-                                @php
-                                    $renderEvalNode = function($eval, $idx) {
-                                        $sym = $eval['simbol_siswa'];
-                                        $isSymbolOk = (bool) ($eval['is_simbol_benar'] ?? false);
-                                        $isOrderOk = array_key_exists('is_urutan_benar', $eval)
-                                            ? (bool) $eval['is_urutan_benar']
-                                            : ! ($eval['is_salah'] ?? false);
-                                        $isWrong = ! $isSymbolOk || ! $isOrderOk;
-                                        $stepNumStr = sprintf('%02d', $idx + 1);
-                                        $cleanText = html_entity_decode(html_entity_decode($eval['teks'], ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                                        $displayClean = ucfirst(preg_replace('/^(ya|tidak)\s*:\s*/i', '', $cleanText));
-                                        $escapedText = e($displayClean);
-
-                                        $simbolPill = $isSymbolOk
-                                            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✓</span><span>Simbol Tepat</span></span>'
-                                            : '<span class="px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✕</span><span>Simbol Tidak Tepat</span></span>';
-
-                                        $letakPill = $isOrderOk
-                                            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✓</span><span>Letak Tepat</span></span>'
-                                            : '<span class="px-2.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-black shadow-xs inline-flex items-center gap-1"><span>✕</span><span>Peletakan Salah</span></span>';
-
-                                        $statusPill = $simbolPill.' '.$letakPill;
-
-                                        $nodeHtml = '';
-                                        if ($sym === 'T') {
-                                            $nodeHtml = '<div class="flow-node-T '.($isWrong ? 'ring-4 ring-rose-400 !border-rose-600' : 'ring-4 ring-emerald-400 !border-emerald-600').'"><span class="text-sm sm:text-base font-black text-slate-950">'.$escapedText.'</span></div>';
-                                        } elseif ($sym === 'IO') {
-                                            $nodeHtml = '<div class="flow-node-IO '.($isWrong ? 'ring-4 ring-rose-400 !border-rose-500' : 'ring-4 ring-emerald-400 !border-emerald-500').'"><div class="flow-unskew"><span class="text-amber-400 text-sm font-black shrink-0">[→]</span><span class="text-sm sm:text-base font-black text-white">'.$escapedText.'</span></div></div>';
-                                        } elseif ($sym === 'D') {
-                                            $stateClass = $isWrong ? 'is-wrong' : 'is-correct';
-                                            $nodeHtml = '
-                                                <div class="flow-node-D '.$stateClass.'">
-                                                    <svg class="flow-diamond-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                                        <polygon class="flow-diamond-polygon" points="50,3 97,50 50,97 3,50" />
-                                                    </svg>
-                                                    <div class="flow-diamond-content">
-                                                        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black mb-1.5 shadow-2xs">
-                                                            <span>◇</span>
-                                                            <span>Simbol Keputusan (Kondisi Logika)</span>
-                                                        </div>
-                                                        <div class="text-xs sm:text-[14px] font-black text-slate-900 px-2 leading-snug">
-                                                            '.$escapedText.'
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            ';
-                                        } elseif ($sym === 'P') {
-                                            $nodeHtml = '<div class="flow-node-P '.($isWrong ? 'ring-4 ring-rose-400 !border-rose-500' : 'ring-4 ring-emerald-400 !border-emerald-500').'"><div class="text-[10px] font-black text-sky-700 uppercase tracking-wider mb-1">▭ Proses Logika</div><span class="text-sm sm:text-base font-black text-sky-950">'.$escapedText.'</span></div>';
-                                        } else {
-                                            $nodeHtml = '<div class="flow-node-empty ring-4 ring-rose-400 !border-rose-400"><span class="text-xs font-black text-rose-600 mb-1">⚠️ Belum Pilih Simbol</span><span class="text-sm font-bold text-slate-800">'.$escapedText.'</span></div>';
-                                        }
-
-                                        return '
-                                            <div class="flow-item-wrapper w-full flex flex-col items-center">
-                                                <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2 z-10">
-                                                    <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center shadow-xs">'.$stepNumStr.'</span>
-                                                    '.$statusPill.'
-                                                </div>
-                                                '.$nodeHtml.'
-                                            </div>
-                                        ';
-                                    };
-
-                                    $hasBranching = false;
-                                    $dEval = null;
-                                    $dIndex = null;
-                                    $yaEval = null;
-                                    $yaIndex = null;
-                                    $tidakEval = null;
-                                    $tidakIndex = null;
-                                    $preEvals = [];
-                                    $postEvals = [];
-
-                                    foreach($result['evaluasi_langkah'] as $idx => $eval) {
-                                        $t = strtolower($eval['teks'] ?? '');
-                                        if (str_starts_with($t, 'ya:') || str_starts_with($t, 'ya :')) {
-                                            $hasBranching = true;
-                                            $yaEval = $eval;
-                                            $yaIndex = $idx;
-                                        } elseif (str_starts_with($t, 'tidak:') || str_starts_with($t, 'tidak :')) {
-                                            $hasBranching = true;
-                                            $tidakEval = $eval;
-                                            $tidakIndex = $idx;
-                                        } elseif (str_starts_with($t, 'apakah') || str_contains($t, '?') || ($eval['simbol_kunci'] ?? '') === 'D') {
-                                            if ($dEval === null) {
-                                                $dEval = $eval;
-                                                $dIndex = $idx;
-                                            }
-                                        }
-                                    }
-
-                                    if ($hasBranching) {
-                                        foreach($result['evaluasi_langkah'] as $idx => $eval) {
-                                            if ($idx === $dIndex || $idx === $yaIndex || $idx === $tidakIndex) {
-                                                continue;
-                                            }
-                                            if ($dIndex !== null && $idx < $dIndex) {
-                                                $preEvals[] = ['eval' => $eval, 'idx' => $idx];
-                                            } else {
-                                                $postEvals[] = ['eval' => $eval, 'idx' => $idx];
-                                            }
-                                        }
-                                    }
-                                @endphp
-
-                                @if($hasBranching)
-                                    {{-- 1. Pre-decision Steps --}}
-                                    @foreach($preEvals as $item)
-                                        {!! $renderEvalNode($item['eval'], $item['idx']) !!}
-                                        <div class="flow-connector-wrapper">
-                                            <div class="flow-connector-line"></div>
-                                            <div class="flow-connector-arrow"></div>
-                                        </div>
-                                    @endforeach
-
-                                    {{-- 2. Decision Step --}}
-                                    @if($dEval !== null)
-                                        {!! $renderEvalNode($dEval, $dIndex) !!}
-                                    @endif
-
-                                    {{-- 3. Branch Splitter Connector --}}
-                                    <div class="branch-splitter-wrapper">
-                                        <div class="flow-connector-line" style="height: 14px;"></div>
-                                        <div class="branch-crossbar-row">
-                                            <div class="branch-crossbar-line"></div>
-                                            <div class="branch-arm">
-                                                <span class="px-3.5 py-1 rounded-full bg-emerald-500 text-white font-black text-xs shadow-md border-2 border-white ring-2 ring-emerald-400">
-                                                    Ya (True)
-                                                </span>
-                                                <div class="flow-connector-line" style="height: 14px; margin-top: 4px;"></div>
-                                                <div class="flow-connector-arrow"></div>
-                                            </div>
-                                            <div class="branch-arm">
-                                                <span class="px-3.5 py-1 rounded-full bg-rose-500 text-white font-black text-xs shadow-md border-2 border-white ring-2 ring-rose-400">
-                                                    Tidak (False)
-                                                </span>
-                                                <div class="flow-connector-line" style="height: 14px; margin-top: 4px;"></div>
-                                                <div class="flow-connector-arrow"></div>
-                                            </div>
-                                        </div>
+                    @if($isSubmitted && $result)
+                        @if(($result['mode'] ?? '') === 'graph' && ! empty($result['siswa_graph']))
+                            <div class="rounded-3xl border-2 border-amber-300/70 bg-[#FFFDF7] overflow-auto">
+                                <div id="student-result-flowchart-paper" class="min-w-[740px]"></div>
+                            </div>
+                        @else
+                            <!-- Legacy Submitted Render Fallback -->
+                            <div id="canvas-container" class="min-h-[380px] p-4 sm:p-6 rounded-3xl bg-[#FFFDF7] border-2 border-dashed border-[#FBD688] flex flex-col items-center justify-start space-y-1.5">
+                                @if(empty($result['evaluasi_langkah']))
+                                    <div class="py-16 text-center text-xs text-slate-400 font-medium">
+                                        Tidak ada langkah yang terpasang pada kanvas saat dikirim.
                                     </div>
-
-                                    {{-- 4. 2-Column Branch Grid (Side-by-Side!) --}}
-                                    <div class="branch-grid my-2">
-                                        <div class="flex flex-col items-center justify-start w-full">
-                                            <div class="inline-flex items-center gap-1.5 px-3 py-1 mb-2 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-black uppercase tracking-wider shadow-2xs">
-                                                <span>OUTPUT BENAR (YA)</span>
-                                            </div>
-                                            @if($yaEval !== null)
-                                                {!! $renderEvalNode($yaEval, $yaIndex) !!}
-                                            @else
-                                                <div class="w-full p-4 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50 text-center text-xs font-bold text-rose-700">
-                                                    Langkah cabang Ya tidak terpasang
-                                                </div>
-                                            @endif
-                                        </div>
-                                        <div class="flex flex-col items-center justify-start w-full">
-                                            <div class="inline-flex items-center gap-1.5 px-3 py-1 mb-2 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-[10px] font-black uppercase tracking-wider shadow-2xs">
-                                                <span>OUTPUT LAIN (TIDAK)</span>
-                                            </div>
-                                            @if($tidakEval !== null)
-                                                {!! $renderEvalNode($tidakEval, $tidakIndex) !!}
-                                            @else
-                                                <div class="w-full p-4 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50 text-center text-xs font-bold text-rose-700">
-                                                    Langkah cabang Tidak tidak terpasang
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-
-                                    {{-- 5. Branch Merge Connector --}}
-                                    <div class="branch-merge-wrapper">
-                                        <div class="branch-merge-row">
-                                            <div class="flow-connector-line" style="height: 20px;"></div>
-                                            <div class="flow-connector-line" style="height: 20px;"></div>
-                                            <div class="branch-merge-line"></div>
-                                        </div>
-                                        <div class="flow-connector-line" style="height: 16px;"></div>
-                                        <div class="flow-connector-arrow"></div>
-                                    </div>
-
-                                    {{-- 6. Post-branch Steps (e.g. Selesai) --}}
-                                    @foreach($postEvals as $pIdx => $item)
-                                        {!! $renderEvalNode($item['eval'], $item['idx']) !!}
-                                        @if(! $loop->last)
-                                            <div class="flow-connector-wrapper">
-                                                <div class="flow-connector-line"></div>
-                                                <div class="flow-connector-arrow"></div>
-                                            </div>
-                                        @endif
-                                    @endforeach
-
                                 @else
-                                    {{-- Linear Flowchart (e.g. Level 1 Tasks) --}}
                                     @foreach($result['evaluasi_langkah'] as $idx => $eval)
-                                        {!! $renderEvalNode($eval, $idx) !!}
-                                        @if(! $loop->last)
-                                            <div class="flow-connector-wrapper">
-                                                <div class="flow-connector-line"></div>
-                                                <div class="flow-connector-arrow"></div>
+                                        @php
+                                            $isSymbolOk = (bool) ($eval['is_simbol_benar'] ?? false);
+                                            $isOrderOk = array_key_exists('is_urutan_benar', $eval) ? (bool) $eval['is_urutan_benar'] : ! ($eval['is_salah'] ?? false);
+                                        @endphp
+                                        <div class="w-full max-w-md p-3.5 rounded-2xl border {{ ($isSymbolOk && $isOrderOk) ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300' }} space-y-1.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-xs font-extrabold text-slate-900">{{ $idx + 1 }}. {{ $eval['teks'] }}</span>
+                                                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white border border-slate-200">{{ $eval['simbol_siswa'] ?: '?' }}</span>
                                             </div>
-                                        @endif
+                                            <div class="flex flex-wrap gap-1.5">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black {{ $isSymbolOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
+                                                    {{ $isSymbolOk ? '✓ Simbol Tepat' : '✕ Simbol Tidak Tepat' }}
+                                                </span>
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black {{ $isOrderOk ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900' }}">
+                                                    {{ $isOrderOk ? '✓ Letak Tepat' : '✕ Peletakan Salah' }}
+                                                </span>
+                                            </div>
+                                        </div>
                                     @endforeach
                                 @endif
-                            @endif
-
-                        @else
-                            <!-- Empty Canvas State -->
-                            <div id="canvas-empty-state" class="py-20 text-center text-slate-400">
-                                <div class="text-4xl mb-2">🎯</div>
-                                <div class="text-sm font-extrabold text-slate-700">Kanvas Perakitan Alur Masih Kosong</div>
-                                <div class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">
-                                    Klik tombol <span class="font-bold text-emerald-700">(+)</span> pada daftar langkah di sebelah kiri untuk memasangnya ke diagram alir.
-                                </div>
                             </div>
-
-                            <!-- Dynamic Blocks Wrapper -->
-                            <div id="canvas-blocks-wrapper" class="w-full flex flex-col items-center space-y-1.5 hidden"></div>
                         @endif
+                    @else
+                        <div class="rounded-3xl border-2 border-dashed border-[#FBD688] bg-[#FFFDF7] overflow-auto">
+                            <div id="student-flowchart-paper" class="min-w-[740px]"></div>
+                        </div>
 
-                    </div>
-
-                    <!-- Hidden Form for Submission -->
-                    @if(! $isSubmitted)
                         <form id="quiz-submit-form" action="{{ route('quiz.keterampilan.submit') }}" method="POST">
                             @csrf
-                            <div id="hidden-inputs-wrapper"></div>
+                            <input type="hidden" name="graph_json" id="student-graph-json-input" value='{"nodes":[],"edges":[]}'>
                         </form>
                     @endif
                 </div>
@@ -881,7 +776,7 @@
                     <!-- Koreksi Evaluasi / Feedback Pembahasan -->
                     <div class="p-4 rounded-2xl {{ $result['is_semua_benar'] ? 'bg-emerald-50/80 border border-emerald-200' : 'bg-rose-50/80 border border-rose-200' }} space-y-2">
                         <div class="text-xs font-black {{ $result['is_semua_benar'] ? 'text-emerald-800' : 'text-rose-800' }}">
-                            {{ $result['is_semua_benar'] ? '🎉 Catatan Penilaian: Sempurna' : '⚠️ Catatan Evaluasi Jawaban:' }}
+                            {{ $result['is_semua_benar'] ? '🎉 Catatan Penilaian: Sempurna' : '⚠️ Catatan Koreksi & Feedback Perbaikan:' }}
                         </div>
                         <ul class="space-y-1.5 text-xs sm:text-[13px] font-semibold leading-relaxed {{ $result['is_semua_benar'] ? 'text-emerald-700' : 'text-rose-700' }}">
                             @foreach($result['pesan'] as $pesan)
@@ -892,9 +787,17 @@
                             @endforeach
                         </ul>
                     </div>
-                </div>
-            @endif
 
+                    @if(! $result['is_semua_benar'] && ! empty($result['feedback_kustom']))
+                        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
+                            <div class="text-xs font-black text-amber-900">💡 Catatan Pembahasan Soal:</div>
+                            <p class="text-xs sm:text-[13px] font-medium text-amber-900 leading-relaxed">
+                                {!! nl2br(e($result['feedback_kustom'])) !!}
+                            </p>
+                        </div>
+                    @endif
+                    </div>
+            @endif
             <!-- ================= 7. BILAH AKSI BAWAH ================= -->
             <div class="bg-white rounded-[24px] p-4 sm:p-5 shadow-xl shadow-amber-950/10 border border-white flex flex-col sm:flex-row items-center {{ $isSubmitted ? 'justify-end' : 'justify-between' }} gap-4">
                 
@@ -938,700 +841,123 @@
 
     @if(! $isSubmitted)
         <script>
-            // Enriched pool steps from server (clean actions without giveaway prefixes)
             const rawPoolSteps = [
                 @foreach($shuffledSteps as $sIdx => $s)
                     @php
                         $rawTeks = $s['teks'];
                         $cleanTeks = ucfirst(preg_replace('/^(ya|tidak)\s*:\s*/i', '', $rawTeks));
-                        $actionTeks = preg_replace('/^(ya|tidak)\s*:\s*/i', '', $rawTeks);
-                        $isBranchCandidate = (bool) preg_match('/^(ya|tidak)\s*:\s*/i', $rawTeks);
                     @endphp
                     {
                         poolIndex: {{ $sIdx }},
                         rawTeks: @json($rawTeks),
-                        cleanTeks: @json($cleanTeks),
-                        actionTeks: @json($actionTeks),
-                        isBranch: {{ $isBranchCandidate ? 'true' : 'false' }}
+                        cleanTeks: @json($cleanTeks)
                     },
                 @endforeach
             ];
 
-            const taskHasBranching = {{ (collect($currentTask['langkah'])->contains(fn($l) => str_starts_with(strtolower($l['teks']), 'ya:') || str_starts_with(strtolower($l['teks']), 'tidak:'))) ? 'true' : 'false' }};
+            let studentCanvas = null;
+            let selectedStudentNodeId = null;
 
-            // Master canvas state
-            let linearSteps = [];
-            let branchYaStep = null;    // { poolIndex, cleanTeks, actionTeks, rawTeks, simbol }
-            let branchTidakStep = null; // { poolIndex, cleanTeks, actionTeks, rawTeks, simbol }
-
-            function dimPoolItem(poolIndex) {
-                const el = document.getElementById('pool-item-' + poolIndex);
-                if (el) el.classList.add('opacity-35', 'pointer-events-none', 'bg-slate-100', 'text-slate-400');
+            function normalizeLabel(str) {
+                return (str || '').trim().toLowerCase();
             }
 
-            function unDimPoolItem(poolIndex) {
-                const el = document.getElementById('pool-item-' + poolIndex);
-                if (el) el.classList.remove('opacity-35', 'pointer-events-none', 'bg-slate-100', 'text-slate-400');
+            function syncPoolAndInspector(graph) {
+                const nodes = graph?.nodes || [];
+                const usedSet = new Set(nodes.map(n => normalizeLabel(n.teks)).filter(Boolean));
+
+                // Update count label at bottom bar
+                const countLabel = document.getElementById('canvas-count-label');
+                if (countLabel) {
+                    const labelledCount = nodes.filter(n => (n.teks || '').trim() !== '').length;
+                    countLabel.innerText = labelledCount;
+                }
+
+                // Dim/mark pool items that are already placed on canvas
+                rawPoolSteps.forEach((step) => {
+                    const item = document.getElementById('pool-item-' + step.poolIndex);
+                    const badge = document.getElementById('pool-badge-' + step.poolIndex);
+                    const isUsed = usedSet.has(normalizeLabel(step.cleanTeks)) || usedSet.has(normalizeLabel(step.rawTeks));
+
+                    if (item) {
+                        if (isUsed) {
+                            item.classList.add('opacity-45', 'bg-slate-100', 'text-slate-400');
+                        } else {
+                            item.classList.remove('opacity-45', 'bg-slate-100', 'text-slate-400');
+                        }
+                    }
+                    if (badge) {
+                        if (isUsed) {
+                            badge.innerText = '✓ Terpasang';
+                            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 shrink-0 transition';
+                        } else {
+                            badge.innerText = 'Pasang';
+                            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 shrink-0 transition';
+                        }
+                    }
+                });
+
+                // Refresh label dropdown options in inspector
+                const labelSelect = document.getElementById('student-node-label-select');
+                if (labelSelect) {
+                    const currentVal = labelSelect.value;
+                    let optsHtml = '<option value="">-- Pilih Teks Langkah Soal --</option>';
+                    rawPoolSteps.forEach((step) => {
+                        const isUsed = usedSet.has(normalizeLabel(step.cleanTeks)) && normalizeLabel(currentVal) !== normalizeLabel(step.cleanTeks);
+                        const suffix = isUsed ? ' (Sudah dipakai)' : '';
+                        optsHtml += `<option value="${escapeHtml(step.cleanTeks)}">${escapeHtml(step.cleanTeks)}${suffix}</option>`;
+                    });
+                    labelSelect.innerHTML = optsHtml;
+                    labelSelect.value = currentVal;
+                }
             }
 
-            function isDecisionStep(step) {
-                if (! step) return false;
-                const t = (step.rawTeks || step.teks || '').toLowerCase();
-                return step.simbol === 'D' || t.startsWith('apakah') || t.includes('?');
+            function studentAddSymbol(simbol) {
+                if (! studentCanvas) return;
+                studentCanvas.addNode(simbol);
             }
 
-            function installStep(poolIndex) {
-                const poolItem = document.getElementById('pool-item-' + poolIndex);
-                if (! poolItem || poolItem.classList.contains('pointer-events-none')) {
+            function assignPoolStepToCanvas(poolIndex) {
+                if (! studentCanvas) return;
+                const step = rawPoolSteps[poolIndex];
+                if (! step) return;
+
+                if (selectedStudentNodeId) {
+                    studentCanvas.updateNodeText(selectedStudentNodeId, step.cleanTeks);
                     return;
                 }
 
-                const stepObj = rawPoolSteps[poolIndex];
-                if (! stepObj) return;
-
-                if (taskHasBranching && stepObj.isBranch) {
-                    // Branch candidate step: student decides where to place it
-                    if (branchYaStep === null) {
-                        branchYaStep = {
-                            poolIndex: poolIndex,
-                            rawTeks: stepObj.rawTeks,
-                            cleanTeks: stepObj.cleanTeks,
-                            actionTeks: stepObj.actionTeks,
-                            simbol: 'IO' // default for branch action
-                        };
-                    } else if (branchTidakStep === null) {
-                        branchTidakStep = {
-                            poolIndex: poolIndex,
-                            rawTeks: stepObj.rawTeks,
-                            cleanTeks: stepObj.cleanTeks,
-                            actionTeks: stepObj.actionTeks,
-                            simbol: 'IO'
-                        };
-                    } else {
-                        // Both filled: replace Ya and return old Ya to pool
-                        unDimPoolItem(branchYaStep.poolIndex);
-                        branchYaStep = {
-                            poolIndex: poolIndex,
-                            rawTeks: stepObj.rawTeks,
-                            cleanTeks: stepObj.cleanTeks,
-                            actionTeks: stepObj.actionTeks,
-                            simbol: 'IO'
-                        };
-                    }
-                } else {
-                    linearSteps.push({
-                        poolIndex: poolIndex,
-                        teks: stepObj.rawTeks,
-                        cleanTeks: stepObj.cleanTeks,
-                        simbol: ''
-                    });
+                // Auto-pick first unlabelled node on canvas if user hasn't clicked a node yet
+                const graph = studentCanvas.exportGraph();
+                const unlabelled = (graph.nodes || []).find(n => (n.teks || '').trim() === '');
+                if (unlabelled) {
+                    studentCanvas.updateNodeText(unlabelled.id, step.cleanTeks);
+                    const cell = studentCanvas.graph.getCell(unlabelled.id);
+                    if (cell) studentCanvas.selectElement(cell);
+                    return;
                 }
 
-                dimPoolItem(poolIndex);
-                renderCanvas();
-            }
-
-            function installToBranch(targetBranch) {
-                const available = rawPoolSteps.filter(s => {
-                    if (! s.isBranch) return false;
-                    const el = document.getElementById('pool-item-' + s.poolIndex);
-                    return el && ! el.classList.contains('pointer-events-none');
-                });
-
-                if (available.length === 0) return;
-                const chosen = available[0];
-
-                dimPoolItem(chosen.poolIndex);
-
-                if (targetBranch === 'ya') {
-                    if (branchYaStep) unDimPoolItem(branchYaStep.poolIndex);
-                    branchYaStep = {
-                        poolIndex: chosen.poolIndex,
-                        rawTeks: chosen.rawTeks,
-                        cleanTeks: chosen.cleanTeks,
-                        actionTeks: chosen.actionTeks,
-                        simbol: 'IO'
-                    };
-                } else {
-                    if (branchTidakStep) unDimPoolItem(branchTidakStep.poolIndex);
-                    branchTidakStep = {
-                        poolIndex: chosen.poolIndex,
-                        rawTeks: chosen.rawTeks,
-                        cleanTeks: chosen.cleanTeks,
-                        actionTeks: chosen.actionTeks,
-                        simbol: 'IO'
-                    };
-                }
-
-                renderCanvas();
-            }
-
-            function swapBranches() {
-                const temp = branchYaStep;
-                branchYaStep = branchTidakStep;
-                branchTidakStep = temp;
-                renderCanvas();
-            }
-
-            function moveBranchStep(fromBranch) {
-                if (fromBranch === 'ya' && branchYaStep) {
-                    const temp = branchTidakStep;
-                    branchTidakStep = branchYaStep;
-                    branchYaStep = temp;
-                } else if (fromBranch === 'tidak' && branchTidakStep) {
-                    const temp = branchYaStep;
-                    branchYaStep = branchTidakStep;
-                    branchTidakStep = temp;
-                }
-                renderCanvas();
-            }
-
-            function removeBranchStep(branchName) {
-                let removed = null;
-                if (branchName === 'ya') {
-                    removed = branchYaStep;
-                    branchYaStep = null;
-                } else {
-                    removed = branchTidakStep;
-                    branchTidakStep = null;
-                }
-                if (removed && removed.poolIndex !== undefined) {
-                    unDimPoolItem(removed.poolIndex);
-                }
-                renderCanvas();
-            }
-
-            function updateBranchSymbol(branchName, symbolValue) {
-                if (branchName === 'ya' && branchYaStep) {
-                    branchYaStep.simbol = symbolValue;
-                } else if (branchName === 'tidak' && branchTidakStep) {
-                    branchTidakStep.simbol = symbolValue;
-                }
-                renderCanvas();
-            }
-
-            function removeLinearStep(idx) {
-                if (idx < 0 || idx >= linearSteps.length) return;
-                const removed = linearSteps.splice(idx, 1)[0];
-                if (removed && removed.poolIndex !== undefined) {
-                    unDimPoolItem(removed.poolIndex);
-                }
-                renderCanvas();
-            }
-
-            function moveLinearStepUp(idx) {
-                if (idx <= 0) return;
-                const temp = linearSteps[idx];
-                linearSteps[idx] = linearSteps[idx - 1];
-                linearSteps[idx - 1] = temp;
-                renderCanvas();
-            }
-
-            function moveLinearStepDown(idx) {
-                if (idx >= linearSteps.length - 1) return;
-                const temp = linearSteps[idx];
-                linearSteps[idx] = linearSteps[idx + 1];
-                linearSteps[idx + 1] = temp;
-                renderCanvas();
-            }
-
-            function updateLinearSymbol(idx, symbolValue) {
-                if (idx < 0 || idx >= linearSteps.length) return;
-                linearSteps[idx].simbol = symbolValue;
-                renderCanvas();
+                alert('Seret atau klik simbol dari "1. Palet Simbol Flowchart" terlebih dahulu, lalu tempelkan teks langkah ini ke simbol tersebut.');
             }
 
             function clearCanvas() {
-                linearSteps.forEach(s => unDimPoolItem(s.poolIndex));
-                if (branchYaStep) unDimPoolItem(branchYaStep.poolIndex);
-                if (branchTidakStep) unDimPoolItem(branchTidakStep.poolIndex);
-                linearSteps = [];
-                branchYaStep = null;
-                branchTidakStep = null;
-                renderCanvas();
-            }
-
-            function renderLinearNodeHtml(step, idx) {
-                const isFirst = (idx === 0);
-                const isLast = (idx === linearSteps.length - 1);
-                const stepNumStr = String(idx + 1).padStart(2, '0');
-                const escapedText = escapeHtml(step.cleanTeks || step.teks);
-
-                const upBtn = `<button type="button" onclick="moveLinearStepUp(${idx})" aria-label="Naikkan langkah ${stepNumStr}" ${isFirst ? 'disabled class="w-6 h-6 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center text-xs font-black opacity-40 cursor-not-allowed"' : 'class="w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-black transition cursor-pointer"'} title="Naikkan posisi">↑</button>`;
-                const downBtn = `<button type="button" onclick="moveLinearStepDown(${idx})" aria-label="Turunkan langkah ${stepNumStr}" ${isLast ? 'disabled class="w-6 h-6 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center text-xs font-black opacity-40 cursor-not-allowed"' : 'class="w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-black transition cursor-pointer"'} title="Turunkan posisi">↓</button>`;
-                const deleteBtn = `<button type="button" onclick="removeLinearStep(${idx})" aria-label="Hapus langkah ${stepNumStr}" class="w-6 h-6 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-xs font-black transition cursor-pointer shadow-2xs" title="Hapus dari kanvas">✕</button>`;
-
-                const selectHtml = `
-                    <div class="relative">
-                        <select onchange="updateLinearSymbol(${idx}, this.value)" 
-                                aria-label="Pilih simbol untuk langkah ${stepNumStr}"
-                                class="font-black text-[11px] py-1 pl-2.5 pr-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer appearance-none">
-                            <option value="" ${step.simbol === '' ? 'selected' : ''}>❓ Pilih Simbol...</option>
-                            <option value="T" ${step.simbol === 'T' ? 'selected' : ''}>⬭ Terminator (Oval)</option>
-                            <option value="IO" ${step.simbol === 'IO' ? 'selected' : ''}>▱ Input/Output (Jajar Genjang)</option>
-                            <option value="P" ${step.simbol === 'P' ? 'selected' : ''}>▭ Proses (Persegi Panjang)</option>
-                            <option value="D" ${step.simbol === 'D' ? 'selected' : ''}>◇ Keputusan (Percabangan)</option>
-                        </select>
-                        <span class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[9px] text-slate-500 font-bold">▼</span>
-                    </div>
-                `;
-
-                const toolbarHtml = `
-                    <div class="flex items-center gap-1.5 mb-2 bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs px-2.5 py-1 rounded-full text-xs z-10 transition">
-                        <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[10px] font-black flex items-center justify-center shrink-0">
-                            ${stepNumStr}
-                        </span>
-                        ${selectHtml}
-                        <span class="w-px h-3.5 bg-slate-200"></span>
-                        <div class="flex items-center gap-1">
-                            ${upBtn}
-                            ${downBtn}
-                            ${deleteBtn}
-                        </div>
-                    </div>
-                `;
-
-                if (step.simbol === 'T') {
-                    return `
-                        <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                            ${toolbarHtml}
-                            <div class="flow-node-T">
-                                <span class="text-sm sm:text-base font-black text-slate-950">${escapedText}</span>
-                            </div>
-                        </div>
-                    `;
-                } else if (step.simbol === 'IO') {
-                    return `
-                        <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                            ${toolbarHtml}
-                            <div class="flow-node-IO">
-                                <div class="flow-unskew">
-                                    <span class="text-amber-400 text-sm font-black shrink-0">[→]</span>
-                                    <span class="text-sm sm:text-base font-black text-white">${escapedText}</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                } else if (step.simbol === 'D') {
-                    return `
-                        <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                            ${toolbarHtml}
-                            <div class="flow-node-D">
-                                <svg class="flow-diamond-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                    <polygon class="flow-diamond-polygon" points="50,3 97,50 50,97 3,50" />
-                                </svg>
-                                <div class="flow-diamond-content">
-                                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black mb-1.5 shadow-2xs">
-                                        <span>◇</span>
-                                        <span>Simbol Keputusan (Kondisi Logika)</span>
-                                    </div>
-                                    <div class="text-xs sm:text-[14px] font-black text-slate-900 px-2 leading-snug">
-                                        ${escapedText}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                } else if (step.simbol === 'P') {
-                    return `
-                        <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                            ${toolbarHtml}
-                            <div class="flow-node-P">
-                                <div class="text-[10px] font-black text-sky-700 uppercase tracking-wider mb-1">▭ Proses Logika</div>
-                                <span class="text-sm sm:text-base font-black text-sky-950">${escapedText}</span>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                            ${toolbarHtml}
-                            <div class="flow-node-empty">
-                                <span class="text-[11px] font-black text-amber-800 bg-amber-100 border border-amber-300 px-3 py-0.5 rounded-full mb-2">
-                                    ⚠️ Pilih Bentuk Simbol:
-                                </span>
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-800 mb-3 px-2">
-                                    "${escapedText}"
-                                </div>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full pt-2 border-t border-slate-100">
-                                    <button type="button" onclick="updateLinearSymbol(${idx}, 'T')" class="px-2 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-black transition border border-amber-300 shadow-2xs cursor-pointer">
-                                        ⬭ Terminator
-                                    </button>
-                                    <button type="button" onclick="updateLinearSymbol(${idx}, 'IO')" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-black transition border border-slate-700 shadow-2xs cursor-pointer">
-                                        ▱ Input/Output
-                                    </button>
-                                    <button type="button" onclick="updateLinearSymbol(${idx}, 'P')" class="px-2 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-black transition border border-sky-300 shadow-2xs cursor-pointer">
-                                        ▭ Proses
-                                    </button>
-                                    <button type="button" onclick="updateLinearSymbol(${idx}, 'D')" class="px-2 py-1.5 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-900 text-[11px] font-black transition border border-orange-300 shadow-2xs cursor-pointer">
-                                        ◇ Keputusan
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
-            }
-
-            function renderBranchNodeHtml(step, branchName) {
-                const isYa = (branchName === 'ya');
-                const headerText = isYa ? 'OUTPUT BENAR' : 'OUTPUT LAIN';
-                const headerColor = isYa ? 'text-emerald-800 bg-emerald-100 border-emerald-300' : 'text-rose-800 bg-rose-100 border-rose-300';
-                const borderColor = isYa ? 'border-emerald-500 ring-4 ring-emerald-300/40' : 'border-rose-500 ring-4 ring-rose-300/40';
-                const moveLabel = isYa ? '⇄ Pindah ke [ Tidak ]' : '⇄ Pindah ke [ Ya ]';
-                const escapedText = escapeHtml(step.cleanTeks || step.rawTeks);
-
-                const selectHtml = `
-                    <div class="relative">
-                        <select onchange="updateBranchSymbol('${branchName}', this.value)" 
-                                aria-label="Pilih simbol untuk cabang ${branchName}"
-                                class="font-black text-[11px] py-1 pl-2 pr-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer appearance-none">
-                            <option value="" ${step.simbol === '' ? 'selected' : ''}>❓ Simbol...</option>
-                            <option value="IO" ${step.simbol === 'IO' ? 'selected' : ''}>▱ Input/Output</option>
-                            <option value="P" ${step.simbol === 'P' ? 'selected' : ''}>▭ Proses</option>
-                            <option value="T" ${step.simbol === 'T' ? 'selected' : ''}>⬭ Terminator</option>
-                            <option value="D" ${step.simbol === 'D' ? 'selected' : ''}>◇ Keputusan</option>
-                        </select>
-                        <span class="absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none text-[8px] text-slate-500 font-bold">▼</span>
-                    </div>
-                `;
-
-                const toolbarHtml = `
-                    <div class="flex items-center justify-between w-full max-w-[340px] px-2.5 py-1 mb-2 rounded-full bg-white/95 border border-slate-200 shadow-2xs text-xs z-10">
-                        <div class="flex items-center gap-1.5">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${headerColor}">${headerText}</span>
-                            ${selectHtml}
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="moveBranchStep('${branchName}')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border border-slate-200 text-[10px] font-black transition cursor-pointer" title="Pindahkan ke cabang lain">${moveLabel}</button>
-                            <button type="button" onclick="removeBranchStep('${branchName}')" aria-label="Hapus dari cabang" class="w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-[10px] font-black transition cursor-pointer" title="Hapus langkah">✕</button>
-                        </div>
-                    </div>
-                `;
-
-                let shapeHtml = '';
-                if (step.simbol === 'IO') {
-                    shapeHtml = `
-                        <div class="flow-node-IO ${borderColor}">
-                            <div class="flow-unskew">
-                                <span class="text-amber-400 text-sm font-black shrink-0">[→]</span>
-                                <span class="text-xs sm:text-sm font-black text-white">${escapedText}</span>
-                            </div>
-                        </div>
-                    `;
-                } else if (step.simbol === 'P') {
-                    shapeHtml = `
-                        <div class="flow-node-P ${borderColor}">
-                            <div class="text-[10px] font-black text-sky-700 uppercase tracking-wider mb-0.5">▭ Proses Logika</div>
-                            <span class="text-xs sm:text-sm font-black text-sky-950">${escapedText}</span>
-                        </div>
-                    `;
-                } else if (step.simbol === 'T') {
-                    shapeHtml = `
-                        <div class="flow-node-T ${borderColor}">
-                            <span class="text-xs sm:text-sm font-black text-slate-950">${escapedText}</span>
-                        </div>
-                    `;
-                } else if (step.simbol === 'D') {
-                    shapeHtml = `
-                        <div class="flow-node-D ${borderColor}">
-                            <svg class="flow-diamond-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                <polygon class="flow-diamond-polygon" points="50,3 97,50 50,97 3,50" />
-                            </svg>
-                            <div class="flow-diamond-content">
-                                <span class="text-xs sm:text-sm font-black text-slate-900">${escapedText}</span>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    shapeHtml = `
-                        <div class="flow-node-empty ${borderColor}">
-                            <span class="text-[10px] font-black text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full mb-1">
-                                ⚠️ Pilih Bentuk Simbol:
-                            </span>
-                            <div class="text-xs font-black text-slate-800 mb-2 px-1">
-                                "${escapedText}"
-                            </div>
-                            <div class="grid grid-cols-2 gap-1.5 w-full pt-1.5 border-t border-slate-100">
-                                <button type="button" onclick="updateBranchSymbol('${branchName}', 'IO')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-black transition cursor-pointer">
-                                    ▱ Input/Output
-                                </button>
-                                <button type="button" onclick="updateBranchSymbol('${branchName}', 'P')" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-[10px] font-black transition border border-sky-300 cursor-pointer">
-                                    ▭ Proses
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div class="flow-item-wrapper w-full flex flex-col items-center animate-in fade-in zoom-in-95 duration-150">
-                        ${toolbarHtml}
-                        ${shapeHtml}
-                    </div>
-                `;
-            }
-
-            function renderConnectorArrowHtml() {
-                return `
-                    <div class="flow-connector-wrapper">
-                        <div class="flow-connector-line"></div>
-                        <div class="flow-connector-arrow"></div>
-                    </div>
-                `;
-            }
-
-            function renderBranchSplitterHtml() {
-                return `
-                    <div class="branch-splitter-wrapper">
-                        <div class="flow-connector-line" style="height: 14px;"></div>
-                        <div class="branch-crossbar-row">
-                            <div class="branch-crossbar-line"></div>
-                            <div class="branch-arm">
-                                <span class="px-3.5 py-1 rounded-full bg-emerald-500 text-white font-black text-xs shadow-md border-2 border-white ring-2 ring-emerald-400">
-                                    Ya (True)
-                                </span>
-                                <div class="flow-connector-line" style="height: 14px; margin-top: 4px;"></div>
-                                <div class="flow-connector-arrow"></div>
-                            </div>
-
-                            <button type="button" onclick="swapBranches()" class="px-3 py-1 rounded-full bg-white hover:bg-amber-100 text-slate-800 hover:text-amber-900 border-2 border-slate-300 hover:border-amber-400 text-[11px] font-black shadow-xs transition cursor-pointer flex items-center gap-1 z-20 -mt-2.5" title="Tukar posisi langkah antara Cabang Ya dan Tidak">
-                                <span>⇄</span>
-                                <span>Tukar Ya ⇄ Tidak</span>
-                            </button>
-
-                            <div class="branch-arm">
-                                <span class="px-3.5 py-1 rounded-full bg-rose-500 text-white font-black text-xs shadow-md border-2 border-white ring-2 ring-rose-400">
-                                    Tidak (False)
-                                </span>
-                                <div class="flow-connector-line" style="height: 14px; margin-top: 4px;"></div>
-                                <div class="flow-connector-arrow"></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            function renderBranchMergeHtml() {
-                return `
-                    <div class="branch-merge-wrapper">
-                        <div class="branch-merge-row">
-                            <div class="flow-connector-line" style="height: 20px;"></div>
-                            <div class="flow-connector-line" style="height: 20px;"></div>
-                            <div class="branch-merge-line"></div>
-                        </div>
-                        <div class="flow-connector-line" style="height: 16px;"></div>
-                        <div class="flow-connector-arrow"></div>
-                    </div>
-                `;
-            }
-
-            function renderCanvas() {
-                const emptyState = document.getElementById('canvas-empty-state');
-                const blocksWrapper = document.getElementById('canvas-blocks-wrapper');
-                const countLabel = document.getElementById('canvas-count-label');
-
-                const totalInstalled = linearSteps.length + (branchYaStep ? 1 : 0) + (branchTidakStep ? 1 : 0);
-
-                if (countLabel) {
-                    countLabel.innerText = totalInstalled;
-                }
-
-                if (totalInstalled === 0) {
-                    if (emptyState) emptyState.classList.remove('hidden');
-                    if (blocksWrapper) {
-                        blocksWrapper.classList.add('hidden');
-                        blocksWrapper.innerHTML = '';
-                    }
-                    return;
-                }
-
-                if (emptyState) emptyState.classList.add('hidden');
-                if (blocksWrapper) blocksWrapper.classList.remove('hidden');
-
-                let html = '';
-
-                if (! taskHasBranching) {
-                    linearSteps.forEach((step, idx) => {
-                        const isLast = (idx === linearSteps.length - 1);
-                        html += renderLinearNodeHtml(step, idx);
-                        if (! isLast) {
-                            html += renderConnectorArrowHtml();
-                        }
-                    });
-                } else {
-                    let decisionIdx = -1;
-                    linearSteps.forEach((s, i) => {
-                        if (isDecisionStep(s) && decisionIdx === -1) {
-                            decisionIdx = i;
-                        }
-                    });
-
-                    let preSteps = [];
-                    let postSteps = [];
-
-                    linearSteps.forEach((s, i) => {
-                        if (i === decisionIdx) return;
-                        if (decisionIdx !== -1 && i < decisionIdx) {
-                            preSteps.push({ step: s, idx: i });
-                        } else if (decisionIdx === -1) {
-                            preSteps.push({ step: s, idx: i });
-                        } else {
-                            postSteps.push({ step: s, idx: i });
-                        }
-                    });
-
-                    // 1. Pre-decision steps
-                    preSteps.forEach(item => {
-                        html += renderLinearNodeHtml(item.step, item.idx);
-                        html += renderConnectorArrowHtml();
-                    });
-
-                    // 2. Decision step
-                    if (decisionIdx !== -1) {
-                        html += renderLinearNodeHtml(linearSteps[decisionIdx], decisionIdx);
-                    } else {
-                        html += `
-                            <div class="flow-item-wrapper w-full flex flex-col items-center">
-                                <div class="flow-node-D is-placeholder">
-                                    <svg class="flow-diamond-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                        <polygon class="flow-diamond-polygon" points="50,3 97,50 50,97 3,50" />
-                                    </svg>
-                                    <div class="flow-diamond-content">
-                                        <span class="text-xs font-black text-amber-800 mb-1">⏳ Menunggu Simbol Keputusan</span>
-                                        <span class="text-[11px] text-slate-500">Pasang langkah pertanyaan (Apakah ...) dari daftar kiri</span>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    }
-
-                    // 3. Branch Splitter
-                    html += renderBranchSplitterHtml();
-
-                    // 4. 2-Column Branch Grid (Side-by-Side!)
-                    html += `<div class="branch-grid my-2">`;
-
-                    // Left Column (Ya)
-                    html += `<div class="flex flex-col items-center justify-start w-full">`;
-                    if (branchYaStep !== null) {
-                        html += renderBranchNodeHtml(branchYaStep, 'ya');
-                    } else {
-                        html += `
-                            <div onclick="installToBranch('ya')" class="w-full min-h-[120px] p-4 rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/40 hover:bg-emerald-50/70 transition flex flex-col items-center justify-center text-center cursor-pointer group shadow-2xs">
-                                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-black uppercase tracking-wider mb-1.5">
-                                    <span>OUTPUT BENAR (YA)</span>
-                                </div>
-                                <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-lg font-black flex items-center justify-center mb-1 group-hover:scale-110 transition shadow-2xs">+</span>
-                                <span class="text-xs font-black text-emerald-900">Pasang Aksi Cabang [ Ya ]</span>
-                                <span class="text-[11px] text-emerald-700 mt-0.5 font-medium">Klik untuk menentukan aksi saat kondisi BENAR</span>
-                            </div>
-                        `;
-                    }
-                    html += `</div>`;
-
-                    // Right Column (Tidak)
-                    html += `<div class="flex flex-col items-center justify-start w-full">`;
-                    if (branchTidakStep !== null) {
-                        html += renderBranchNodeHtml(branchTidakStep, 'tidak');
-                    } else {
-                        html += `
-                            <div onclick="installToBranch('tidak')" class="w-full min-h-[120px] p-4 rounded-2xl border-2 border-dashed border-rose-400 bg-rose-50/40 hover:bg-rose-50/70 transition flex flex-col items-center justify-center text-center cursor-pointer group shadow-2xs">
-                                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-[10px] font-black uppercase tracking-wider mb-1.5">
-                                    <span>OUTPUT LAIN (TIDAK)</span>
-                                </div>
-                                <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 text-lg font-black flex items-center justify-center mb-1 group-hover:scale-110 transition shadow-2xs">+</span>
-                                <span class="text-xs font-black text-rose-900">Pasang Aksi Cabang [ Tidak ]</span>
-                                <span class="text-[11px] text-rose-700 mt-0.5 font-medium">Klik untuk menentukan aksi saat kondisi SALAH</span>
-                            </div>
-                        `;
-                    }
-                    html += `</div>`;
-
-                    html += `</div>`; // end branch-grid
-
-                    // 5. Branch Merge Connector
-                    html += renderBranchMergeHtml();
-
-                    // 6. Post-branch steps (e.g. Selesai)
-                    postSteps.forEach((item, pIdx) => {
-                        html += renderLinearNodeHtml(item.step, item.idx);
-                        if (pIdx < postSteps.length - 1) {
-                            html += renderConnectorArrowHtml();
-                        }
-                    });
-                }
-
-                blocksWrapper.innerHTML = html;
+                if (! studentCanvas) return;
+                studentCanvas.clear();
             }
 
             function submitCanvasForm() {
-                const hiddenWrapper = document.getElementById('hidden-inputs-wrapper');
-                hiddenWrapper.innerHTML = '';
-
-                let orderedSteps = [];
-
-                if (! taskHasBranching) {
-                    orderedSteps = linearSteps;
-                } else {
-                    let decisionIdx = -1;
-                    linearSteps.forEach((s, i) => {
-                        if (isDecisionStep(s) && decisionIdx === -1) {
-                            decisionIdx = i;
-                        }
-                    });
-
-                    let preSteps = [];
-                    let postSteps = [];
-
-                    linearSteps.forEach((s, i) => {
-                        if (i === decisionIdx) return;
-                        if (decisionIdx !== -1 && i < decisionIdx) {
-                            preSteps.push(s);
-                        } else if (decisionIdx === -1) {
-                            preSteps.push(s);
-                        } else {
-                            postSteps.push(s);
-                        }
-                    });
-
-                    orderedSteps = [...preSteps];
-                    if (decisionIdx !== -1) {
-                        orderedSteps.push(linearSteps[decisionIdx]);
-                    }
-
-                    // Whatever the user chose to put in branchYaStep is submitted with "Ya: " prefix!
-                    if (branchYaStep) {
-                        orderedSteps.push({
-                            teks: "Ya: " + branchYaStep.actionTeks,
-                            simbol: branchYaStep.simbol
-                        });
-                    }
-
-                    // Whatever the user chose to put in branchTidakStep is submitted with "Tidak: " prefix!
-                    if (branchTidakStep) {
-                        orderedSteps.push({
-                            teks: "Tidak: " + branchTidakStep.actionTeks,
-                            simbol: branchTidakStep.simbol
-                        });
-                    }
-
-                    orderedSteps = [...orderedSteps, ...postSteps];
+                if (! studentCanvas) return;
+                const graph = studentCanvas.exportGraph();
+                const input = document.getElementById('student-graph-json-input');
+                if (input) {
+                    input.value = JSON.stringify(graph);
                 }
 
-                orderedSteps.forEach((step, idx) => {
-                    const inputTeks = document.createElement('input');
-                    inputTeks.type = 'hidden';
-                    inputTeks.name = `jawaban[${idx}][teks]`;
-                    inputTeks.value = step.teks;
-                    hiddenWrapper.appendChild(inputTeks);
-
-                    const inputSimbol = document.createElement('input');
-                    inputSimbol.type = 'hidden';
-                    inputSimbol.name = `jawaban[${idx}][simbol]`;
-                    inputSimbol.value = step.simbol;
-                    hiddenWrapper.appendChild(inputSimbol);
-                });
+                if ((graph.nodes || []).length === 0) {
+                    if (! confirm('Kanvas masih kosong. Yakin ingin mengumpulkan jawaban kosong?')) {
+                        return;
+                    }
+                }
 
                 document.getElementById('quiz-submit-form').submit();
             }
@@ -1641,9 +967,98 @@
                 div.appendChild(document.createTextNode(string || ''));
                 return div.innerHTML;
             }
-        </script>
 
-                
+            document.addEventListener('DOMContentLoaded', function () {
+                // Drag from Symbol Palette
+                document.querySelectorAll('.student-palette-item[data-palette-symbol]').forEach((el) => {
+                    el.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('application/flowchart-symbol', el.dataset.paletteSymbol);
+                        e.dataTransfer.effectAllowed = 'copy';
+                    });
+                });
+
+                // Drag Step Labels onto existing nodes on canvas
+                document.querySelectorAll('.step-pool-item[data-step-text]').forEach((el) => {
+                    el.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('application/flowchart-step-text', el.dataset.stepText);
+                        e.dataTransfer.effectAllowed = 'copy';
+                    });
+                });
+
+                const initStudentCanvas = () => {
+                    if (! window.FlowchartCanvasEditor) {
+                        setTimeout(initStudentCanvas, 40);
+                        return;
+                    }
+
+                    studentCanvas = new window.FlowchartCanvasEditor({
+                        container: '#student-flowchart-paper',
+                        mode: 'student',
+                        height: 640,
+                        onChange: (graph) => {
+                            const input = document.getElementById('student-graph-json-input');
+                            if (input) {
+                                input.value = JSON.stringify(graph);
+                            }
+                            syncPoolAndInspector(graph);
+                        },
+                        onSelectNode: (node) => {
+                            const emptyEl = document.getElementById('student-inspector-empty');
+                            const activeEl = document.getElementById('student-inspector-active');
+                            const symSel = document.getElementById('student-node-symbol');
+                            const labelSel = document.getElementById('student-node-label-select');
+
+                            if (! node) {
+                                selectedStudentNodeId = null;
+                                emptyEl?.classList.remove('hidden');
+                                activeEl?.classList.add('hidden');
+                                return;
+                            }
+
+                            selectedStudentNodeId = node.id;
+                            emptyEl?.classList.add('hidden');
+                            activeEl?.classList.remove('hidden');
+
+                            if (symSel) symSel.value = node.simbol || 'P';
+                            if (labelSel) {
+                                syncPoolAndInspector(studentCanvas.exportGraph());
+                                const matchOpt = Array.from(labelSel.options).find(o => normalizeLabel(o.value) === normalizeLabel(node.teks));
+                                labelSel.value = matchOpt ? matchOpt.value : '';
+                            }
+                        },
+                    });
+                };
+
+                initStudentCanvas();
+            });
+        </script>
+    @elseif(($result['mode'] ?? '') === 'graph' && ! empty($result['siswa_graph']))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const siswaGraph = @json($result['siswa_graph']);
+                const evalPayload = {
+                    node_evaluations: @json($result['node_evaluations'] ?? []),
+                    edge_evaluations: @json($result['edge_evaluations'] ?? []),
+                };
+
+                const initResultCanvas = () => {
+                    if (! window.FlowchartCanvasEditor) {
+                        setTimeout(initResultCanvas, 40);
+                        return;
+                    }
+
+                    new window.FlowchartCanvasEditor({
+                        container: '#student-result-flowchart-paper',
+                        mode: 'readonly',
+                        height: 640,
+                        initialGraph: siswaGraph,
+                        evaluations: evalPayload,
+                    });
+                };
+
+                initResultCanvas();
+            });
+        </script>
     @endif
 
     {{-- ── Exit Modal (always rendered so button works even after submit) ── --}}

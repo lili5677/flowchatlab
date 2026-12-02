@@ -34,7 +34,7 @@ class AdminUserController extends Controller
 
         if ($request->filled('role')) {
             $role = $request->input('role');
-            if (in_array($role, ['siswa', 'guru', 'admin'], true)) {
+            if (in_array($role, ['siswa', 'admin'], true)) {
                 $query->where('role', $role);
             }
         }
@@ -44,7 +44,6 @@ class AdminUserController extends Controller
         $roleCounts = [
             'all' => User::count(),
             'siswa' => User::where('role', 'siswa')->count(),
-            'guru' => User::where('role', 'guru')->count(),
             'admin' => User::where('role', 'admin')->count(),
         ];
 
@@ -73,7 +72,7 @@ class AdminUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
-            'role' => ['required', 'string', Rule::in(['siswa', 'guru', 'admin'])],
+            'role' => ['required', 'string', Rule::in(['siswa', 'admin'])],
             'school' => ['nullable', 'string', 'max:255'],
             'nis' => ['nullable', 'string', 'max:50'],
             'kelas' => ['nullable', 'string', 'max:100'],
@@ -149,7 +148,7 @@ class AdminUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8'],
-            'role' => ['required', 'string', Rule::in(['siswa', 'guru', 'admin'])],
+            'role' => ['required', 'string', Rule::in(['siswa', 'admin'])],
             'school' => ['nullable', 'string', 'max:255'],
             'nis' => ['nullable', 'string', 'max:50'],
             'kelas' => ['nullable', 'string', 'max:100'],

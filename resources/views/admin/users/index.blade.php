@@ -30,10 +30,6 @@
                    class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ $currentRole === 'siswa' ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-700 hover:bg-sky-100' }}">
                     Siswa ({{ $roleCounts['siswa'] }})
                 </a>
-                <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'guru'])) }}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ $currentRole === 'guru' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100' }}">
-                    Guru ({{ $roleCounts['guru'] }})
-                </a>
                 <a href="{{ route('admin.users.index', array_merge(request()->except('role', 'page'), ['role' => 'admin'])) }}"
                    class="px-3.5 py-1.5 rounded-full text-xs font-bold transition {{ $currentRole === 'admin' ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100' }}">
                     Admin ({{ $roleCounts['admin'] }})
@@ -89,7 +85,7 @@
                             <td class="py-4 px-6">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0
-                                        {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : ($user->isGuru() ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700') }}">
+                                        {{ $user->isAdmin() ? 'bg-indigo-100 text-indigo-700' : 'bg-sky-100 text-sky-700' }}">
                                         {{ strtoupper(substr($user->name, 0, 1)) }}
                                     </div>
                                     <div>
@@ -116,11 +112,6 @@
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
                                         <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
                                         Admin
-                                    </span>
-                                @elseif($user->isGuru())
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                        Guru SMK
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-sky-50 text-sky-700 border border-sky-200">
