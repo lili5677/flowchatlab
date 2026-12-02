@@ -360,4 +360,150 @@ class AdminFeatureTest extends TestCase
             'terms' => '1',
         ])->assertSessionHasErrors('role');
     }
+
+    public function test_admin_can_view_student_keterampilan_history_and_diagram_detail(): void
+    {
+        $admin = $this->createAdmin();
+        $siswa = $this->createSiswa();
+        $siswa->update(['skor_praktik' => 92]);
+
+        $loginLog = ActivityLog::create([
+            'user_id' => $siswa->id,
+            'action' => 'login',
+            'description' => 'Siswa masuk.',
+        ]);
+
+        $keterampilanLog = ActivityLog::create([
+            'user_id' => $siswa->id,
+            'action' => 'keterampilan_completed',
+            'description' => 'Siswa Budi Siswa menyelesaikan Quiz Keterampilan (Skor Praktik: 92).',
+            'properties' => [
+                'skor_praktik' => 92,
+                'skor_akhir' => 92,
+                'task_scores' => [100, 84],
+                'tasks' => [
+                    [
+                        'kode' => 'KS-1-1',
+                        'level' => 1,
+                        'nama_level' => 'Mudah',
+                        'judul' => 'Keliling Persegi',
+                        'soal' => 'Hitung keliling persegi.',
+                    ],
+                    [
+                        'kode' => 'KS-2-1',
+                        'level' => 2,
+                        'nama_level' => 'Sedang',
+                        'judul' => 'Cek Kelulusan',
+                        'soal' => 'Cek nilai kelulusan siswa.',
+                    ],
+                ],
+                'results' => [
+                    [
+                        'mode' => 'graph',
+                        'skor' => 100,
+                        'is_semua_benar' => true,
+                        'pesan' => ['Semua simbol dan alur panah flowchart sudah tepat!'],
+                        'node_evaluations' => [
+                            'n1' => ['node_id' => 'n1', 'is_salah' => false],
+                        ],
+                        'edge_evaluations' => [],
+                        'siswa_graph' => [
+                            'nodes' => [
+                                ['id' => 'n1', 'simbol' => 'T', 'teks' => 'Mulai', 'x' => 200, 'y' => 40],
+                            ],
+                            'edges' => [],
+                        ],
+                    ],
+                    [
+                        'mode' => 'graph',
+                        'skor' => 84,
+                        'is_semua_benar' => false,
+                        'pesan' => ['Simbol pada “Cek” salah (Proses), seharusnya memakai simbol Keputusan.'],
+                        'node_evaluations' => [],
+                        'edge_evaluations' => [],
+                        'siswa_graph' => [
+                            'nodes' => [
+                                ['id' => 'n1', 'simbol' => 'P', 'teks' => 'Cek', 'x' => 220, 'y' => 100],
+                            ],
+                            'edges' => [],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        $showResponse = $this->actingAs($admin)->get(route('admin.users.show', $siswa->id));
+        $showResponse->assertStatus(200);
+        $showResponse->assertSee('Riwayat Quiz Keterampilan (Praktik Flowchart)');
+        $showResponse->assertSee('KS-1-1: 100');
+        $showResponse->assertSee('Sangat Terampil');
+        $showResponse->assertSee(route('admin.progress.keterampilan-detail', $keterampilanLog->id));
+
+        $detailResponse = $this->actingAs($admin)->get(route('admin.progress.keterampilan-detail', $keterampilanLog->id));
+        $detailResponse->assertStatus(200);
+        $detailResponse->assertSee('Detail Evaluasi Quiz Keterampilan');
+        $detailResponse->assertSee('Keliling Persegi');
+        $detailResponse->assertSee('id="admin-keterampilan-paper-0"', false);
+        $detailResponse->assertSee('id="admin-keterampilan-paper-1"', false);
+
+        $this->actingAs($admin)->get(route('admin.progress.keterampilan-detail', $loginLog->id))
+            ->assertStatus(404);
+    }
+
+    public function test_admin_can_export_csv_and_print_comprehensive_student_progress_report(): void
+    {
+        $admin = $this->createAdmin();
+        $siswa = $this->createSiswa();
+        $siswa->update(['skor_praktik' => 90, 'points' => 65]);
+
+        QuizAttempt::create([
+            'user_id' => $siswa->id,
+            'status' => 'completed',
+            'started_at' => now()->subMinutes(10),
+            'completed_at' => now()->subMinutes(2),
+            'score' => 85,
+            'points_earned' => 45,
+            'correct_count' => 17,
+            'total_questions' => 20,
+            'is_passed' => true,
+            'predicate' => 'Baik',
+        ]);
+
+        ActivityLog::create([
+            'user_id' => $siswa->id,
+            'action' => 'keterampilan_completed',
+            'description' => 'Selesai praktik',
+            'properties' => [
+                'skor_akhir' => 90,
+                'skor_praktik' => 90,
+                'tasks' => [],
+                'results' => [],
+            ],
+        ]);
+
+        $progressPage = $this->actingAs($admin)->get(route('admin.progress.index'));
+        $progressPage->assertStatus(200);
+        $progressPage->assertSee('Unduh Laporan CSV');
+        $progressPage->assertSee(route('admin.progress.export'));
+        $progressPage->assertSee('Cetak Laporan / PDF');
+        $progressPage->assertSee(route('admin.progress.print'));
+        $progressPage->assertSee('Lihat Diagram');
+
+        $csvResponse = $this->actingAs($admin)->get(route('admin.progress.export'));
+        $csvResponse->assertStatus(200);
+        $this->assertStringContainsString('text/csv', (string) $csvResponse->headers->get('Content-Type'));
+        $csvContent = $csvResponse->streamedContent();
+        $this->assertStringContainsString('Percobaan Quiz Pengetahuan', $csvContent);
+        $this->assertStringContainsString('Percobaan Quiz Keterampilan', $csvContent);
+        $this->assertStringContainsString('Skor Keterampilan Tertinggi', $csvContent);
+        $this->assertStringContainsString('Budi Siswa', $csvContent);
+        $this->assertStringContainsString('LULUS', $csvContent);
+        $this->assertStringContainsString('Sangat Terampil', $csvContent);
+
+        $printResponse = $this->actingAs($admin)->get(route('admin.progress.print'));
+        $printResponse->assertStatus(200);
+        $printResponse->assertSee('Attempt Keterampilan');
+        $printResponse->assertSee('Budi Siswa');
+        $printResponse->assertSee('Sangat Terampil');
+    }
 }

@@ -117,6 +117,11 @@ class AdminUserController extends Controller
             ->latest('id')
             ->get();
 
+        $keterampilanLogs = $user->activityLogs()
+            ->where('action', 'keterampilan_completed')
+            ->latest('id')
+            ->get();
+
         $activityLogs = $user->activityLogs()
             ->latest('id')
             ->limit(20)
@@ -125,6 +130,7 @@ class AdminUserController extends Controller
         return view('admin.users.show', [
             'user' => $user,
             'quizAttempts' => $quizAttempts,
+            'keterampilanLogs' => $keterampilanLogs,
             'activityLogs' => $activityLogs,
         ]);
     }

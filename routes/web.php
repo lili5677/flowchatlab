@@ -92,6 +92,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/progress/export', [AdminProgressController::class, 'export'])->name('progress.export');
     Route::get('/progress/print', [AdminProgressController::class, 'print'])->name('progress.print');
     Route::get('/progress/quiz/{attempt}', [AdminProgressController::class, 'quizDetail'])->name('progress.quiz-detail');
+    Route::get('/progress/keterampilan/{activityLog}', [AdminProgressController::class, 'keterampilanDetail'])->name('progress.keterampilan-detail');
 
     // Activity Logs
     Route::get('/activity-logs', [AdminActivityLogController::class, 'index'])->name('activity-logs.index');

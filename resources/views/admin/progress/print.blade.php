@@ -89,8 +89,9 @@
                     <th class="py-2.5 px-3 border-r border-slate-300 text-center">Attempt Teori</th>
                     <th class="py-2.5 px-3 border-r border-slate-300 text-center">Nilai Teori Tertinggi</th>
                     <th class="py-2.5 px-3 border-r border-slate-300 text-center">Status Teori</th>
-                    <th class="py-2.5 px-3 border-r border-slate-300 text-center">Nilai Praktik</th>
-                    <th class="py-2.5 px-3 border-r border-slate-300 text-center">Predikat Praktik</th>
+                    <th class="py-2.5 px-3 border-r border-slate-300 text-center">Attempt Keterampilan</th>
+                    <th class="py-2.5 px-3 border-r border-slate-300 text-center">Nilai Keterampilan</th>
+                    <th class="py-2.5 px-3 border-r border-slate-300 text-center">Predikat Keterampilan</th>
                     <th class="py-2.5 px-3 text-right">Poin</th>
                 </tr>
             </thead>
@@ -100,6 +101,7 @@
                         $attempts = $student->quizAttempts;
                         $maxScore = $attempts->max('score');
                         $isPassed = $maxScore !== null && $maxScore >= 75;
+                        $keterampilanCount = $student->activityLogs->count();
                     @endphp
                     <tr class="{{ $idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white' }}">
                         <td class="py-2 px-3 border-r border-slate-200 text-center font-semibold">{{ $idx + 1 }}</td>
@@ -119,6 +121,7 @@
                                 <span class="text-slate-400 italic">BELUM</span>
                             @endif
                         </td>
+                        <td class="py-2 px-3 border-r border-slate-200 text-center">{{ $keterampilanCount }}x</td>
                         <td class="py-2 px-3 border-r border-slate-200 text-center font-black text-purple-800">
                             {{ $student->skor_praktik !== null ? $student->skor_praktik : '-' }}
                         </td>
@@ -135,7 +138,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="10" class="py-6 text-center text-slate-400 italic">Belum ada data siswa terdaftar.</td>
+                        <td colspan="11" class="py-6 text-center text-slate-400 italic">Belum ada data siswa terdaftar.</td>
                     </tr>
                 @endforelse
             </tbody>

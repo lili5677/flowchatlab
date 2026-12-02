@@ -147,6 +147,83 @@
         @endif
     </div>
 
+    <!-- Riwayat Quiz Keterampilan -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="font-extrabold text-sm text-slate-900">Riwayat Quiz Keterampilan (Praktik Flowchart)</h3>
+                <p class="text-xs text-slate-500">Daftar seluruh percobaan penyusunan diagram alir yang telah diselesaikan oleh siswa ini.</p>
+            </div>
+            <span class="text-xs font-bold text-slate-500">{{ $keterampilanLogs->count() }} Percobaan</span>
+        </div>
+
+        @if($keterampilanLogs->isEmpty())
+            <div class="py-8 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl">
+                Siswa ini belum pernah menyelesaikan Quiz Keterampilan.
+            </div>
+        @else
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase tracking-wider font-bold text-[10px]">
+                        <tr>
+                            <th class="py-3 px-4">Percobaan #</th>
+                            <th class="py-3 px-4">Tanggal Selesai</th>
+                            <th class="py-3 px-4">Rincian Skor Tugas</th>
+                            <th class="py-3 px-4">Skor Akhir</th>
+                            <th class="py-3 px-4">Predikat</th>
+                            <th class="py-3 px-4 text-right">Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach($keterampilanLogs as $kLog)
+                            @php
+                                $props = $kLog->properties ?? [];
+                                $skorAkhir = (int) ($props['skor_akhir'] ?? $props['skor_praktik'] ?? 0);
+                                $tasksMeta = $props['tasks'] ?? [];
+                                $taskScores = $props['task_scores'] ?? [];
+                                $predikatK = $skorAkhir >= 85
+                                    ? 'Sangat Terampil'
+                                    : ($skorAkhir >= 75 ? 'Kompeten' : ($skorAkhir >= 60 ? 'Cukup Kompeten' : 'Perlu Latihan Lanjutan'));
+                            @endphp
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-3.5 px-4 font-bold text-slate-900">#{{ $kLog->id }}</td>
+                                <td class="py-3.5 px-4 text-slate-600">{{ $kLog->created_at->format('d M Y, H:i') }}</td>
+                                <td class="py-3.5 px-4">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        @forelse($taskScores as $tIdx => $tScore)
+                                            @php
+                                                $kodeT = $tasksMeta[$tIdx]['kode'] ?? ('Tugas ' . ($tIdx + 1));
+                                            @endphp
+                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold {{ (int) $tScore >= 75 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200' }}">
+                                                {{ $kodeT }}: {{ (int) $tScore }}
+                                            </span>
+                                        @empty
+                                            <span class="text-slate-400 italic">-</span>
+                                        @endforelse
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4 font-black text-base {{ $skorAkhir >= 75 ? 'text-purple-700' : 'text-rose-600' }}">
+                                    {{ $skorAkhir }}
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $skorAkhir >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
+                                        {{ $predikatK }}
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right">
+                                    <a href="{{ route('admin.progress.keterampilan-detail', $kLog->id) }}" class="inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:text-purple-900">
+                                        <span>Periksa Diagram</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
+
     <!-- Riwayat Aktivitas Akun Ini -->
     <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-2xs">
         <h3 class="font-extrabold text-sm text-slate-900 mb-4">Aktivitas Terkini Akun Ini</h3>

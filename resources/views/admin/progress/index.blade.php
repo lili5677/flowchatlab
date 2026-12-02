@@ -4,6 +4,25 @@
 @section('page-title', 'Progress Pengerjaan Siswa & Statistik')
 @section('page-subtitle', 'Pantau kemajuan belajar siswa pada evaluasi Quiz Pengetahuan dan Quiz Keterampilan Praktik.')
 
+@section('header-actions')
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('admin.progress.export') }}"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Unduh Laporan CSV</span>
+        </a>
+        <a href="{{ route('admin.progress.print') }}"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>Cetak Laporan / PDF</span>
+        </a>
+    </div>
+@endsection
+
 @section('content')
 <div class="space-y-6">
 
@@ -124,6 +143,8 @@
                             $completedAttempts = $attempts->where('status', 'completed');
                             $latestAttempt = $completedAttempts->first();
                             $maxScore = $completedAttempts->max('score');
+                            $keterampilanLogs = $student->activityLogs;
+                            $latestKeterampilanLog = $keterampilanLogs->first();
                         @endphp
                         <tr class="hover:bg-slate-50/60 transition">
                             
@@ -193,7 +214,15 @@
                                                 <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-100 text-rose-800 uppercase">Perlu Latihan</span>
                                             @endif
                                         </div>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">3 Tugas Studi Kasus</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                                            <span>{{ $keterampilanLogs->count() > 0 ? $keterampilanLogs->count() . 'x selesai' : '3 Tugas Studi Kasus' }}</span>
+                                            @if($latestKeterampilanLog)
+                                                <span>&bull;</span>
+                                                <a href="{{ route('admin.progress.keterampilan-detail', $latestKeterampilanLog->id) }}" class="font-bold text-purple-700 hover:underline">
+                                                    Lihat Diagram &rarr;
+                                                </a>
+                                            @endif
+                                        </div>
                                     </div>
                                 @else
                                     <span class="text-slate-400 text-[11px] italic">Belum Mengerjakan</span>
