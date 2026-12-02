@@ -11,6 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+
     <!-- Styles & Scripts via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -119,10 +122,10 @@
                         </div>
                         <div class="min-w-0">
                             <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">
-                                {{ $user->name }} <span class="text-slate-500 font-semibold text-xs">(NIS: {{ $user->display_nis }})</span>
+                                    {{ Auth::user()->name }} <span class="text-slate-500 font-semibold text-xs">(NIS: {{ Auth::user()->nis ?? '-' }})</span>
                             </div>
                             <div class="text-[11px] text-slate-500 truncate font-medium">
-                                {{ $user->display_kelas }}
+                                    {{ Auth::user()->kelas ?? 'Kelas belum diisi' }}
                             </div>
                         </div>
                     </div>
